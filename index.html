@@ -57,6 +57,12 @@ input.txt{width:100%;font-size:16px;padding:12px;border:1px solid #cbd5e1;border
 .kind{font-size:11px;color:var(--gray)}
 #login{max-width:420px;margin:40px auto;padding:0 16px}
 .hide{display:none!important}
+.ubar{background:var(--orange-t);color:#9a3412;border-radius:12px;padding:11px 13px;font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.ubar span{flex:1}.ubar button{flex:none;width:auto;padding:9px 14px;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.ck{width:22px;height:22px;flex:none;accent-color:var(--blue)}
+#ulist .n{white-space:normal}
 </style>
 </head>
 <body>
@@ -75,6 +81,7 @@ input.txt{width:100%;font-size:16px;padding:12px;border:1px solid #cbd5e1;border
 
 <main id="app" class="hide">
  <div id="stale" class="warn hide"></div>
+ <div id="ubar" class="ubar hide"><span id="utext"></span><button class="btn pri" id="ubtn">處理</button></div>
 
  <section id="t-home">
   <div class="card">
@@ -133,6 +140,14 @@ input.txt{width:100%;font-size:16px;padding:12px;border:1px solid #cbd5e1;border
  <button data-t="log"><b>▤</b>紀錄</button>
 </nav>
 <div class="toast" id="toast"></div>
+<div class="modal hide" id="umodal"><div class="sheet">
+ <div style="font-size:18px;font-weight:800">這些社團還有貼文在架上</div>
+ <div class="lab" style="margin:4px 0 8px">打勾的會刪掉；沒打勾的保留。社團已經取消勾選，不會再發新文。</div>
+ <div id="ulist"></div>
+ <button class="btn dan" style="margin-top:14px" id="udel">刪除勾選的貼文</button>
+ <button class="btn" style="margin-top:10px" id="ukeep">保留，不要刪</button>
+ <button class="btn" style="margin-top:10px;border:0;color:var(--gray)" id="ucancel">先不處理</button>
+</div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -189,6 +204,9 @@ function render(){
   return `<div class="row"><span class="n">${esc(p.name)}<br><span class="lab" style="color:${on?"var(--green)":"var(--red)"}">${on?"● 發文中":"● 暫停"}</span></span>
   <label class="sw ${p.id in pending?"wait":""}"><input type="checkbox" ${on?"checked":""} data-pid="${esc(p.id)}"><span></span></label></div>`}).join("")||'<div class="lab">沒有物件</div>';
  document.querySelectorAll("[data-pid]").forEach(i=>i.onchange=()=>{pending[i.dataset.pid]=i.checked;send("prop",{id:i.dataset.pid,active:i.checked});render()});
+ const U=(S.unchk||[]).filter(x=>!(x.u in udone)),un=U.reduce((a,x)=>a+x.c,0);
+ $("ubar").classList.toggle("hide",!U.length);
+ if(U.length){$("utext").textContent=`取消勾選的社團裡，有 ${U.length} 個還有 ${un} 篇在架上`;$("ubtn").textContent=`處理這 ${un} 篇`}
  $("log").innerHTML=(S.log||[]).slice().reverse().map(logLine).join("")||"還沒有紀錄";
  renderGroups();
 }
@@ -207,6 +225,18 @@ function renderGroups(){
  document.querySelectorAll("[data-gu]").forEach(i=>i.onchange=()=>{pending[i.dataset.gu]=i.checked;send("group",{url:i.dataset.gu,on:i.checked});renderGroups()});
 }
 $("gq").oninput=()=>renderGroups();
+let udone={};
+function openU(){const U=(S.unchk||[]).filter(x=>!(x.u in udone));if(!U.length)return;
+ $("ulist").innerHTML=U.map(x=>`<label class="row"><input type="checkbox" class="ck" checked data-uu="${esc(x.u)}"><span class="n">${esc(x.n)}<br><span class="lab">${esc(x.p)}</span></span><b style="color:var(--orange)">${esc(x.c)} 篇</b></label>`).join("");
+ const upd=()=>{let n=0;document.querySelectorAll("[data-uu]").forEach(i=>{if(i.checked)n+=U.find(x=>x.u===i.dataset.uu).c});$("udel").textContent=`刪除勾選的 ${n} 篇`;$("udel").disabled=!n};
+ document.querySelectorAll("[data-uu]").forEach(i=>i.onchange=upd);upd();$("umodal").classList.remove("hide")}
+function closeU(){$("umodal").classList.add("hide")}
+$("ubtn").onclick=openU;$("ucancel").onclick=closeU;
+function sendU(del){const all=[...document.querySelectorAll("[data-uu]")];
+ const d=del?all.filter(i=>i.checked).map(i=>i.dataset.uu):[],k=all.filter(i=>!del||!i.checked).map(i=>i.dataset.uu);
+ const now=d.length?confirm("要現在就刪嗎？\n（按「取消」＝下一個時段開始時再刪）"):false;
+ for(const u of [...d,...k])udone[u]=1;closeU();render();send("unchk",{del:d,keep:k,now})}
+$("udel").onclick=()=>sendU(true);$("ukeep").onclick=()=>sendU(false);
 setInterval(render,30000);
 
 if(demo){fetch("demo.json").then(r=>r.json()).then(d=>{S=d.state;G=d.groups;$("app").classList.remove("hide");$("nav").classList.remove("hide");render();
@@ -217,7 +247,7 @@ else{
   if(!u){$("login").classList.remove("hide");$("app").classList.add("hide");$("nav").classList.add("hide");return}
   uid=u.uid;base=firebase.database().ref("users/"+uid);
   $("login").classList.add("hide");$("app").classList.remove("hide");$("nav").classList.remove("hide");
-  base.child("state").on("value",s=>{S=s.val();if(S){for(const p of S.props||[])if(pending[p.id]===p.active)delete pending[p.id];render()}
+  base.child("state").on("value",s=>{S=s.val();if(S){const still=new Set((S.unchk||[]).map(x=>x.u));for(const u in udone)if(!still.has(u))delete udone[u];for(const p of S.props||[])if(pending[p.id]===p.active)delete pending[p.id];render()}
    else{$("detail").textContent="還沒收到公司電腦的資料：請在電腦的 AutoPost 左上角按「📱 手機查看」登入同一組帳號。"}});
   base.child("groups").on("value",s=>{G=s.val()||[];for(const g of G)if(pending[g.u]===g.s)delete pending[g.u];renderGroups()});
   base.child("ack").on("value",s=>{const a=s.val();if(a&&a.ts>lastAck){if(lastAck)toast((a.ok?"✓ ":"✗ ")+a.msg,5000);lastAck=a.ts}});
