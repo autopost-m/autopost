@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>AutoPost 手機版</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0f172a;--gray:#64748b;--line:#e2e8f0;--blue:#2563eb;--blue-t:#dbeafe;--green:#16a34a;--green-t:#dcfce7;--red:#dc2626;--red-t:#fee2e2;--orange:#ea580c;--orange-t:#ffedd5;--navy:#0f1a3a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:15px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+header{background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px}.logo b{color:#38bdf8}
+.upd{font-size:12px;color:#a8b3cf;text-align:right}
+main{padding:12px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.lab{font-size:12px;color:var(--gray)}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px}
+.big{font-size:34px;font-weight:800}.big small{font-size:20px;color:#94a3b8;font-weight:700}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.grid2 .card{margin:0}
+.num{font-size:24px;font-weight:800;margin-top:2px}
+.btn{border:1px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:11px;padding:13px 0;font-size:15px;font-weight:700;width:100%;font-family:inherit}
+.btn:active{transform:scale(.98)}.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.dan{color:var(--red);border-color:#fca5a5}
+.btn:disabled{opacity:.45}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.row:first-child{border-top:0}
+.row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw{position:relative;width:50px;height:30px;flex:none}.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#cbd5e1;border-radius:30px;transition:.2s}.sw span:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--green)}.sw input:checked+span:before{transform:translateX(20px)}
+.sw.wait span{opacity:.5}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;padding:10px 0 9px;font-size:12px;color:var(--gray);font-family:inherit}
+nav button b{display:block;font-size:19px;margin-bottom:1px}
+nav button.on{color:var(--blue);font-weight:700}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));background:#0f172a;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;z-index:9;display:none}
+.warn{background:var(--orange-t);color:#9a3412;border-radius:12px;padding:11px 13px;font-size:13px;margin-bottom:12px}
+input.txt{width:100%;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:11px;margin-top:6px;font-family:inherit}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px 0 4px;padding-bottom:2px}
+.chip{flex:none;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-family:inherit;color:var(--ink)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.log{background:var(--navy);color:#e2e8f0;border-radius:14px;padding:12px;font-size:13px;line-height:1.55}
+.log div{padding:3px 0}.log t{color:#7c8db5;font-family:ui-monospace,Menlo,monospace;margin-right:6px}
+.v-post{color:#60a5fa;font-weight:700}.v-ok{color:#4ade80;font-weight:700}.v-del{color:#f87171;font-weight:700}.v-skip{color:#fb923c;font-weight:700}
+.q{font-size:13px}.q .w{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--blue-t);color:#1e40af;flex:none}
+.q .w.del{background:var(--orange-t);color:#9a3412}.q .w.later{background:none;color:var(--gray);font-weight:400}
+.tag{font-size:11px;padding:1px 7px;border-radius:6px;background:#e0f2fe;color:#075985;margin-left:4px}
+.kind{font-size:11px;color:var(--gray)}
+#login{max-width:420px;margin:40px auto;padding:0 16px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="logo">AUTO<b>POST</b></div><div class="upd" id="upd"></div></header>
+
+<div id="login" class="hide">
+ <div class="card">
+  <div style="font-size:18px;font-weight:800;margin-bottom:4px">登入</div>
+  <div class="lab">用電腦上 AutoPost「📱 手機查看」登入的同一組 email／密碼</div>
+  <input class="txt" id="em" type="email" placeholder="email" autocomplete="username">
+  <input class="txt" id="pw" type="password" placeholder="密碼" autocomplete="current-password">
+  <div id="lerr" style="color:var(--red);font-size:13px;margin-top:8px"></div>
+  <button class="btn pri" style="margin-top:12px" id="lbtn">登入</button>
+ </div>
+</div>
+
+<main id="app" class="hide">
+ <div id="stale" class="warn hide"></div>
+
+ <section id="t-home">
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <span class="pill" id="pill">• 閒置中</span><span class="lab" id="sub" style="text-align:right"></span>
+   </div>
+   <div id="detail" style="font-size:13px;margin-top:8px;color:var(--gray)"></div>
+   <div style="margin-top:10px" class="big"><span id="done">-</span> <small>/ <span id="target">-</span> 今天</small></div>
+   <div class="bar"><i id="barv" style="width:0"></i></div>
+  </div>
+  <div class="grid2">
+   <div class="card"><div class="lab">今日等待發文</div><div class="num" id="c-wait">-</div><div class="lab" id="c-wait-s"></div></div>
+   <div class="card"><div class="lab">目前在架貼文</div><div class="num" id="c-live">-</div><div class="lab" id="c-live-s"></div></div>
+   <div class="card"><div class="lab">到期待刪除</div><div class="num" id="c-del" style="color:var(--orange)">-</div><div class="lab" id="c-del-s"></div></div>
+   <div class="card"><div class="lab">被拒絕（近 7 天）</div><div class="num" id="c-rej" style="color:var(--red)">-</div><div class="lab" id="c-rej-s"></div></div>
+  </div>
+  <div class="card">
+   <div class="lab" style="margin-bottom:10px">遠端控制（公司電腦約 30 秒內執行）</div>
+   <div class="grid2" style="margin:0">
+    <button class="btn pri" data-cmd="post" data-ask="不管時段，馬上把今天剩下的篇數發完？">▶ 立即發文</button>
+    <button class="btn dan" data-cmd="stop" data-ask="確定停止機器人？（正在打的那篇不會發出去）">■ 停止</button>
+    <button class="btn" data-cmd="clean" data-ask="現在刪除到期的貼文？">刪除到期貼文</button>
+    <button class="btn" data-cmd="stats" data-ask="現在到 FB 核對各社團的發文狀態？">核對發文狀況</button>
+   </div>
+   <button class="btn" data-cmd="show" style="margin-top:10px" id="b-show">在公司電腦上叫出瀏覽器</button>
+  </div>
+  <div class="card">
+   <div style="display:flex;justify-content:space-between"><b>接下來要發</b><span class="lab" id="qn"></span></div>
+   <div id="queue" style="margin-top:6px"></div>
+  </div>
+ </section>
+
+ <section id="t-props" class="hide">
+  <div class="card"><div class="lab">打開＝發文中，關掉＝暫停（下一篇開始生效）</div><div id="props" style="margin-top:4px"></div></div>
+ </section>
+
+ <section id="t-groups" class="hide">
+  <div class="card">
+   <input class="txt" id="gq" placeholder="搜尋社團名稱" style="margin-top:0">
+   <div class="chips" id="gchips"></div>
+   <div class="lab" id="gcount"></div>
+   <div id="groups" style="margin-top:4px"></div>
+  </div>
+ </section>
+
+ <section id="t-log" class="hide">
+  <div class="log" id="log"></div>
+  <button class="btn" style="margin-top:14px" id="logout">登出這支手機</button>
+ </section>
+</main>
+
+<nav id="nav" class="hide">
+ <button data-t="home" class="on"><b>▦</b>總覽</button>
+ <button data-t="props"><b>⌂</b>物件</button>
+ <button data-t="groups"><b>⚇</b>社團</button>
+ <button data-t="log"><b>▤</b>紀錄</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const cfg={apiKey:"AIzaSyCXEQwnS9wNMe83YJWFlvNWSII2aiLIq34",authDomain:"autopost-de811.firebaseapp.com",
+ databaseURL:"https://autopost-de811-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"autopost-de811",
+ storageBucket:"autopost-de811.firebasestorage.app",messagingSenderId:"165915844016",appId:"1:165915844016:web:46ae3f4904a2d8f1168a75"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S=null,G=[],uid=null,base=null,gfilter="sel",pending={},lastAck=0,demo=location.search.includes("demo");
+
+function toast(t,ms=3500){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",ms)}
+function show(id){for(const s of ["home","props","groups","log"])$("t-"+s).classList.toggle("hide",s!==id);
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+
+function send(type,arg){
+ if(demo){toast("（示範）已送出："+type);return}
+ base.child("cmd").push({type,arg:arg||null,ts:firebase.database.ServerValue.TIMESTAMP})
+  .then(()=>toast("已送出，等公司電腦執行（約 30 秒）…",5000)).catch(e=>toast("送出失敗："+e.message));
+}
+document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{if(!b.dataset.ask||confirm(b.dataset.ask))send(b.dataset.cmd)});
+
+const VERBS=[[/✅/,"成功","v-ok"],[/❌/,"失敗","v-del"],[/🗑/,"刪除","v-del"],[/⚠|略過/,"注意","v-skip"],[/⏳/,"等待","v-skip"]];
+function logLine(l){const m=l.match(/^(\d\d:\d\d:\d\d)\s?(.*)$/);let t=m?m[1].slice(0,5):"",b=(m?m[2]:l).trim(),v="",c="";
+ if(/^\(\d+\/\d+\).*→/.test(b)){v="發文";c="v-post";b=b.replace(/^\(\d+\/\d+\)\s*/,"")}
+ else for(const [re,vv,cc] of VERBS)if(re.test(b)){v=vv;c=cc;b=b.replace(/[✅❌🗑⚠⏳]\s*/g,"");break}
+ if(/^=+/.test(b)){b=b.replace(/=/g,"").trim();c="";v=""}
+ return `<div><t>${esc(t)}</t>${v?`<span class="${c}">${v}</span> `:""}${esc(b)}</div>`}
+
+function render(){
+ if(!S)return;
+ const age=Date.now()/1000-(S.updated||0);
+ $("upd").innerHTML=`${esc(S.pc||"")}<br>${age<90?"剛剛更新":Math.round(age/60)+" 分鐘前更新"}`;
+ const st=$("stale");
+ if(age>180){st.classList.remove("hide");const d=new Date((S.updated||0)*1000);
+  st.textContent=`公司電腦已經 ${Math.round(age/60)} 分鐘沒有回應（最後更新 ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}）。可能電腦關機、沒網路，或 AutoPost 沒開。按鈕要等它恢復才會執行。`}
+ else st.classList.add("hide");
+ const run=S.running,state=S.state||"閒置",p=$("pill");
+ const col=!run?["var(--green-t)","#166534"]:/休息|刪文|等你/.test(state)?["var(--orange-t)","#9a3412"]:["var(--blue-t)","#1e40af"];
+ p.style.background=col[0];p.style.color=col[1];
+ p.textContent="• "+(run?state+(S.total?` ${S.step}/${S.total}`:""):"閒置中");
+ $("sub").textContent=S.sub||"";$("detail").textContent=S.detail||"";
+ $("done").textContent=S.done||"0";$("target").textContent=S.target||"0";
+ const pct=S.target>0?Math.min(100,Math.round(S.done/S.target*100)):0;$("barv").style.width=pct+"%";
+ for(const k of ["wait","live","del","rej"]){const c=(S.cards||{})[k]||["-",""];$("c-"+k).textContent=c[0];$("c-"+k+"-s").textContent=c[1]||""}
+ $("b-show").classList.toggle("hide",!(run&&S.hidden));
+ document.querySelector('[data-cmd="stop"]').disabled=!run;
+ const q=S.queue||[];$("qn").textContent=`共 ${q.length>=20?"20+":q.length} 篇`;
+ $("queue").innerHTML=q.length?q.slice(0,12).map(r=>{const w=r[1]||"",cls=w.startsWith("待刪除")?"del":/^(之後|明天)/.test(w)?"later":"";
+  return `<div class="row q"><span class="w ${cls}">${esc(w.replace("今天 ",""))}</span><span class="n">${esc(r[2])}<br><span class="lab">${esc(r[3])}</span></span></div>`}).join(""):'<div class="lab" style="padding:10px 0">目前沒有排隊的貼文</div>';
+ $("props").innerHTML=(S.props||[]).map(p=>{const on=p.id in pending?pending[p.id]:p.active;
+  return `<div class="row"><span class="n">${esc(p.name)}<br><span class="lab" style="color:${on?"var(--green)":"var(--red)"}">${on?"● 發文中":"● 暫停"}</span></span>
+  <label class="sw ${p.id in pending?"wait":""}"><input type="checkbox" ${on?"checked":""} data-pid="${esc(p.id)}"><span></span></label></div>`}).join("")||'<div class="lab">沒有物件</div>';
+ document.querySelectorAll("[data-pid]").forEach(i=>i.onchange=()=>{pending[i.dataset.pid]=i.checked;send("prop",{id:i.dataset.pid,active:i.checked});render()});
+ $("log").innerHTML=(S.log||[]).slice().reverse().map(logLine).join("")||"還沒有紀錄";
+ renderGroups();
+}
+
+function renderGroups(){
+ const labs=[...new Set(G.flatMap(g=>g.l||[]))];
+ const chips=[["sel","已勾選"],["normal","一般社團"],["all","全部"],...labs.map(l=>["L:"+l,l])];
+ $("gchips").innerHTML=chips.map(([k,t])=>`<button class="chip ${gfilter===k?"on":""}" data-f="${esc(k)}">${esc(t)}</button>`).join("");
+ document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{gfilter=b.dataset.f;renderGroups()});
+ const q=$("gq").value.trim().toLowerCase();
+ const isOn=g=>g.u in pending?pending[g.u]:g.s;
+ let list=G.filter(g=>(!q||g.n.toLowerCase().includes(q))&&(gfilter==="all"||(gfilter==="sel"&&isOn(g))||(gfilter==="normal"&&/一般/.test(g.k))||(gfilter.startsWith("L:")&&(g.l||[]).includes(gfilter.slice(2)))));
+ $("gcount").textContent=`已勾選 ${G.filter(isOn).length} / ${G.length}　這裡列出 ${list.length} 個`;
+ $("groups").innerHTML=list.slice(0,200).map(g=>`<div class="row"><span class="n">${esc(g.n)}<br><span class="kind">${esc(g.k||"還沒分類")}</span>${(g.l||[]).map(l=>`<span class="tag">${esc(l)}</span>`).join("")}</span>
+  <label class="sw ${g.u in pending?"wait":""}"><input type="checkbox" ${isOn(g)?"checked":""} data-gu="${esc(g.u)}"><span></span></label></div>`).join("")+(list.length>200?'<div class="lab" style="padding:10px 0">太多了，請用搜尋縮小範圍</div>':"");
+ document.querySelectorAll("[data-gu]").forEach(i=>i.onchange=()=>{pending[i.dataset.gu]=i.checked;send("group",{url:i.dataset.gu,on:i.checked});renderGroups()});
+}
+$("gq").oninput=()=>renderGroups();
+setInterval(render,30000);
+
+if(demo){fetch("demo.json").then(r=>r.json()).then(d=>{S=d.state;G=d.groups;$("app").classList.remove("hide");$("nav").classList.remove("hide");render();
+ const t=new URLSearchParams(location.search).get("tab");if(t)show(t)})}
+else{
+ firebase.initializeApp(cfg);
+ firebase.auth().onAuthStateChanged(u=>{
+  if(!u){$("login").classList.remove("hide");$("app").classList.add("hide");$("nav").classList.add("hide");return}
+  uid=u.uid;base=firebase.database().ref("users/"+uid);
+  $("login").classList.add("hide");$("app").classList.remove("hide");$("nav").classList.remove("hide");
+  base.child("state").on("value",s=>{S=s.val();if(S){for(const p of S.props||[])if(pending[p.id]===p.active)delete pending[p.id];render()}
+   else{$("detail").textContent="還沒收到公司電腦的資料：請在電腦的 AutoPost 左上角按「📱 手機查看」登入同一組帳號。"}});
+  base.child("groups").on("value",s=>{G=s.val()||[];for(const g of G)if(pending[g.u]===g.s)delete pending[g.u];renderGroups()});
+  base.child("ack").on("value",s=>{const a=s.val();if(a&&a.ts>lastAck){if(lastAck)toast((a.ok?"✓ ":"✗ ")+a.msg,5000);lastAck=a.ts}});
+ });
+ $("lbtn").onclick=()=>{$("lerr").textContent="登入中…";
+  firebase.auth().signInWithEmailAndPassword($("em").value.trim(),$("pw").value).then(()=>$("lerr").textContent="")
+  .catch(e=>$("lerr").textContent=/invalid|wrong|not-found/i.test(e.code)?"帳號或密碼不對":/too-many/.test(e.code)?"試太多次了，請稍後再試":"登入失敗："+e.message)};
+ $("logout").onclick=()=>{if(confirm("登出這支手機？"))firebase.auth().signOut()};
+}
+</script>
+</body>
+</html>
