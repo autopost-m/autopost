@@ -83,6 +83,7 @@ input.txt{width:100%;font-size:16px;padding:12px;border:1px solid #cbd5e1;border
  <div id="stale" class="warn hide"></div>
  <div id="ubar" class="ubar hide"><span id="utext"></span><button class="btn pri" id="ubtn">處理</button></div>
 
+ <div id="nbar" class="ubar hide" style="background:var(--blue-t);color:#1e40af"><span id="ntext">開啟通知，照片傳不上去、FB 沒登入時手機會跳提醒</span><button class="btn pri" id="nbtn">開啟</button></div>
  <section id="t-home">
   <div class="card">
    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
@@ -128,6 +129,13 @@ input.txt{width:100%;font-size:16px;padding:12px;border:1px solid #cbd5e1;border
  </section>
 
  <section id="t-log" class="hide">
+  <div class="card" id="ncard">
+   <b>手機通知</b>
+   <div class="lab" id="nstat" style="margin:6px 0 10px">檢查中…</div>
+   <button class="btn pri" id="non">開啟通知</button>
+   <button class="btn hide" id="ntest" style="margin-top:10px">傳一則測試通知</button>
+   <button class="btn hide" id="noff" style="margin-top:10px;border:0;color:var(--gray)">這支手機不要再收通知</button>
+  </div>
   <div class="log" id="log"></div>
   <button class="btn" style="margin-top:14px" id="logout">登出這支手機</button>
  </section>
@@ -237,6 +245,60 @@ function sendU(del){const all=[...document.querySelectorAll("[data-uu]")];
  const now=d.length?confirm("要現在就刪嗎？\n（按「取消」＝下一個時段開始時再刪）"):false;
  for(const u of [...d,...k])udone[u]=1;closeU();render();send("unchk",{del:d,keep:k,now})}
 $("udel").onclick=()=>sendU(true);$("ukeep").onclick=()=>sendU(false);
+
+// ---------- 手機通知（iPhone：要先「加入主畫面」，從桌面圖示打開） ----------
+const VAPID="BB5Nzzs2HEjPhS37Zz0PZlz0nw6mH-5AABqCwywW91DpM-qPge0TF2LzAvuiBcD0ryUXu3nizNJum8NHr139SOA";
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const standalone=window.navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+const pushOK="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+let swReg=null,payUrl="";
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(r=>{swReg=r;nRefresh()}).catch(()=>{});
+const u8=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function subId(ep){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ep));return [...new Uint8Array(h)].slice(0,10).map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function nRefresh(){
+ const st=$("nstat"),on=$("non"),t=$("ntest"),off=$("noff"),bar=$("nbar");
+ const set=(msg,showOn,isOn)=>{st.textContent=msg;on.classList.toggle("hide",!showOn);t.classList.toggle("hide",!isOn);off.classList.toggle("hide",!isOn);
+  bar.classList.toggle("hide",!(showOn&&!demo&&localStorage.getItem("nbar_x")!=="1"))};
+ if(!pushOK){
+  if(isIOS&&!standalone){set("iPhone 要先把這個網頁加到桌面：按 Safari 下方的「分享」→「加入主畫面」，再從桌面的 AutoPost 圖示打開，就能開啟通知（需要 iOS 16.4 以上）。",false,false);
+   $("nbar").classList.toggle("hide",demo||localStorage.getItem("nbar_x")==="1");$("ntext").textContent="想收通知：按「分享」→「加入主畫面」，從桌面圖示打開";$("nbtn").textContent="知道了";return}
+  set("這個瀏覽器不支援通知。Android 請用 Chrome；iPhone 請加入主畫面後從桌面打開。",false,false);return}
+ if(Notification.permission==="denied"){set("通知被關掉了：到手機「設定 → 通知 → AutoPost」打開允許通知，再回來這裡。",false,false);return}
+ const sub=swReg&&await swReg.pushManager.getSubscription();
+ if(sub&&Notification.permission==="granted"){set("✓ 這支手機已開啟通知。照片傳不上去、FB 沒登入、授權快到期時，公司電腦會通知你。",false,true);if(base)saveSub(sub)}
+ else set("還沒開啟。開啟後，照片傳不上去、FB 沒登入、授權快到期時，手機會跳通知。",true,false);
+}
+async function saveSub(sub){if(!base)return;const j=sub.toJSON();
+ await base.child("push/"+await subId(j.endpoint)).set({sub:JSON.stringify(j),ua:navigator.userAgent.slice(0,120),ts:firebase.database.ServerValue.TIMESTAMP})}
+async function nOn(){
+ if(demo){toast("（示範）");return}
+ if(!pushOK){nRefresh();return}
+ try{
+  const perm=await Notification.requestPermission();
+  if(perm!=="granted"){toast("沒有允許通知");nRefresh();return}
+  swReg=swReg||await navigator.serviceWorker.ready;
+  let sub=await swReg.pushManager.getSubscription();
+  if(!sub)sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
+  await saveSub(sub);toast("已開啟通知");nRefresh();
+ }catch(e){toast("開啟失敗："+e.message,6000)}
+}
+async function nTest(){
+ try{
+  if(!payUrl){const c=(await firebase.database().ref("config").once("value")).val()||{};payUrl=String(c.pay_url||"")}
+  if(!/^https:/.test(payUrl)){toast("提供程式的人還沒設定好通知功能",5000);return}
+  const r=await fetch(payUrl.replace(/\/$/,"")+"/push",{method:"POST",headers:{"Content-Type":"text/plain"},
+   body:JSON.stringify({token:await firebase.auth().currentUser.getIdToken(),title:"AutoPost 測試通知",body:"收到這則就代表通知設定好了 👍",tag:"test"})});
+  const j=await r.json();toast(j.ok?(j.sent?`已送出，幾秒內會跳通知（${j.sent} 支手機）`:"沒有送出：這支手機還沒登記，請先按「開啟通知」"):"送不出去："+j.error,6000)
+ }catch(e){toast("送不出去："+e.message,6000)}
+}
+async function nOff(){
+ if(!confirm("這支手機不要再收通知？"))return;
+ const sub=swReg&&await swReg.pushManager.getSubscription();
+ if(sub){if(base)await base.child("push/"+await subId(sub.endpoint)).remove();await sub.unsubscribe()}
+ toast("已關閉這支手機的通知");nRefresh();
+}
+$("non").onclick=nOn;$("ntest").onclick=nTest;$("noff").onclick=nOff;
+$("nbtn").onclick=()=>{if($("nbtn").textContent==="知道了"){localStorage.setItem("nbar_x","1");$("nbar").classList.add("hide")}else nOn()};
 setInterval(render,30000);
 
 if(demo){fetch("demo.json").then(r=>r.json()).then(d=>{S=d.state;G=d.groups;$("app").classList.remove("hide");$("nav").classList.remove("hide");render();
@@ -247,6 +309,7 @@ else{
   if(!u){$("login").classList.remove("hide");$("app").classList.add("hide");$("nav").classList.add("hide");return}
   uid=u.uid;base=firebase.database().ref("users/"+uid);
   $("login").classList.add("hide");$("app").classList.remove("hide");$("nav").classList.remove("hide");
+  nRefresh();
   base.child("state").on("value",s=>{S=s.val();if(S){const still=new Set((S.unchk||[]).map(x=>x.u));for(const u in udone)if(!still.has(u))delete udone[u];for(const p of S.props||[])if(pending[p.id]===p.active)delete pending[p.id];render()}
    else{$("detail").textContent="還沒收到公司電腦的資料：請在電腦的 AutoPost 左上角按「📱 手機查看」登入同一組帳號。"}});
   base.child("groups").on("value",s=>{G=s.val()||[];for(const g of G)if(pending[g.u]===g.s)delete pending[g.u];renderGroups()});
