@@ -44,7 +44,7 @@ nav button b{display:block;font-size:19px;margin-bottom:1px}
 nav button.on{color:var(--blue);font-weight:700}
 .toast{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));background:#0f172a;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;z-index:9;display:none}
 .warn{background:var(--orange-t);color:#9a3412;border-radius:12px;padding:11px 13px;font-size:13px;margin-bottom:12px}
-input.txt{width:100%;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:11px;margin-top:6px;font-family:inherit}
+input.txt,select.txt{width:100%;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:11px;margin-top:6px;font-family:inherit}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:10px 0 4px;padding-bottom:2px}
 .chip{flex:none;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-family:inherit;color:var(--ink)}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -63,6 +63,31 @@ input.txt{width:100%;font-size:16px;padding:12px;border:1px solid #cbd5e1;border
 .sheet{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
 .ck{width:22px;height:22px;flex:none;accent-color:var(--blue)}
 #ulist .n{white-space:normal}
+
+.sec{display:block}
+.qbar{display:flex;align-items:flex-end;gap:7px;height:78px;margin-top:8px}
+.qbar div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:var(--gray)}
+.qbar i{display:block;width:100%;border-radius:4px 4px 0 0;background:#1D9E75}
+.qbar i.f{background:#E24B4A;border-radius:4px 4px 0 0}
+.seg{display:flex;background:#eef1f6;border-radius:10px;padding:3px;margin:8px 0}
+.seg button{flex:1;border:0;background:none;padding:8px 0;border-radius:8px;font-size:13px;font-family:inherit;color:var(--ink)}
+.seg button.on{background:#fff;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+select.txt{appearance:none;background:#fff}
+.mi{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.mi:first-child{border-top:0}.mi .ic{font-size:19px;color:var(--blue);width:22px;text-align:center}.mi .n{flex:1}.mi .ar{color:#94a3b8}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{font-size:12px;color:var(--gray);text-align:center}
+.cal .d{border:1px solid var(--line);border-radius:8px;min-height:50px;padding:3px 4px;font-size:11px;color:var(--gray);background:#fff}
+.cal .d b{display:block;font-size:15px;color:var(--ink)}.cal .d.g{background:var(--green-t)}.cal .d.y{background:var(--orange-t)}.cal .d.t{outline:2px solid var(--blue)}
+.cal .d .x{color:var(--red);font-size:10px}.cal .d .m{color:#6d28d9;font-size:10px}
+.bk{border:0;background:none;color:var(--blue);font-size:15px;font-family:inherit;padding:0 0 10px;font-weight:700}
+.sl{background:#f6f8fb;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.sl input,.sl select{font-size:16px;padding:8px;border:1px solid #cbd5e1;border-radius:9px;font-family:inherit;width:84px;text-align:center;background:#fff;color:var(--ink)}
+.sl select{appearance:none;-webkit-appearance:none}
+.sl input.s{width:64px}
+.ck2{width:24px;height:24px;flex:none;accent-color:var(--blue)}
+.exp{background:#f6f8fb;border-radius:10px;padding:8px 10px;margin:0 0 8px;font-size:12px;color:var(--gray)}
+.st-ok{color:var(--green)}.st-bad{color:var(--red)}.st-wait{color:#b45309}
 </style>
 </head>
 <body>
@@ -81,54 +106,108 @@ input.txt{width:100%;font-size:16px;padding:12px;border:1px solid #cbd5e1;border
 
 <main id="app" class="hide">
  <div id="stale" class="warn hide"></div>
- <div id="ubar" class="ubar hide"><span id="utext"></span><button class="btn pri" id="ubtn">處理</button></div>
+ <div id="nbar" class="ubar hide" style="background:var(--blue-t);color:#1e40af"><span id="ntext">開啟通知，發完、商品上好、出問題時手機會跳提醒</span><button class="btn pri" id="nbtn">開啟</button></div>
 
- <div id="nbar" class="ubar hide" style="background:var(--blue-t);color:#1e40af"><span id="ntext">開啟通知，照片傳不上去、FB 沒登入時手機會跳提醒</span><button class="btn pri" id="nbtn">開啟</button></div>
  <section id="t-home">
   <div class="card">
    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
     <span class="pill" id="pill">• 閒置中</span><span class="lab" id="sub" style="text-align:right"></span>
    </div>
-   <div id="detail" style="font-size:13px;margin-top:8px;color:var(--gray)"></div>
-   <div style="margin-top:10px" class="big"><span id="done">-</span> <small>/ <span id="target">-</span> 今天</small></div>
-   <div class="bar"><i id="barv" style="width:0"></i></div>
+   <div class="lab" style="margin-top:10px">今日發文</div>
+   <div class="big"><span id="done">-</span> <small id="dsub">篇</small></div>
+   <div id="detail" style="font-size:13px;margin-top:4px;color:var(--gray)"></div>
   </div>
   <div class="grid2">
-   <div class="card"><div class="lab">今日等待發文</div><div class="num" id="c-wait">-</div><div class="lab" id="c-wait-s"></div></div>
-   <div class="card"><div class="lab">目前在架貼文</div><div class="num" id="c-live">-</div><div class="lab" id="c-live-s"></div></div>
-   <div class="card"><div class="lab">到期待刪除</div><div class="num" id="c-del" style="color:var(--orange)">-</div><div class="lab" id="c-del-s"></div></div>
-   <div class="card"><div class="lab">被拒絕（近 7 天）</div><div class="num" id="c-rej" style="color:var(--red)">-</div><div class="lab" id="c-rej-s"></div></div>
+   <button class="btn pri" data-cmd="post" data-ask="不管時段，馬上把今天剩下的篇數發完？">▶ 立即發文</button>
+   <button class="btn dan" data-cmd="stop" data-ask="確定停止機器人？（正在打的那篇不會發出去）">■ 停止</button>
   </div>
-  <div class="card">
-   <div class="lab" style="margin-bottom:10px">遠端控制（公司電腦約 30 秒內執行）</div>
-   <div class="grid2" style="margin:0">
-    <button class="btn pri" data-cmd="post" data-ask="不管時段，馬上把今天剩下的篇數發完？">▶ 立即發文</button>
-    <button class="btn dan" data-cmd="stop" data-ask="確定停止機器人？（正在打的那篇不會發出去）">■ 停止</button>
-    <button class="btn" data-cmd="clean" data-ask="現在刪除到期的貼文？">刪除到期貼文</button>
-    <button class="btn" data-cmd="stats" data-ask="現在到 FB 核對各社團的發文狀態？">核對發文狀況</button>
-   </div>
-   <button class="btn" data-cmd="show" style="margin-top:10px" id="b-show">在公司電腦上叫出瀏覽器</button>
+  <button class="btn hide" data-cmd="show" style="margin-bottom:12px" id="b-show">在公司電腦上叫出瀏覽器</button>
+  <div class="grid2">
+   <div class="card"><div class="lab">近 7 天發成功</div><div class="num" id="s-ok">-</div><div class="lab" id="s-oks"></div></div>
+   <div class="card"><div class="lab">近 7 天失敗</div><div class="num" id="s-f" style="color:var(--red)">-</div><div class="lab" id="s-fs"></div></div>
   </div>
+  <div class="card"><div style="display:flex;justify-content:space-between"><b>每天發文</b><span class="lab"><span style="color:#1D9E75">■</span> 成功 <span style="color:#E24B4A">■</span> 失敗</span></div><div class="qbar" id="bars"></div></div>
   <div class="card">
    <div style="display:flex;justify-content:space-between"><b>接下來要發</b><span class="lab" id="qn"></span></div>
    <div id="queue" style="margin-top:6px"></div>
   </div>
+  <div class="log" id="log"></div>
  </section>
 
  <section id="t-props" class="hide">
-  <div class="card"><div class="lab">打開＝發文中，關掉＝暫停（下一篇開始生效）</div><div id="props" style="margin-top:4px"></div></div>
+  <div class="card"><div class="lab">打開＝發文中，關掉＝暫停。點物件名稱看發文狀況。</div><div id="props" style="margin-top:4px"></div></div>
  </section>
 
- <section id="t-groups" class="hide">
+ <section id="t-del" class="hide">
   <div class="card">
-   <input class="txt" id="gq" placeholder="搜尋社團名稱" style="margin-top:0">
-   <div class="chips" id="gchips"></div>
-   <div class="lab" id="gcount"></div>
-   <div id="groups" style="margin-top:4px"></div>
+   <b>刪文</b><div class="lab" id="dhint" style="margin-top:2px"></div>
+   <div class="lab" style="margin-top:12px">物件</div>
+   <select class="txt" id="dprop"></select>
+   <div class="lab" style="margin-top:12px">刪哪些</div>
+   <div class="seg" id="dmode"><button data-v="days" class="on">發文超過幾天</button><button data-v="all">全部在架的</button></div>
+   <div id="ddaysw" style="display:flex;align-items:center;gap:8px;font-size:15px">超過 <input class="txt" id="ddays" type="number" inputmode="numeric" min="0" max="365" value="7" style="width:90px;margin:0;text-align:center"> 天以上的</div>
+   <div class="seg" id="dkind"><button data-v="both" class="on">一般＋商品</button><button data-v="n">只一般</button><button data-v="m">只商品</button></div>
+   <div id="dprev" style="font-size:15px;margin:10px 0"></div>
+   <button class="btn dan" id="dgo">開始刪文（電腦執行）</button>
   </div>
  </section>
 
- <section id="t-log" class="hide">
+ <section id="t-mk" class="hide">
+  <div class="card">
+   <b>商品</b><div class="lab" id="mkhint" style="margin-top:2px"></div>
+   <div id="mkl" style="margin-top:6px"></div>
+  </div>
+  <div class="card"><b>刊登紀錄</b><div id="mkh" style="margin-top:6px"></div></div>
+ </section>
+
+ <section id="t-more" class="hide">
+  <div class="card">
+   <div class="mi" data-go="cal"><span class="ic">▦</span><span class="n">發文日曆</span><span class="ar">›</span></div>
+   <div class="mi" data-go="hist"><span class="ic">▤</span><span class="n">發文紀錄</span><span class="ar">›</span></div>
+   <div class="mi" data-go="sched"><span class="ic">◷</span><span class="n">排程<br><span class="lab" id="schs"></span></span><span class="ar">›</span></div>
+   <div class="mi" data-go="noti"><span class="ic">◉</span><span class="n">通知設定</span><span class="ar">›</span></div>
+   <div class="mi" id="b-stats"><span class="ic">↻</span><span class="n">到 FB 核對發文狀態<br><span class="lab">電腦會逐個社團去看，約幾十分鐘</span></span></div>
+   <div class="mi" id="logout"><span class="ic">⎋</span><span class="n">登出這支手機<br><span class="lab" id="who"></span></span></div>
+  </div>
+ </section>
+
+ <section id="t-cal" class="hide">
+  <button class="bk" data-go="more">‹ 更多</button>
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><button class="chip" id="cprev">‹</button><b id="ctitle"></b><button class="chip" id="cnext">›</button></div>
+   <div class="cal" id="calg"></div>
+   <div class="lab" style="margin-top:8px">綠＝發滿當天目標・黃＝沒發滿・<span style="color:var(--red)">！</span>失敗・<span style="color:#6d28d9">商</span>商品刊登</div>
+   <div class="exp" id="cdet" style="margin-top:10px;font-size:14px;color:var(--ink)">點日期看明細</div>
+  </div>
+ </section>
+
+ <section id="t-hist" class="hide">
+  <button class="bk" data-go="more">‹ 更多</button>
+  <div class="card">
+   <div class="seg" id="hseg"><button data-v="all" class="on">全部</button><button data-v="bad">失敗</button><button data-v="wait">處理中</button><button data-v="mk">商品</button></div>
+   <div id="hl"></div>
+  </div>
+ </section>
+
+ <section id="t-sched" class="hide">
+  <button class="bk" data-go="more">‹ 更多</button>
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;align-items:center"><b>每天自動執行</b><label class="sw" id="sonw"><input type="checkbox" id="son"><span></span></label></div>
+   <div class="lab" id="sonl" style="margin-top:4px"></div>
+  </div>
+  <div class="card">
+   <div class="sl" style="display:flex;align-items:center;gap:6px;justify-content:space-between"><b>每天篇數</b><span><input class="s" id="sdmin" type="number" inputmode="numeric"> ～ <input class="s" id="sdmax" type="number" inputmode="numeric"> 篇</span></div>
+   <div id="sslots"></div>
+   <button class="chip" id="sadd" style="margin-bottom:10px">＋ 新增時段</button>
+   <div class="sl" style="font-size:14px">每篇間隔 <input class="s" id="sgmin" type="number" inputmode="numeric"> ～ <input class="s" id="sgmax" type="number" inputmode="numeric"> 分鐘<br><div style="margin-top:8px">同物件重發間隔 <input class="s" id="srep" type="number" inputmode="numeric"> 天</div></div>
+   <div id="ssum" style="font-size:14px;margin:6px 0 10px"></div>
+   <button class="btn pri" id="ssave">儲存，傳給電腦套用</button>
+   <div class="lab" style="margin-top:8px">電腦收到後自動重設排程（約 30 秒）。正在發文的時段發完才用新設定。</div>
+  </div>
+ </section>
+
+ <section id="t-noti" class="hide">
+  <button class="bk" data-go="more">‹ 更多</button>
   <div class="card" id="ncard">
    <b>手機通知</b>
    <div class="lab" id="nstat" style="margin:6px 0 10px">檢查中…</div>
@@ -136,26 +215,22 @@ input.txt{width:100%;font-size:16px;padding:12px;border:1px solid #cbd5e1;border
    <button class="btn hide" id="ntest" style="margin-top:10px">傳一則測試通知</button>
    <button class="btn hide" id="noff" style="margin-top:10px;border:0;color:var(--gray)">這支手機不要再收通知</button>
   </div>
-  <div class="log" id="log"></div>
-  <button class="btn" style="margin-top:14px" id="logout">登出這支手機</button>
+  <div class="card">
+   <div class="row"><span class="n">每天發完通知我</span><label class="sw"><input type="checkbox" id="nf-done"><span></span></label></div>
+   <div class="row"><span class="n">商品上架完成通知我</span><label class="sw"><input type="checkbox" id="nf-mk"><span></span></label></div>
+   <div class="row"><span class="n">失敗、停止、FB 沒登入</span><span class="lab">一定通知</span></div>
+  </div>
  </section>
 </main>
 
 <nav id="nav" class="hide">
  <button data-t="home" class="on"><b>▦</b>總覽</button>
  <button data-t="props"><b>⌂</b>物件</button>
- <button data-t="groups"><b>⚇</b>社團</button>
- <button data-t="log"><b>▤</b>紀錄</button>
+ <button data-t="del"><b>⌫</b>刪文</button>
+ <button data-t="mk"><b>▣</b>商品</button>
+ <button data-t="more"><b>⋯</b>更多</button>
 </nav>
 <div class="toast" id="toast"></div>
-<div class="modal hide" id="umodal"><div class="sheet">
- <div style="font-size:18px;font-weight:800">這些社團還有貼文在架上</div>
- <div class="lab" style="margin:4px 0 8px">打勾的會刪掉；沒打勾的保留。社團已經取消勾選，不會再發新文。</div>
- <div id="ulist"></div>
- <button class="btn dan" style="margin-top:14px" id="udel">刪除勾選的貼文</button>
- <button class="btn" style="margin-top:10px" id="ukeep">保留，不要刪</button>
- <button class="btn" style="margin-top:10px;border:0;color:var(--gray)" id="ucancel">先不處理</button>
-</div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -166,19 +241,23 @@ const cfg={apiKey:"AIzaSyCXEQwnS9wNMe83YJWFlvNWSII2aiLIq34",authDomain:"autopost
  storageBucket:"autopost-de811.firebasestorage.app",messagingSenderId:"165915844016",appId:"1:165915844016:web:46ae3f4904a2d8f1168a75"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let S=null,G=[],uid=null,base=null,gfilter="sel",pending={},lastAck=0,demo=location.search.includes("demo");
-
+let S=null,B={},uid=null,base=null,pending={},mkpend={},lastAck=0,demo=location.search.includes("demo"),cur="home",openP=null;
+let hf="all",dmode="days",dkind="both",calM=null,schedDirty=false,SL=null;
+const TABS=["home","props","del","mk","more","cal","hist","sched","noti"],NAVOF={cal:"more",hist:"more",sched:"more",noti:"more"};
 function toast(t,ms=3500){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",ms)}
-function show(id){for(const s of ["home","props","groups","log"])$("t-"+s).classList.toggle("hide",s!==id);
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===id));window.scrollTo(0,0)}
+function show(id){cur=id;for(const s of TABS)$("t-"+s).classList.toggle("hide",s!==id);
+ const nv=NAVOF[id]||id;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===nv));
+ if(id==="sched"){schedDirty=false;SL=null;renderSched()}if(id==="cal")renderCal();window.scrollTo(0,0)}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
-
-function send(type,arg){
- if(demo){toast("（示範）已送出："+type);return}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+const offline=()=>!S||Date.now()/1000-(S.updated||0)>150;
+function send(type,arg,msg){
+ if(demo){toast("（示範）已送出："+type);return true}
+ if(offline()){toast("電腦離線：公司電腦要開著、AutoPost 要開著，才能執行",5000);return false}
  base.child("cmd").push({type,arg:arg||null,ts:firebase.database.ServerValue.TIMESTAMP})
-  .then(()=>toast("已送出，等公司電腦執行（約 30 秒）…",5000)).catch(e=>toast("送出失敗："+e.message));
-}
+  .then(()=>toast(msg||"已送出，等電腦執行（約 30 秒）…",5000)).catch(e=>toast("送出失敗："+e.message));return true}
 document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{if(!b.dataset.ask||confirm(b.dataset.ask))send(b.dataset.cmd)});
+$("b-stats").onclick=()=>{if(confirm("現在到 FB 核對各社團的發文狀態？（約幾十分鐘）"))send("stats")};
 
 const VERBS=[[/✅/,"成功","v-ok"],[/❌/,"失敗","v-del"],[/🗑/,"刪除","v-del"],[/⚠|略過/,"注意","v-skip"],[/⏳/,"等待","v-skip"]];
 function logLine(l){const m=l.match(/^(\d\d:\d\d:\d\d)\s?(.*)$/);let t=m?m[1].slice(0,5):"",b=(m?m[2]:l).trim(),v="",c="";
@@ -186,65 +265,144 @@ function logLine(l){const m=l.match(/^(\d\d:\d\d:\d\d)\s?(.*)$/);let t=m?m[1].sl
  else for(const [re,vv,cc] of VERBS)if(re.test(b)){v=vv;c=cc;b=b.replace(/[✅❌🗑⚠⏳]\s*/g,"");break}
  if(/^=+/.test(b)){b=b.replace(/=/g,"").trim();c="";v=""}
  return `<div><t>${esc(t)}</t>${v?`<span class="${c}">${v}</span> `:""}${esc(b)}</div>`}
+const pctTxt=(a,b)=>b>0?(a>=b?"↑ ":"↓ ")+Math.abs(Math.round((a-b)/b*100))+"%　前 7 天 "+b:"前 7 天 "+b;
+const stCls=s=>/拒絕|失敗|刪除失敗/.test(s)?"st-bad":/處理中|待/.test(s)?"st-wait":/已發佈|成功/.test(s)?"st-ok":"";
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 
 function render(){
  if(!S)return;
  const age=Date.now()/1000-(S.updated||0);
- $("upd").innerHTML=`${esc(S.pc||"")}<br>${age<90?"剛剛更新":Math.round(age/60)+" 分鐘前更新"}`;
+ $("upd").innerHTML=`${esc(S.pc||"")}<br>${age<90?"<span style='color:#4ade80'>● 電腦在線</span>":"<span style='color:#fca5a5'>● 電腦離線</span>"}`;
  const st=$("stale");
- if(age>180){st.classList.remove("hide");const d=new Date((S.updated||0)*1000);
-  st.textContent=`公司電腦已經 ${Math.round(age/60)} 分鐘沒有回應（最後更新 ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}）。可能電腦關機、沒網路，或 AutoPost 沒開。按鈕要等它恢復才會執行。`}
+ if(age>150){st.classList.remove("hide");const d=new Date((S.updated||0)*1000);
+  st.textContent=`電腦離線：已經 ${Math.round(age/60)} 分鐘沒有回應（最後 ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}）。可能關機、沒網路或 AutoPost 沒開，按鈕要等它恢復才能用。`}
  else st.classList.add("hide");
  const run=S.running,state=S.state||"閒置",p=$("pill");
  const col=!run?["var(--green-t)","#166534"]:/休息|刪文|等你/.test(state)?["var(--orange-t)","#9a3412"]:["var(--blue-t)","#1e40af"];
  p.style.background=col[0];p.style.color=col[1];
  p.textContent="• "+(run?state+(S.total?` ${S.step}/${S.total}`:""):"閒置中");
  $("sub").textContent=S.sub||"";$("detail").textContent=S.detail||"";
- $("done").textContent=S.done||"0";$("target").textContent=S.target||"0";
- const pct=S.target>0?Math.min(100,Math.round(S.done/S.target*100)):0;$("barv").style.width=pct+"%";
- for(const k of ["wait","live","del","rej"]){const c=(S.cards||{})[k]||["-",""];$("c-"+k).textContent=c[0];$("c-"+k+"-s").textContent=c[1]||""}
+ const T=S.today||{all:+S.done||0,norm:+S.done||0,mk:0};
+ $("done").textContent=T.all;$("dsub").textContent=`篇（一般 ${T.norm}＋商品 ${T.mk}）`;
  $("b-show").classList.toggle("hide",!(run&&S.hidden));
  document.querySelector('[data-cmd="stop"]').disabled=!run;
- const q=S.queue||[];$("qn").textContent=`共 ${q.length>=20?"20+":q.length} 篇`;
- $("queue").innerHTML=q.length?q.slice(0,12).map(r=>{const w=r[1]||"",cls=w.startsWith("待刪除")?"del":/^(之後|明天)/.test(w)?"later":"";
-  return `<div class="row q"><span class="w ${cls}">${esc(w.replace("今天 ",""))}</span><span class="n">${esc(r[2])}<br><span class="lab">${esc(r[3])}</span></span></div>`}).join(""):'<div class="lab" style="padding:10px 0">目前沒有排隊的貼文</div>';
- $("props").innerHTML=(S.props||[]).map(p=>{const on=p.id in pending?pending[p.id]:p.active;
-  return `<div class="row"><span class="n">${esc(p.name)}<br><span class="lab" style="color:${on?"var(--green)":"var(--red)"}">${on?"● 發文中":"● 暫停"}</span></span>
-  <label class="sw ${p.id in pending?"wait":""}"><input type="checkbox" ${on?"checked":""} data-pid="${esc(p.id)}"><span></span></label></div>`}).join("")||'<div class="lab">沒有物件</div>';
- document.querySelectorAll("[data-pid]").forEach(i=>i.onchange=()=>{pending[i.dataset.pid]=i.checked;send("prop",{id:i.dataset.pid,active:i.checked});render()});
- const U=(S.unchk||[]).filter(x=>!(x.u in udone)),un=U.reduce((a,x)=>a+x.c,0);
- $("ubar").classList.toggle("hide",!U.length);
- if(U.length){$("utext").textContent=`取消勾選的社團裡，有 ${U.length} 個還有 ${un} 篇在架上`;$("ubtn").textContent=`處理這 ${un} 篇`}
- $("log").innerHTML=(S.log||[]).slice().reverse().map(logLine).join("")||"還沒有紀錄";
- renderGroups();
+ const s7=S.s7||[0,0,0,0];$("s-ok").textContent=s7[0];$("s-oks").textContent=pctTxt(s7[0],s7[1]);$("s-f").textContent=s7[2];$("s-fs").textContent=pctTxt(s7[2],s7[3]);
+ const D=S.days||{},td=new Date(),ds=[];for(let i=6;i>=0;i--){const d=new Date(td);d.setDate(td.getDate()-i);ds.push(d)}
+ const mx=Math.max(1,...ds.map(d=>{const v=D[ymd(d)]||[0,0];return v[0]+v[1]}));
+ $("bars").innerHTML=ds.map((d,i)=>{const v=D[ymd(d)]||[0,0];return `<div><span style="font-size:10px;color:var(--ink)">${v[0]||""}</span>${v[1]?`<i class="f" style="height:${v[1]/mx*56}px"></i>`:""}<i style="height:${v[0]/mx*56}px;${v[1]?"border-radius:0":""}"></i>${i===6?"今天":"週"+"日一二三四五六"[d.getDay()]}</div>`}).join("");
+ const q=S.queue||[];$("qn").textContent=`共 ${q.length>=20?"20+":q.length} 筆`;
+ $("queue").innerHTML=q.length?q.slice(0,10).map(r=>{const w=r[1]||"",cls=/^(之後|明天)/.test(w)?"later":"",mk=/商品/.test(r[3]||"")||/商品/.test(w);
+  return `<div class="row q"><span class="w ${cls}" ${mk?'style="background:#ede9fe;color:#5b21b6"':""}>${esc(w.replace("今天 ",""))}</span><span class="n">${esc(r[2])}<br><span class="lab">${esc(r[3])}</span></span></div>`}).join(""):'<div class="lab" style="padding:10px 0">目前沒有排隊的貼文</div>';
+ $("log").innerHTML=(S.log||[]).slice(-12).reverse().map(logLine).join("")||"還沒有紀錄";
+ const sc=S.sched||{};$("schs").textContent=sc.slots?`${sc.on?"每天自動執行":"自動執行關閉"}・每天 ${sc.dmin===sc.dmax?sc.dmax:sc.dmin+"～"+sc.dmax} 篇・${sc.slots.length} 個時段`:"";
+ const nf=S.notify||{};$("nf-done").checked=nf.done!==false;$("nf-mk").checked=nf.mk!==false;
+ renderProps();renderMk();renderDel();renderHist();if(cur==="cal")renderCal();if(cur==="sched"&&!schedDirty)renderSched();
 }
 
-function renderGroups(){
- const labs=[...new Set(G.flatMap(g=>g.l||[]))];
- const chips=[["sel","已勾選"],["normal","一般社團"],["all","全部"],...labs.map(l=>["L:"+l,l])];
- $("gchips").innerHTML=chips.map(([k,t])=>`<button class="chip ${gfilter===k?"on":""}" data-f="${esc(k)}">${esc(t)}</button>`).join("");
- document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{gfilter=b.dataset.f;renderGroups()});
- const q=$("gq").value.trim().toLowerCase();
- const isOn=g=>g.u in pending?pending[g.u]:g.s;
- let list=G.filter(g=>(!q||g.n.toLowerCase().includes(q))&&(gfilter==="all"||(gfilter==="sel"&&isOn(g))||(gfilter==="normal"&&/一般/.test(g.k))||(gfilter.startsWith("L:")&&(g.l||[]).includes(gfilter.slice(2)))));
- $("gcount").textContent=`已勾選 ${G.filter(isOn).length} / ${G.length}　這裡列出 ${list.length} 個`;
- $("groups").innerHTML=list.slice(0,200).map(g=>`<div class="row"><span class="n">${esc(g.n)}<br><span class="kind">${esc(g.k||"還沒分類")}</span>${(g.l||[]).map(l=>`<span class="tag">${esc(l)}</span>`).join("")}</span>
-  <label class="sw ${g.u in pending?"wait":""}"><input type="checkbox" ${isOn(g)?"checked":""} data-gu="${esc(g.u)}"><span></span></label></div>`).join("")+(list.length>200?'<div class="lab" style="padding:10px 0">太多了，請用搜尋縮小範圍</div>':"");
- document.querySelectorAll("[data-gu]").forEach(i=>i.onchange=()=>{pending[i.dataset.gu]=i.checked;send("group",{url:i.dataset.gu,on:i.checked});renderGroups()});
+function propList(){const bp={};for(const x of B.props||[])bp[x.id]=x;return (S.props||[]).map(p=>Object.assign({},bp[p.id]||{},p))}
+function renderProps(){
+ const L=propList();
+ $("props").innerHTML=L.map(p=>{const on=p.id in pending?pending[p.id]:p.active,op=openP===p.id;
+  const sh=p.shelf?"商品在架":p.chk?"商品已勾，下個時段上":"";
+  return `<div class="row" style="align-items:flex-start"><span class="n" data-op="${esc(p.id)}" style="white-space:normal">${esc(p.name)} <span class="lab">${op?"▴":"▾"}</span><br>
+  <span class="lab" style="color:${on?"var(--green)":"var(--red)"}">${on?"● 發文中":"● 暫停"}</span><span class="lab">　今天 ${p.today??"-"}・在架 ${p.live??"-"}${sh?"・"+sh:""}</span></span>
+  <label class="sw ${p.id in pending?"wait":""}"><input type="checkbox" ${on?"checked":""} data-pid="${esc(p.id)}"><span></span></label></div>`+
+  (op?`<div class="exp">${(p.recs||[]).map(r=>`<div style="display:flex;gap:6px;padding:3px 0"><span>${esc(r[0])}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)">${esc(r[1])}${r[3]&&r[3]!=="一般"?` <span class="tag">${esc(r[3].replace("商品刊登・",""))}</span>`:""}</span><b class="${stCls(r[2])}">${esc(r[2])}</b></div>`).join("")||"還沒有發文紀錄"}
+   <div class="grid2" style="margin:10px 0 2px"><button class="btn" data-one="${esc(p.id)}" style="padding:10px 0;font-size:14px">只發這個物件 1 篇</button><button class="btn dan" data-pdel="${esc(p.id)}" style="padding:10px 0;font-size:14px">刪除這個物件的貼文</button></div></div>`:"")}).join("")||'<div class="lab">沒有物件</div>';
+ document.querySelectorAll("[data-pid]").forEach(i=>i.onchange=()=>{if(!send("prop",{id:i.dataset.pid,active:i.checked})){i.checked=!i.checked;return}pending[i.dataset.pid]=i.checked;renderProps()});
+ document.querySelectorAll("[data-op]").forEach(e=>e.onclick=()=>{openP=openP===e.dataset.op?null:e.dataset.op;renderProps()});
+ document.querySelectorAll("[data-one]").forEach(b=>b.onclick=()=>{const p=L.find(x=>x.id===b.dataset.one);if(confirm(`「${p.name}」現在發 1 篇到一個還沒發過的社團？`))send("onepost",{id:p.id})});
+ document.querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>{$("dprop").value=b.dataset.pdel;show("del");renderDel()});
 }
-$("gq").oninput=()=>renderGroups();
-let udone={};
-function openU(){const U=(S.unchk||[]).filter(x=>!(x.u in udone));if(!U.length)return;
- $("ulist").innerHTML=U.map(x=>`<label class="row"><input type="checkbox" class="ck" checked data-uu="${esc(x.u)}"><span class="n">${esc(x.n)}<br><span class="lab">${esc(x.p)}</span></span><b style="color:var(--orange)">${esc(x.c)} 篇</b></label>`).join("");
- const upd=()=>{let n=0;document.querySelectorAll("[data-uu]").forEach(i=>{if(i.checked)n+=U.find(x=>x.u===i.dataset.uu).c});$("udel").textContent=`刪除勾選的 ${n} 篇`;$("udel").disabled=!n};
- document.querySelectorAll("[data-uu]").forEach(i=>i.onchange=upd);upd();$("umodal").classList.remove("hide")}
-function closeU(){$("umodal").classList.add("hide")}
-$("ubtn").onclick=openU;$("ucancel").onclick=closeU;
-function sendU(del){const all=[...document.querySelectorAll("[data-uu]")];
- const d=del?all.filter(i=>i.checked).map(i=>i.dataset.uu):[],k=all.filter(i=>!del||!i.checked).map(i=>i.dataset.uu);
- const now=d.length?confirm("要現在就刪嗎？\n（按「取消」＝下一個時段開始時再刪）"):false;
- for(const u of [...d,...k])udone[u]=1;closeU();render();send("unchk",{del:d,keep:k,now})}
-$("udel").onclick=()=>sendU(true);$("ukeep").onclick=()=>sendU(false);
+
+function renderMk(){
+ const L=propList();const ck=p=>p.id in mkpend?mkpend[p.id]:p.chk;
+ $("mkhint").textContent=`勾選的物件：下一個時段開始時先上 Marketplace，1 篇＋分享 20 個社團（算在今日發文，不算每天篇數）。上好會自動取消勾選。目前可分享的社團 ${B.pool??"-"} 個。`;
+ $("mkl").innerHTML=L.map(p=>{let pill,pc;
+  if(!p.sale){pill="沒填商品資訊";pc="background:#f1f5f9;color:var(--gray)"}
+  else if(p.shelf){pill="在架";pc="background:var(--green-t);color:#166534"}
+  else if(ck(p)){pill=p.active?"下個時段上":"物件暫停中";pc="background:var(--blue-t);color:#1e40af"}
+  else{pill="";pc=""}
+  const past=p.past?`<br><span class="lab">${esc(p.past)}</span>`:"";
+  return `<label class="row" style="align-items:flex-start"><input type="checkbox" class="ck2" ${ck(p)?"checked":""} ${p.sale?"":"disabled"} data-mk="${esc(p.id)}"><span class="n" style="white-space:normal">${esc(p.name)}${past}</span>${pill?`<span class="pill" style="font-size:12px;${pc}">${pill}</span>`:""}</label>`}).join("")||'<div class="lab">沒有物件</div>';
+ document.querySelectorAll("[data-mk]").forEach(i=>i.onchange=()=>{if(!send("mksel",{id:i.dataset.mk,on:i.checked})){i.checked=!i.checked;return}mkpend[i.dataset.mk]=i.checked;renderMk()});
+ $("mkh").innerHTML=(B.mk||[]).map(r=>`<div class="row"><span class="n">${esc(r.p)}<br><span class="lab">${esc(r.t.slice(5))}・1＋分享 ${Math.max(0,r.n-1)}</span></span><b class="${stCls(r.st)}" style="font-size:13px">${esc(r.st)}</b></div>`).join("")||'<div class="lab" style="padding:8px 0">還沒有刊登紀錄</div>';
+}
+
+function delCount(){
+ const pid=$("dprop").value,days=Math.max(0,parseInt($("ddays").value)||0),A=B.agg||{};let n=0;
+ for(const id in A){if(pid&&pid!==id)continue;const a=A[id];
+  const add=arr=>{for(let i=0;i<arr.length;i++)if(dmode==="all"||i>=days)n+=arr[i]};
+  if(dkind!=="m")add(a.n);if(dkind!=="n")add(a.m)}
+ return n}
+function renderDel(){
+ const sel=$("dprop"),v=sel.value,L=propList();
+ sel.innerHTML='<option value="">全部物件</option>'+L.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+ if([...sel.options].some(o=>o.value===v))sel.value=v;
+ $("ddaysw").style.display=dmode==="days"?"flex":"none";
+ const n=delCount(),bs=B.batch||30,parts=[];for(let r=n;r>0;r-=bs)parts.push(Math.min(bs,r));
+ const hrs=parts.length>1?Math.max(1,Math.round((n*0.6+(parts.length-1)*7.5)/60*10)/10):0;
+ $("dprev").innerHTML=n?`符合 <b style="font-size:20px">${n}</b> 篇　→ 分 ${parts.length} 次刪：${parts.length>5?`${bs} 篇 × ${parts.length-(n%bs?1:0)} 次${n%bs?`＋${n%bs} 篇`:""}`:parts.join("、")}${hrs?`<br><span class="lab">每次中間休息 5～10 分鐘，約 ${hrs} 小時</span>`:""}`:'<span class="lab">沒有符合的貼文</span>';
+ $("dgo").disabled=!n;
+ $("dhint").textContent="一次最多刪 30 篇，中間休息 5～10 分鐘。刪掉的物件 7 天後才會再發到同一個社團。";
+}
+for(const [id,fn] of [["dmode",v=>dmode=v],["dkind",v=>dkind=v],["hseg",v=>hf=v]])
+ $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{fn(b.dataset.v);$(id).querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));id==="hseg"?renderHist():renderDel()});
+$("dprop").onchange=renderDel;$("ddays").oninput=renderDel;
+$("dgo").onclick=()=>{const n=delCount();const pn=$("dprop").selectedOptions[0].textContent;
+ if(!confirm(`刪除「${pn}」${dmode==="all"?"全部在架":"超過 "+$("ddays").value+" 天"}的${dkind==="n"?"一般":dkind==="m"?"商品":""}貼文，共 ${n} 篇？\n電腦會開始執行，刪掉就無法復原。`))return;
+ send("del",{prop:$("dprop").value||"全部物件",mode:dmode,days:parseInt($("ddays").value)||0,norm:dkind!=="m",mk:dkind!=="n"})};
+
+function renderHist(){
+ const H=(B.hist||[]).filter(r=>hf==="all"||(hf==="bad"&&/失敗|拒絕/.test(r[3]))||(hf==="wait"&&/處理中/.test(r[3]))||(hf==="mk"&&r[4]!=="一般"));
+ $("hl").innerHTML=H.slice(0,60).map(r=>`<div class="row" style="align-items:flex-start"><span class="n" style="white-space:normal">${esc(r[1])}<span class="lab">　${esc(r[0])}</span><br><span class="lab">${esc(r[2])}${r[4]!=="一般"?` <span class="tag">${esc(r[4].replace("商品刊登・",""))}</span>`:""}${r[5]?"<br>"+esc(r[5]):""}</span></span><b class="${stCls(r[3])}" style="font-size:13px;flex:none">${esc(r[3])}</b></div>`).join("")||'<div class="lab" style="padding:10px 0">沒有紀錄</div>';
+}
+
+function renderCal(){
+ const td=new Date();if(!calM)calM=new Date(td.getFullYear(),td.getMonth(),1);
+ const y=calM.getFullYear(),m=calM.getMonth(),D=(S&&S.days)||{};
+ $("ctitle").textContent=`${y} 年 ${m+1} 月`;
+ const first=new Date(y,m,1).getDay(),nd=new Date(y,m+1,0).getDate();
+ let h="日一二三四五六".split("").map(c=>`<div class="h">${c}</div>`).join("");
+ for(let i=0;i<first;i++)h+="<div></div>";
+ for(let d=1;d<=nd;d++){const k=ymd(new Date(y,m,d)),v=D[k],isT=k===ymd(td);
+  let cls="";if(v&&v[4])cls=v[0]-v[3]>=v[4]?"g":"y";
+  h+=`<div class="d ${cls} ${isT?"t":""}" data-day="${k}"><b>${d}</b>${v?`${v[0]}${v[1]?`<span class="x"> !${v[1]}</span>`:""}${v[2]?`<br><span class="m">商${v[2]}</span>`:""}`:""}</div>`}
+ $("calg").innerHTML=h;
+ document.querySelectorAll("[data-day]").forEach(e=>e.onclick=()=>{const v=D[e.dataset.day];
+  $("cdet").innerHTML=`<b>${e.dataset.day.slice(5).replace("-","/")}</b>　`+(v?`成功 ${v[0]} 篇（一般 ${v[0]-v[3]}＋商品 ${v[3]}）・失敗 ${v[1]}${v[4]?`・當天目標 ${v[4]}`:""}`:"沒有發文")});
+}
+$("cprev").onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);renderCal()};
+$("cnext").onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderCal()};
+
+const pad=t=>{const m=String(t||"").match(/^(\d{1,2}):(\d\d)/);return m?m[1].padStart(2,"0")+":"+m[2]:""};
+function tOpts(v){v=pad(v);const L=[];for(let h=0;h<24;h++)for(const m of ["00","30"])L.push(String(h).padStart(2,"0")+":"+m);if(v&&!L.includes(v)){L.push(v);L.sort()}
+ return L.map(t=>`<option ${t===v?"selected":""}>${t}</option>`).join("")}
+function renderSched(){
+ const sc=(S&&S.sched)||{slots:[]};
+ if(!SL)SL=(sc.slots||[]).map(r=>[pad(r[0]),pad(r[1]),r[2]]);
+ if(!schedDirty){$("son").checked=!!sc.on;$("sdmin").value=sc.dmin||"";$("sdmax").value=sc.dmax||"";$("sgmin").value=sc.gmin||"";$("sgmax").value=sc.gmax||"";$("srep").value=sc.rep||7}
+ $("sonl").textContent=sc.on?"開著：電腦每天照下面的時段自動發文":"關著：電腦不會自動發文（還是可以按立即發文）";
+ $("sslots").innerHTML=SL.map((r,i)=>`<div class="sl"><div style="display:flex;justify-content:space-between;align-items:center"><b>時段 ${i+1}</b>${SL.length>1?`<button class="chip" data-sdel="${i}" style="color:var(--red)">刪除</button>`:""}</div>
+  <div style="display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:nowrap"><select data-si="${i}" data-k="0">${tOpts(r[0])}</select>～<select data-si="${i}" data-k="1">${tOpts(r[1])}</select><span style="flex:1"></span><input class="s" type="number" inputmode="numeric" value="${r[2]}" data-si="${i}" data-k="2"> 篇</div></div>`).join("");
+ document.querySelectorAll("[data-si]").forEach(e=>e.oninput=e.onchange=()=>{schedDirty=true;SL[+e.dataset.si][+e.dataset.k]=e.dataset.k==="2"?(parseInt(e.value)||0):e.value;schedSum()});
+ document.querySelectorAll("[data-sdel]").forEach(b=>b.onclick=()=>{schedDirty=true;SL.splice(+b.dataset.sdel,1);renderSched()});
+ schedSum();
+}
+function schedSum(){const t=SL.reduce((a,r)=>a+(+r[2]||0),0),dm=parseInt($("sdmax").value)||0;
+ $("ssum").innerHTML=t===dm?`<span class="st-ok">各時段合計 ${t} 篇 ＝ 每天 ${dm} 篇 ✓</span>`:`<span class="st-wait">各時段合計 ${t} 篇，跟每天 ${dm} 篇不一樣：儲存時會照比例自動分配</span>`}
+["sdmin","sdmax","sgmin","sgmax","srep"].forEach(id=>$(id).oninput=()=>{schedDirty=true;schedSum()});
+$("sadd").onclick=()=>{schedDirty=true;const l=SL[SL.length-1];let a="20:00",b="21:00";
+ if(l&&l[1]){const h=Math.min(22,parseInt(l[1])+1);a=String(h).padStart(2,"0")+":00";b=String(h+1).padStart(2,"0")+":00"}SL.push([a,b,10]);renderSched()};
+$("son").onchange=()=>{const on=$("son").checked;if(!confirm(on?"開啟每天自動執行？":"關閉每天自動執行？電腦就不會自動發文了。")||!send("schedon",{on})){$("son").checked=!on}};
+$("ssave").onclick=()=>{const v=id=>parseInt($(id).value);const a={dmin:v("sdmin"),dmax:v("sdmax"),gmin:v("sgmin"),gmax:v("sgmax"),rep:v("srep"),slots:SL};
+ if([a.dmin,a.dmax,a.gmin,a.gmax,a.rep].some(x=>!(x>0)))return toast("數字要填完整");
+ if(a.dmin>a.dmax)return toast("每天篇數：前面要小於後面");if(a.gmin>a.gmax)return toast("間隔：前面要小於後面");
+ for(const [i,r] of SL.entries())if(!r[0]||!r[1]||r[1]<=r[0])return toast(`時段 ${i+1}：結束要晚於開始`);
+ const s2=[...SL].sort((x,y)=>x[0]<y[0]?-1:1);for(let i=1;i<s2.length;i++)if(s2[i][0]<s2[i-1][1])return toast("時段不能重疊");
+ a.slots=s2;if(send("sched",a,"已送出，電腦套用中（約 30 秒）…")){schedDirty=false;SL=null}};
+$("nf-done").onchange=e=>{if(!send("notify",{done:e.target.checked}))e.target.checked=!e.target.checked};
+$("nf-mk").onchange=e=>{if(!send("notify",{mk:e.target.checked}))e.target.checked=!e.target.checked};
 
 // ---------- 手機通知（iPhone：要先「加入主畫面」，從桌面圖示打開） ----------
 const VAPID="BB5Nzzs2HEjPhS37Zz0PZlz0nw6mH-5AABqCwywW91DpM-qPge0TF2LzAvuiBcD0ryUXu3nizNJum8NHr139SOA";
@@ -265,8 +423,8 @@ async function nRefresh(){
   set("這個瀏覽器不支援通知。Android 請用 Chrome；iPhone 請加入主畫面後從桌面打開。",false,false);return}
  if(Notification.permission==="denied"){set("通知被關掉了：到手機「設定 → 通知 → AutoPost」打開允許通知，再回來這裡。",false,false);return}
  const sub=swReg&&await swReg.pushManager.getSubscription();
- if(sub&&Notification.permission==="granted"){set("✓ 這支手機已開啟通知。照片傳不上去、FB 沒登入、授權快到期時，公司電腦會通知你。",false,true);if(base)saveSub(sub)}
- else set("還沒開啟。開啟後，照片傳不上去、FB 沒登入、授權快到期時，手機會跳通知。",true,false);
+ if(sub&&Notification.permission==="granted"){set("✓ 這支手機已開啟通知。發完、商品上好、失敗或 FB 沒登入時，手機會跳通知。",false,true);if(base)saveSub(sub)}
+ else set("還沒開啟。開啟後，發完、商品上好、失敗或 FB 沒登入時，手機會跳通知。",true,false);
 }
 async function saveSub(sub){if(!base)return;const j=sub.toJSON();
  await base.child("push/"+await subId(j.endpoint)).set({sub:JSON.stringify(j),ua:navigator.userAgent.slice(0,120),ts:firebase.database.ServerValue.TIMESTAMP})}
@@ -300,8 +458,9 @@ async function nOff(){
 $("non").onclick=nOn;$("ntest").onclick=nTest;$("noff").onclick=nOff;
 $("nbtn").onclick=()=>{if($("nbtn").textContent==="知道了"){localStorage.setItem("nbar_x","1");$("nbar").classList.add("hide")}else nOn()};
 setInterval(render,30000);
+$("logout").onclick=()=>{if(demo)return toast("（示範）");if(confirm("登出這支手機？"))firebase.auth().signOut()};
 
-if(demo){fetch("demo.json").then(r=>r.json()).then(d=>{S=d.state;G=d.groups;$("app").classList.remove("hide");$("nav").classList.remove("hide");render();
+if(demo){fetch("demo.json").then(r=>r.json()).then(d=>{S=d.state;B=d.big||{};$("app").classList.remove("hide");$("nav").classList.remove("hide");render();
  const t=new URLSearchParams(location.search).get("tab");if(t)show(t)})}
 else{
  firebase.initializeApp(cfg);
@@ -310,15 +469,15 @@ else{
   uid=u.uid;base=firebase.database().ref("users/"+uid);
   $("login").classList.add("hide");$("app").classList.remove("hide");$("nav").classList.remove("hide");
   nRefresh();
-  base.child("state").on("value",s=>{S=s.val();if(S){const still=new Set((S.unchk||[]).map(x=>x.u));for(const u in udone)if(!still.has(u))delete udone[u];for(const p of S.props||[])if(pending[p.id]===p.active)delete pending[p.id];render()}
+  $("who").textContent=u.email||"";
+  base.child("state").on("value",s=>{S=s.val();if(S){for(const p of S.props||[])if(pending[p.id]===p.active)delete pending[p.id];render()}
    else{$("detail").textContent="還沒收到公司電腦的資料：請在電腦的 AutoPost 左上角按「📱 手機查看」登入同一組帳號。"}});
-  base.child("groups").on("value",s=>{G=s.val()||[];for(const g of G)if(pending[g.u]===g.s)delete pending[g.u];renderGroups()});
+  base.child("big").on("value",s=>{B=s.val()||{};for(const p of B.props||[])if(mkpend[p.id]===p.chk)delete mkpend[p.id];render()});
   base.child("ack").on("value",s=>{const a=s.val();if(a&&a.ts>lastAck){if(lastAck)toast((a.ok?"✓ ":"✗ ")+a.msg,5000);lastAck=a.ts}});
  });
  $("lbtn").onclick=()=>{$("lerr").textContent="登入中…";
   firebase.auth().signInWithEmailAndPassword($("em").value.trim(),$("pw").value).then(()=>$("lerr").textContent="")
   .catch(e=>$("lerr").textContent=/invalid|wrong|not-found/i.test(e.code)?"帳號或密碼不對":/too-many/.test(e.code)?"試太多次了，請稍後再試":"登入失敗："+e.message)};
- $("logout").onclick=()=>{if(confirm("登出這支手機？"))firebase.auth().signOut()};
 }
 </script>
 </body>
