@@ -373,9 +373,9 @@
     <h2>下載</h2>
     <p class="sub">安裝後用 Email 註冊，就能開始 14 天免費試用。軟體以下載安裝檔提供，沒有實體商品寄送。</p>
     <div class="dls">
-      <a href="https://github.com/autopost-m/autopost/releases/latest"><b>Windows</b><span>下載頁裡的 .exe 檔</span></a>
-      <a href="https://github.com/autopost-m/autopost/releases/latest"><b>Mac・Apple 晶片</b><span>M1 以後，下載 mac_arm64.dmg</span></a>
-      <a href="https://github.com/autopost-m/autopost/releases/latest"><b>Mac・Intel</b><span>下載 mac_intel.dmg</span></a>
+      <a data-dl="exe" href="https://github.com/autopost-m/autopost/releases/latest"><b>Windows</b><span>點一下直接下載</span></a>
+      <a data-dl="arm64" href="https://github.com/autopost-m/autopost/releases/latest"><b>Mac・Apple 晶片</b><span>M1 以後，點一下直接下載</span></a>
+      <a data-dl="intel" href="https://github.com/autopost-m/autopost/releases/latest"><b>Mac・Intel</b><span>點一下直接下載</span></a>
     </div>
 
     <details class="mac">
@@ -459,6 +459,26 @@
     if (!lb.classList.contains("open")) return;
     if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(cur - 1); else if (e.key === "ArrowRight") show(cur + 1);
   });
+})();
+</script>
+<script>
+/* 下載按鈕：自動抓最新版安裝檔的直接連結，抓不到就維持原本的下載頁 */
+(function(){
+  fetch("https://api.github.com/repos/autopost-m/autopost/releases/latest")
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(rel){
+      if(!rel||!rel.assets)return;
+      var pick={
+        exe:function(n){return /\.exe$/i.test(n)},
+        arm64:function(n){return /arm64.*\.dmg$/i.test(n)},
+        intel:function(n){return /intel.*\.dmg$/i.test(n)}
+      };
+      document.querySelectorAll("a[data-dl]").forEach(function(a){
+        var f=pick[a.getAttribute("data-dl")];
+        var hit=rel.assets.filter(function(x){return f(x.name)})[0];
+        if(hit)a.href=hit.browser_download_url;
+      });
+    }).catch(function(){});
 })();
 </script>
 </body>
