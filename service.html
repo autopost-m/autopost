@@ -3,101 +3,463 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AutoPost｜服務說明與訂閱方案</title>
+<title>AutoPost｜房仲物件 FB 社團排程發文軟體</title>
+<meta name="description" content="把物件交給 AutoPost，每天照你排的時段，用你自己的 FB 帳號發到你勾選的社團。Windows／Mac 版。">
 <link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --bg:#f8fafc; --warn:#fff7ed; --warnline:#fed7aa; }
+  :root {
+    --navy: #0F1F4B;      /* 品牌深藍（跟程式一樣） */
+    --navy2: #172C63;
+    --sky: #38BDF8;       /* 品牌天藍 */
+    --paper: #F4F7FB;     /* 底色 */
+    --ink: #0E1726;       /* 字 */
+    --muted: #5B6B82;
+    --line: #DCE3EE;
+    --sign: #D9342B;      /* 售屋紅牌：只用在「售」 */
+    --ok: #15A06E;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font-family:"Microsoft JhengHei UI","PingFang TC","Noto Sans TC",sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; }
-  header { background:#0f1f4b; color:#fff; padding:40px 20px 34px; }
-  .wrap { max-width:820px; margin:0 auto; }
-  header h1 { margin:0 0 6px; font-size:30px; letter-spacing:.5px; }
-  header h1 b { color:#38bdf8; }
-  header p { margin:0; color:#cbd5e1; font-size:16px; }
-  main { padding:24px 20px 48px; }
-  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:16px; }
-  h2 { margin:0 0 10px; font-size:19px; }
-  ul, ol { margin:6px 0 0; padding-left:22px; }
-  li { margin:3px 0; }
-  .price { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
-  .price .n { font-size:40px; font-weight:800; color:var(--blue); }
-  .price .u { color:var(--muted); }
-  table { width:100%; border-collapse:collapse; font-size:15px; }
-  th, td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { width:30%; color:var(--muted); font-weight:600; }
-  .note { background:var(--warn); border:1px solid var(--warnline); border-radius:10px; padding:12px 14px; font-size:15px; }
-  .muted { color:var(--muted); font-size:14px; }
-  footer { text-align:center; color:var(--muted); font-size:13px; padding:0 20px 30px; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; color: var(--ink); background: var(--paper); line-height: 1.8; font-size: 16px; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- 頂部 ---------- */
+  .hero { background: var(--navy); color: #fff; padding: 22px 0 64px; overflow: hidden; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { font-weight: 900; font-size: 22px; letter-spacing: .5px; text-decoration: none; }
+  .logo b { color: var(--sky); font-weight: 900; }
+  .bar nav { display: flex; gap: 22px; font-size: 15px; }
+  .bar nav a { color: #C9D6EE; text-decoration: none; }
+  .bar nav a:hover { color: #fff; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; margin-top: 56px; }
+  h1 span { display: inline-block; white-space: nowrap; }
+  h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.22; font-weight: 900; margin: 0; letter-spacing: -.5px; }
+  .lead { color: #C9D6EE; font-size: 18px; margin: 18px 0 30px; max-width: 30em; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 16px; }
+  .btn.pri { background: var(--sky); color: var(--navy); }
+  .btn.pri:hover { background: #7DD3FC; }
+  .btn.ghost { border: 1.5px solid #3E5491; color: #fff; }
+  .btn.ghost:hover { border-color: #C9D6EE; }
+  .req { margin-top: 18px; font-size: 14px; color: #8FA3C7; }
+
+  /* 排程表：這頁的主角 */
+  .day { background: var(--navy2); border: 1px solid #2A4181; border-radius: 18px; padding: 20px 20px 16px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  .day-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: #8FA3C7; margin-bottom: 14px; }
+  .day-head strong { color: #fff; font-size: 16px; font-weight: 700; }
+  .slot { display: grid; grid-template-columns: 58px 1fr; gap: 12px; padding: 10px 0; border-top: 1px dashed #2E4686; }
+  .slot:first-of-type { border-top: 0; }
+  .time { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--sky); font-size: 15px; padding-top: 6px; }
+  .posts { display: flex; flex-direction: column; gap: 7px; }
+  .post { display: flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 1.4; }
+  .post .sell { flex: none; width: 26px; height: 26px; border-radius: 6px; background: var(--sign); color: #fff; font-weight: 900; font-size: 14px; display: grid; place-items: center; }
+  .post .t { flex: 1; min-width: 0; }
+  .post .t b { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .post .t span { color: var(--muted); font-size: 12.5px; }
+  .post .st { flex: none; font-size: 12.5px; font-weight: 700; color: var(--ok); }
+  .post.wait { background: transparent; color: #C9D6EE; border: 1px dashed #3E5491; }
+  .post.wait .sell { background: #2E4686; }
+  .post.wait .t span { color: #8FA3C7; }
+  .post.wait .st { color: #8FA3C7; font-weight: 500; }
+  @media (prefers-reduced-motion: no-preference) {
+    .post.in { opacity: 0; transform: translateY(6px); animation: drop .45s ease-out forwards; }
+    .post.in:nth-child(1) { animation-delay: .35s; } .post.in:nth-child(2) { animation-delay: .75s; }
+    .slot + .slot .post.in:nth-child(1) { animation-delay: 1.15s; }
+    @keyframes drop { to { opacity: 1; transform: none; } }
+  }
+
+  /* ---------- 內容 ---------- */
+  section { padding: 72px 0 8px; }
+  h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 900; margin: 0 0 8px; letter-spacing: -.3px; line-height: 1.3; }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 36em; }
+
+  .does { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; border-top: 2px solid var(--ink); }
+  .does div { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .does h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .does p { margin: 0; color: var(--muted); }
+
+
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+  .shots figure { margin: 0; }
+  .shots a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 40px -26px rgba(15,31,75,.5); background: #fff; }
+  .shots img { display: block; width: 100%; height: auto; }
+  .shots a:hover { border-color: var(--navy); }
+  .shots figcaption { margin-top: 10px; }
+  .shots figcaption b { display: block; font-size: 17px; }
+  .shots figcaption span { color: var(--muted); font-size: 14.5px; }
+  .shot-note { color: var(--muted); font-size: 13.5px; margin-top: 18px; }
+
+
+  /* 輪播 */
+  .car { position: relative; min-width: 0; }
+  .hero-grid > * { min-width: 0; }
+  .car-track { min-width: 0; }
+  .car-track { display: grid; }
+  .car-track > .day { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
+  .car-track > .day.on { opacity: 1; visibility: visible; }
+  .car-dots { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+  .car-dots button { width: 34px; height: 6px; border: 0; padding: 0; border-radius: 3px; background: #2E4686; cursor: pointer; position: relative; }
+  .car-dots button::before { content: ""; position: absolute; inset: -12px -2px; }
+  .car-dots button[aria-selected="true"] { background: var(--sky); }
+  .trial { display: flex; flex-direction: column; }
+  .trial .big { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 14px; }
+  .trial .big b { font-size: 84px; line-height: 1; font-weight: 900; color: var(--sky); font-variant-numeric: tabular-nums; letter-spacing: -2px; }
+  .trial .big span { font-size: 28px; font-weight: 900; color: #fff; }
+  .steps { list-style: none; counter-reset: s; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; background: #fff; color: var(--ink); border-radius: 10px; padding: 9px 12px; line-height: 1.35; }
+  .steps li::before { content: counter(s); grid-row: 1 / 3; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 15px; }
+  .steps li b { font-size: 15px; }
+  .steps li span { color: var(--muted); font-size: 12.5px; }
+  .trial .fine { margin: auto 0 0; font-size: 12.5px; color: #8FA3C7; line-height: 1.6; }
+
+  .phones .ph-row { display: flex; justify-content: center; gap: 18px; }
+  .phones img { width: 46%; max-width: 190px; height: 340px; object-fit: cover; object-position: top; border-radius: 22px; border: 4px solid #0A1636; background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+  .phones { padding-bottom: 20px; }
+
+  .group { display: flex; flex-direction: column; gap: 12px; }
+  .group .gb { background: #fff; color: var(--ink); border-radius: 12px; padding: 16px 18px; border-left: 5px solid var(--sky); }
+  .group .gb.teach { border-left-color: var(--ok); }
+  .group .gb b { display: block; font-size: 19px; line-height: 1.4; }
+  .group .gb span { display: block; margin-top: 4px; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .group .fine { margin: auto 0 0; color: #C9D6EE; font-size: 15px; }
+  .group .fine b { color: var(--sky); font-size: 17px; }
+  .day.shot { padding-bottom: 20px; }
+  .day.shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+
+  .lb { position: fixed; inset: 0; z-index: 50; background: rgba(8,16,40,.88); display: none; align-items: center; justify-content: center; padding: 24px 24px 52px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: min(1200px, 100%); max-height: 100%; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; }
+  .lb button { position: absolute; border: 0; background: rgba(255,255,255,.14); color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 22px; cursor: pointer; }
+  .lb button:hover { background: rgba(255,255,255,.28); }
+  .lb .x { top: 16px; right: 16px; } .lb .pv { left: 14px; top: 50%; } .lb .nx { right: 14px; top: 50%; }
+  .lb .cap { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #C9D6EE; font-size: 14px; }
+  .shots a { cursor: zoom-in; }
+
+  .plan { display: grid; grid-template-columns: 300px 1fr; background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .plan-price { background: var(--navy); color: #fff; padding: 34px 30px; display: flex; flex-direction: column; justify-content: center; }
+  .plan-price .amt { font-size: 64px; font-weight: 900; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .plan-price .amt small { font-size: 22px; font-weight: 700; margin-right: 4px; vertical-align: 26px; }
+  .plan-price .per { color: #C9D6EE; margin-top: 10px; }
+  .plan-price .free { margin-top: 22px; padding-top: 18px; border-top: 1px solid #2E4686; color: var(--sky); font-weight: 700; }
+  .plan dl { margin: 0; padding: 14px 30px; }
+  .plan dl div { display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .plan dl div:last-child { border-bottom: 0; }
+  .plan dt { font-weight: 700; }
+  .plan dd { margin: 0; color: #334155; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
+  summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 700; font-size: 17px; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "＋"; color: var(--muted); font-weight: 400; }
+  details[open] summary::after { content: "－"; }
+  details .a { padding: 0 22px 18px; color: #334155; }
+  details .a ul { margin: 0; padding-left: 20px; }
+  details .a li { margin: 4px 0; }
+  .warn { border-left: 4px solid var(--sign); padding-left: 14px; }
+
+  .dls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .dls a { display: block; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 20px; text-decoration: none; }
+  .dls a:hover { border-color: var(--navy); }
+  .dls b { display: block; font-size: 18px; }
+  .dls span { color: var(--muted); font-size: 14px; }
+  details.mac { margin-top: 16px; }
+  details.mac .a ol { padding-left: 22px; }
+  details.mac .a li { margin: 8px 0; }
+  details.mac .a p { margin: 0 0 10px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  .contact { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: var(--navy); color: #fff; border-radius: 22px; padding: 30px 32px; }
+  .contact h2 { margin: 0; color: #fff; }
+  .contact p { margin: 4px 0 0; color: #C9D6EE; }
+  .line-id { font-size: 26px; font-weight: 900; color: var(--sky); font-variant-numeric: tabular-nums; }
+
+  footer { padding: 48px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; margin-top: 36px; }
+    .bar nav { display: none; }
+    .does { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: 1fr; }
+    .plan { grid-template-columns: 1fr; }
+    .plan dl { padding: 6px 22px; }
+    .plan dl div { grid-template-columns: 1fr; gap: 2px; }
+    .dls { grid-template-columns: 1fr; }
+    section { padding-top: 56px; }
+  }
 </style>
 </head>
 <body>
-<header>
+
+<header class="hero">
   <div class="wrap">
-    <h1>AUTO<b>POST</b></h1>
-    <p>房仲物件 FB 社團排程發文管理軟體（Windows 版）・邀請制訂閱服務</p>
+    <div class="bar">
+      <a class="logo" href="#">AUTO<b>POST</b></a>
+      <nav aria-label="主選單"><a href="#does">功能</a><a href="#screens">畫面</a>
+        <a href="#price">價格</a><a href="#faq">退費與須知</a><a href="#download">下載</a></nav>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1><span>物件交給它，</span><span>每天準時發到社團。</span></h1>
+        <p class="lead">設定好時段和要發的社團，AutoPost 會用你自己的 FB 帳號，一篇一篇幫你發房屋廣告，你只要專心帶看。</p>
+        <div class="cta">
+          <a class="btn pri" href="#download">下載安裝檔</a>
+          <a class="btn ghost" href="#price">看價格</a>
+        </div>
+        <p class="req">Windows 10／11、macOS 12 以上・需安裝 Google Chrome</p>
+      </div>
+
+      <div class="car" id="car" role="region" aria-roledescription="輪播" aria-label="AutoPost 介紹">
+        <div class="car-track">
+      <div class="day" aria-label="AutoPost 發文排程範例">
+        <div class="day-head"><strong>今天的發文</strong><span>每篇間隔 3～8 分鐘</span></div>
+        <div class="slot">
+          <div class="time">07:00</div>
+          <div class="posts">
+            <div class="post in"><span class="sell">售</span><span class="t"><b>士林套房</b><span>內湖房屋買賣社團</span></span><span class="st">已發佈</span></div>
+            <div class="post in"><span class="sell">售</span><span class="t"><b>文山別墅</b><span>台北市房屋出售</span></span><span class="st">已發佈</span></div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="time">12:00</div>
+          <div class="posts">
+            <div class="post in"><span class="sell">售</span><span class="t"><b>南港三房車</b><span>汐止房屋出售</span></span><span class="st">已發佈</span></div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="time">18:00</div>
+          <div class="posts">
+            <div class="post wait"><span class="sell">售</span><span class="t"><b>大直公寓</b><span>雙北．桃園房屋買賣</span></span><span class="st">排隊中</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="day trial" aria-label="14 天免費試用">
+        <div class="day-head"><strong>新帳號免費試用</strong><span>不用刷卡</span></div>
+        <div class="big"><b>14</b><span>天</span></div>
+        <ol class="steps">
+          <li><b>下載安裝</b><span>Windows 或 Mac 都可以</span></li>
+          <li><b>用 Email 註冊</b><span>到信箱點一下驗證連結</span></li>
+          <li><b>自動開始試用</b><span>14 天內功能全開</span></li>
+        </ol>
+        <p class="fine">每個 Email、每台電腦各試用一次。試用後 NT$688／30 天，單次付款，不會自動扣款。</p>
+      </div>
+      <div class="day shot" aria-label="程式畫面">
+        <div class="day-head"><strong>電腦版畫面</strong><span>總覽</span></div>
+        <img src="shot-overview.jpg" alt="AutoPost 總覽畫面" width="1200" height="820">
+      </div>
+      <div class="day phones" aria-label="手機版畫面">
+        <div class="day-head"><strong>手機也能看、也能控制</strong><span>手機版</span></div>
+        <div class="ph-row">
+          <img src="phone-home.jpg" alt="手機版總覽畫面：今日發文、近 7 天成功、立即發文與停止按鈕" width="780" height="1560">
+          <img src="phone-props.jpg" alt="手機版物件頁：每個物件一個開關" width="780" height="1560">
+        </div>
+      </div>
+      <div class="day group" aria-label="團購優惠與現場教學">
+        <div class="day-head"><strong>團購優惠</strong><span>多人同行更划算</span></div>
+        <div class="gb">
+          <b>幾位同事、店頭一起買，有團購優惠</b>
+          <span>人數越多越划算，價格請私訊 LINE 詢問。</span>
+        </div>
+        <div class="gb teach">
+          <b>雙北地區可以現場教學</b>
+          <span>到現場教你安裝、設定社團和第一次發文。時間和地點請 LINE 約。</span>
+        </div>
+        <p class="fine">洽詢 LINE <b>@autopost.tw</b></p>
+      </div>
+        </div>
+        <div class="car-dots" role="tablist" aria-label="切換介紹">
+          <button type="button" role="tab" aria-label="今天的發文" aria-selected="true"></button>
+          <button type="button" role="tab" aria-label="14 天免費試用" aria-selected="false"></button>
+          <button type="button" role="tab" aria-label="電腦版畫面" aria-selected="false"></button>
+          <button type="button" role="tab" aria-label="手機版畫面" aria-selected="false"></button>
+          <button type="button" role="tab" aria-label="團購優惠與現場教學" aria-selected="false"></button>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section>
-    <h2>服務內容</h2>
-    <p>AutoPost 是安裝在使用者自己電腦上的軟體，協助房仲業務管理自己的物件廣告：</p>
-    <ul>
-      <li>整理物件文案與照片，依使用者設定的時段，用使用者自己的 Facebook 帳號，把物件貼文排程發到使用者自己已加入的社團。</li>
-      <li>貼文到期（預設 7 天）自動刪除，也可以提早刪除。</li>
-      <li>發文紀錄、各社團發文狀況統計，可匯出 Excel。</li>
-      <li>手機網頁查看發文進度、遠端暫停或開始。</li>
-    </ul>
-    <p class="muted">系統需求：Windows 10／11 電腦、Google Chrome 瀏覽器。軟體以下載安裝檔方式提供，無實體商品寄送。</p>
-  </section>
 
-  <section>
-    <h2>使用對象</h2>
-    <p>本服務採<b>邀請制</b>，僅提供給受邀的合作同事使用：需由服務提供者建立帳號後才能登入使用，不開放自行註冊。新帳號可免費試用 7 天，試用期間不收費。</p>
-  </section>
-
-  <section>
-    <h2>訂閱方案與付款</h2>
-    <div class="price"><span class="n">NT$688</span><span class="u">／每月（每 30 天）</span></div>
-    <table>
-      <tr><th>付款方式</th><td>信用卡定期定額（由藍新金流 NewebPay 處理刷卡，本服務不經手、不儲存信用卡資料）</td></tr>
-      <tr><th>扣款時間</th><td>首次付款當天開通 30 天使用期，之後每 30 天自動扣款一次並延長使用期</td></tr>
-      <tr><th>開通方式</th><td>付款成功後，授權自動送到使用者的電腦，不需另外輸入</td></tr>
-      <tr><th>扣款失敗</th><td>使用期到期前軟體會提醒更新信用卡；到期未續約即停止使用，使用者電腦上的資料不會被刪除</td></tr>
-    </table>
-  </section>
-
-  <section>
-    <h2>取消與退費</h2>
-    <ul>
-      <li><b>取消訂閱：</b>隨時可以透過 LINE 官方帳號通知取消，取消後不再自動扣款。</li>
-      <li><b>退費方式：</b>按剩餘天數比例退費。退費金額 ＝ 688 元 × 剩餘天數 ÷ 30（四捨五入到元），以原信用卡退刷，入帳時間依發卡銀行作業為準。</li>
-      <li>試用期間不收費，不需取消。</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>使用須知</h2>
-    <div class="note">
-      Facebook 的使用條款限制自動化操作，使用本軟體發文可能使 Facebook 帳號被限制發文或停權；各社團也有自己的版規。請使用者自行評估並遵守 Facebook 規範與社團版規，建議先用測試模式試跑、每天篇數不要太多。
+  <section id="does">
+    <h2>它幫你做的事</h2>
+    <p class="sub">軟體裝在你自己的電腦上，用你自己的 FB 帳號，只發到你自己加入、自己勾選的社團。</p>
+    <div class="does">
+      <div><h3>照時段排程發文</h3><p>設定每天幾篇、哪幾個時段，像真人一樣一個字一個字打，間隔隨機。</p></div>
+      <div><h3>同時上 Marketplace</h3><p>新物件可以先刊登到 Marketplace，再分享到你勾選的社團。</p></div>
+      <div><h3>批次刪舊文</h3><p>選物件、選天數，一次刪掉舊貼文，分批慢慢刪。</p></div>
+      <div><h3>手機隨時看</h3><p>在手機看今天發了幾篇、哪裡失敗，也能遠端開始、停止、改時段。</p></div>
+      <div><h3>發文紀錄和統計</h3><p>每個社團發了幾篇、有沒有通過審核，一目了然，可以匯出 Excel。</p></div>
+      <div><h3>一鍵匯入物件</h3><p>貼上 HouseFlow 電子型錄網址，自動帶入文案和照片。</p></div>
     </div>
-    <ul>
-      <li>貼文內容（物件文案、照片）由使用者自行提供並負責。</li>
-      <li>本軟體不收集使用者的 Facebook 帳號密碼；物件、發文紀錄等資料存放在使用者自己的電腦。</li>
-      <li>授權與手機查看所需的少量資料（登入 Email、發文進度）存放於 Google Firebase，只有使用者本人可以讀取。</li>
-    </ul>
+  </section>
+
+  <section id="screens">
+    <h2>實際操作畫面</h2>
+    <p class="sub">電腦版的主要畫面。點圖可以放大看，再點一下關閉。</p>
+    <div class="shots">
+      <figure><a href="shot-overview.jpg" data-zoom><img src="shot-overview.jpg" alt="總覽畫面：今日發文篇數、近 7 天成功與失敗、發文時段熱度圖、接下來要發的清單" loading="lazy" width="1200" height="820"></a>
+        <figcaption><b>總覽：今天發了幾篇、接下來發什麼</b><span>近 7 天成功和失敗、哪些時段發最多，一眼看完。</span></figcaption></figure>
+      <figure><a href="shot-listings.jpg" data-zoom><img src="shot-listings.jpg" alt="物件頁：左邊物件清單每個物件有開關，右邊是文案編輯" loading="lazy" width="1200" height="820"></a>
+        <figcaption><b>物件：每個物件一個開關</b><span>要發就打開、先不發就關掉，名稱完整顯示。文案可以放多個版本輪流發。</span></figcaption></figure>
+      <figure><a href="shot-groups.jpg" data-zoom><img src="shot-groups.jpg" alt="社團頁：掃描到的社團清單，勾選要發的社團，顯示上次發文與在架數" loading="lazy" width="1200" height="820"></a>
+        <figcaption><b>社團：自己勾選要發的社團</b><span>掃描你加入的社團，一次勾好；每個社團上次發文和在架數都看得到。</span></figcaption></figure>
+      <figure><a href="shot-history.jpg" data-zoom><img src="shot-history.jpg" alt="發文紀錄：每一篇的時間、物件、社團、狀態與在架天數，可匯出 Excel" loading="lazy" width="1200" height="820"></a>
+        <figcaption><b>發文紀錄：每一篇都留底</b><span>發在哪個社團、成功或失敗、在架幾天，可以匯出 Excel。</span></figcaption></figure>
+    </div>
+    <p class="shot-note">畫面中的物件、社團名稱和數字皆為示範資料。</p>
+  </section>
+
+  <section id="price">
+    <h2>價格</h2>
+    <p class="sub">一個方案，單次付款，不會自動扣款。</p>
+    <div class="plan">
+      <div class="plan-price">
+        <div class="amt"><small>NT$</small>688</div>
+        <div class="per">使用 30 天</div>
+        <div class="free">新帳號免費試用 14 天</div>
+      </div>
+      <dl>
+        <div><dt>付款方式</dt><dd>信用卡一次付清，由藍新金流 NewebPay 處理刷卡，本服務不經手、不儲存信用卡資料。</dd></div>
+        <div><dt>使用期間</dt><dd>每次付款延長 30 天。還沒到期就先付，會從原本的到期日往後加，天數不會浪費。</dd></div>
+        <div><dt>開通</dt><dd>付款成功後，授權自動送到你的電腦，不用另外輸入。</dd></div>
+        <div><dt>續用</dt><dd>不會自動扣款。剩 5 天時軟體會每天提醒；到期沒續用就停止使用，電腦上的資料不會被刪除。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>退費與須知</h2>
+    <p class="sub">付款前請先看過。</p>
+    <details>
+      <summary>取消與退費</summary>
+      <div class="a"><ul>
+        <li>每次都是自己付款，不想續用只要不再付款，不需要另外取消。</li>
+        <li>可以透過 LINE 官方帳號申請退費，按剩餘天數比例退：688 元 × 剩餘天數 ÷ 30（四捨五入到元），以原信用卡退刷，入帳時間依發卡銀行為準。</li>
+        <li>試用期間不收費。</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>FB 改版時怎麼辦</summary>
+      <div class="a"><ul>
+        <li>AutoPost 依 FB 網頁運作，FB 改版時部分功能可能暫時無法使用，會盡快修復，修好後軟體會自動更新。</li>
+        <li>軟體無法使用超過 24 小時，暫停的天數會補回你的使用期。</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>使用風險</summary>
+      <div class="a warn"><ul>
+        <li>FB 的使用條款限制自動化操作，使用本軟體發文可能讓 FB 帳號被限制發文或停權；各社團也有自己的版規。請自行評估，並遵守 FB 規範與社團版規。</li>
+        <li>貼文內容（物件文案、照片）由使用者自行提供並負責。</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>資料與隱私</summary>
+      <div class="a"><ul>
+        <li>不收集你的 FB 帳號密碼；物件、發文紀錄等資料都存在你自己的電腦。</li>
+        <li>授權和手機查看需要的少量資料（登入 Email、發文進度）存在 Google Firebase，只有你本人可以讀取。</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section id="download">
+    <h2>下載</h2>
+    <p class="sub">安裝後用 Email 註冊，就能開始 14 天免費試用。軟體以下載安裝檔提供，沒有實體商品寄送。</p>
+    <div class="dls">
+      <a href="https://github.com/autopost-m/autopost/releases/latest"><b>Windows</b><span>下載頁裡的 .exe 檔</span></a>
+      <a href="https://github.com/autopost-m/autopost/releases/latest"><b>Mac・Apple 晶片</b><span>M1 以後，下載 mac_arm64.dmg</span></a>
+      <a href="https://github.com/autopost-m/autopost/releases/latest"><b>Mac・Intel</b><span>下載 mac_intel.dmg</span></a>
+    </div>
+
+    <details class="mac">
+      <summary>Mac 安裝說明（第一次打開會被擋，請看這裡）</summary>
+      <div class="a">
+        <p><b>為什麼會被擋？</b>AutoPost 不是從 App Store 下載的，也還沒有向 Apple 申請「開發者簽署」（要每年付費）。Mac 對沒有 Apple 簽署的程式，第一次打開一律會擋，這是 Mac 的標準保護，不代表程式有問題。只要照下面做一次，之後就能直接打開。</p>
+        <ol>
+          <li><b>先安裝 Google Chrome。</b>AutoPost 要用 Chrome 瀏覽器發文，沒有裝的話打開程式會提醒你。到 google.com/chrome 下載即可。</li>
+          <li><b>選對安裝檔。</b>點螢幕左上角蘋果圖示 →「關於這台 Mac」，看「晶片」：寫 Apple M1、M2、M3 等就下載「Apple 晶片」版；寫 Intel 就下載「Intel」版。選錯版本可能會打不開。</li>
+          <li><b>安裝。</b>下載完成後點兩下 .dmg 檔，把 AutoPost 圖示拖到旁邊的「應用程式」資料夾裡。</li>
+          <li><b>第一次打開。</b>到「應用程式」點兩下 AutoPost，會跳出「無法打開，因為無法驗證開發者」。<u>不要按「移到垃圾桶」</u>，按「完成」就好。</li>
+          <li><b>允許打開。</b>打開「系統設定 → 隱私權與安全性」，往下捲到「安全性」，會看到「AutoPost 已被阻擋」，按旁邊的「仍要打開」，輸入你 Mac 的開機密碼或用指紋確認，再按一次「打開」。</li>
+          <li><b>完成。</b>之後都可以直接點兩下打開，不會再被擋。</li>
+        </ol>
+        <p>如果找不到「仍要打開」：先回到步驟 4 再打開一次 AutoPost，馬上去「隱私權與安全性」找，按鈕只會在被擋之後約一小時內出現。還是不行請傳螢幕截圖到 LINE @autopost.tw。</p>
+      </div>
+    </details>
   </section>
 
   <section>
-    <h2>服務提供者與聯絡方式</h2>
-    <table>
-      <tr><th>服務提供者</th><td>楊承儒</td></tr>
-      <tr><th>客服 LINE 官方帳號</th><td>@autopost.tw</td></tr>
-      <tr><th>服務時間</th><td>週一至週五 10:00–18:00（LINE 留言，24 小時內回覆）</td></tr>
-    </table>
+    <div class="contact">
+      <div>
+        <h2>有問題找我們</h2>
+        <p>LINE 留言，週一至週五 10:00–18:00，24 小時內回覆。</p>
+      </div>
+      <div class="line-id">LINE @autopost.tw</div>
+    </div>
   </section>
 </main>
 
-<footer>© AutoPost・楊承儒</footer>
+<footer>© 2026 AutoPost・autopost.tw</footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="放大看畫面">
+  <button type="button" class="x" aria-label="關閉">✕</button>
+  <button type="button" class="pv" aria-label="上一張">‹</button>
+  <img alt="" id="lbimg">
+  <button type="button" class="nx" aria-label="下一張">›</button>
+  <div class="cap" id="lbcap"></div>
+</div>
+<script>
+(function () {
+  var car = document.getElementById("car"); if (!car) return;
+  var slides = car.querySelectorAll(".car-track > .day"), dots = car.querySelectorAll(".car-dots button");
+  var cur = 0, timer = null, still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach(function (el, k) { el.classList.toggle("on", k === cur); el.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
+    dots.forEach(function (d, k) { d.setAttribute("aria-selected", k === cur ? "true" : "false"); });
+  }
+  function play() { if (still) return; stop(); timer = setInterval(function () { show(cur + 1); }, 6000); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k); play(); }); });
+  car.addEventListener("mouseenter", stop); car.addEventListener("mouseleave", play);
+  car.addEventListener("focusin", stop); car.addEventListener("focusout", play);
+  var x0 = null;
+  car.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  car.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); play();
+  });
+  show(0); play();
+})();
+</script>
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll("a[data-zoom]")), lb = document.getElementById("lb");
+  if (!links.length || !lb) return;
+  var img = document.getElementById("lbimg"), cap = document.getElementById("lbcap"), cur = 0, from = null;
+  function show(i) {
+    cur = (i + links.length) % links.length;
+    var a = links[cur], im = a.querySelector("img"), fc = a.parentNode.querySelector("figcaption b");
+    img.src = a.getAttribute("href"); img.alt = im ? im.alt : ""; cap.textContent = (fc ? fc.textContent : "") + "　" + (cur + 1) + "／" + links.length;
+  }
+  function open(i) { from = document.activeElement; show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".x").focus(); }
+  function close() { lb.classList.remove("open"); document.body.style.overflow = ""; if (from) from.focus(); }
+  links.forEach(function (a, i) { a.addEventListener("click", function (e) { e.preventDefault(); open(i); }); });
+  lb.addEventListener("click", function (e) { if (e.target === lb || e.target === img) close(); });
+  lb.querySelector(".x").addEventListener("click", close);
+  lb.querySelector(".pv").addEventListener("click", function (e) { e.stopPropagation(); show(cur - 1); });
+  lb.querySelector(".nx").addEventListener("click", function (e) { e.stopPropagation(); show(cur + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(cur - 1); else if (e.key === "ArrowRight") show(cur + 1);
+  });
+})();
+</script>
 </body>
 </html>
