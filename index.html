@@ -370,21 +370,24 @@ async function aiAsk(text,note){if(old())return null;const T=(B.opt||{}).tones||
  const y=await q;$("#dlg").oninput=$("#dlg").onchange=null;if(y!=="y")return null;if(!out.length)toast("沒有勾選版本");return out}
 
 /* ---------- 新增物件 ---------- */
-const FD=[["name","案名","例如 大直公園三房"],["price","總價（萬）","例如 2,580"],["area","權狀坪數","例如 32.5"],["layout","格局","例如 3房2廳2衛"],["floor","樓層","例如 8樓/12樓"],["addr","地點","例如 台北市內湖區成功路"],["type","類型","例如 電梯大樓"],["facing","座向","例如 坐北朝南"],["age","屋齡（年）","例如 12"]];
-const ORDER=[["name","案名"],["addr","地點"],["type","類型"],["price","總價"],["area","坪數"],["layout","格局"],["facing","座向"],["age","屋齡"],["floor","樓層"]];
-const blank=()=>({f:{},feat:"",vs:[{t:"",a:true}],c:0,ph:[],more:false});
+const FD=[["name","案名","例如 大直公園三房"],["addr","地點","例如 台北市內湖區成功路"],["price","總價（萬）","例如 2,580"],["layout","格局","例如 3房2廳2衛"],["area","坪數（不含車位）","例如 32.5"],["car","車位"],["floor","樓層","例如 8樓/12樓"],["type","類型","例如 電梯大樓"],["age","屋齡（年）","例如 12"],["facing","座向","例如 坐北朝南"]];
+const CARS=["坡平車位","坡機車位","平面車位","機械車位","塔式車位","車位"];   // 權狀坪數含車位的，習慣拆開寫：30坪+坡平車位
+const ORDER=[["name","案名"],["addr","地點"],["type","類型"],["price","總價"],["area","坪數"],["car","車位"],["layout","格局"],["facing","座向"],["age","屋齡"],["floor","樓層"]];
+const blank=()=>({f:{},feat:"",vs:[{t:"",a:true}],c:0,ph:[]});
 let N=null,up="";
-function compose(){const f=N.f,unit={price:"萬元",area:"坪",age:"年"},L=ORDER.map(([k,n])=>{let v=(f[k]||"").trim();if(!v)return"";if(unit[k]&&/^[\d,，.]+$/.test(v))v+=unit[k];return`✅【${n}】：${v}`}).filter(Boolean);
+function compose(){const f=N.f,unit={price:"萬元",area:"坪",age:"年"},L=ORDER.map(([k,n])=>{let v=(f[k]||"").trim();if(!v)return"";if(unit[k]&&/^[\d,，.]+$/.test(v))v+=unit[k];
+  const a=(f.area||"").trim();if(k==="area"&&f.car&&!/車/.test(v))v+="+"+f.car;if(k==="car"&&a)return"";   // 有填坪數：車位接在坪數後面；沒填：自己一行
+  return`✅【${n}】：${v}`}).filter(Boolean);
  const e=N.feat.split("\n").map(x=>x.trim().replace(/^(?:[・•●◆▪\-*]|\d{1,2}[.、)])\s*/,"")).filter(Boolean);
  return L.length||e.length?["【出售文】",...L,...(e.length?["","💯物件特色：",...e.map((x,i)=>`${i+1}.${x}`)]:[])].join("\n"):""}
 const keep=()=>{ls.set("draft",{f:N.f,feat:N.feat,vs:N.vs})};
 const autos=()=>{const t=compose();N.vs.forEach((v,i)=>{if(v.a)v.t=t});const e=$("#nt");if(e&&N.vs[N.c].a)e.value=N.vs[N.c].t;keep()};
 HEAD.add=()=>["新增物件"];
-ENTER.add=()=>{if(!N){N=blank();const d=ls.get("draft");if(d&&(Object.values(d.f||{}).some(Boolean)||d.feat)){N.f=d.f;N.feat=d.feat||"";N.vs=(d.vs||[]).length?d.vs:N.vs;N.back=true}}if(FD.slice(5).some(([k])=>N.f[k]))N.more=true};
-DRAW.add=()=>{const v=N.vs[N.c]||N.vs[N.c=0],fld=([k,n,x],i)=>`<label class="f"${k==="name"||k==="addr"?' style="grid-column:span 2"':""}>${n}<input type="text" data-nf="${k}" maxlength="80" placeholder="${x}" autocomplete="off"${/price|area|age/.test(k)?' inputmode="decimal"':""}></label>`;
+ENTER.add=()=>{if(!N){N=blank();const d=ls.get("draft");if(d&&(Object.values(d.f||{}).some(Boolean)||d.feat)){N.f=d.f;N.feat=d.feat||"";N.vs=(d.vs||[]).length?d.vs:N.vs;N.back=true}}};
+DRAW.add=()=>{const v=N.vs[N.c]||N.vs[N.c=0],fld=([k,n,x])=>k==="car"?`<label class="f">${n}<select data-nf="car"><option value="">沒有車位</option>${CARS.map(c=>`<option value="${c}">${c==="車位"?"有車位（不寫種類）":c}</option>`).join("")}</select></label>`:`<label class="f"${k==="name"||k==="addr"?' style="grid-column:span 2"':""}>${n}<input type="text" data-nf="${k}" maxlength="80" placeholder="${x}" autocomplete="off"${/price|area|age/.test(k)?' inputmode="decimal"':""}></label>`;
  return`${N.back?'<div class="tip">上次沒存完的內容還在，照片要重新選。<button class="b s" data-a="nclr">清掉重寫</button></div>':""}
 <div class="card"><div class="top"><h2>照片</h2><span class="mut sm">${N.ph.length} / 30</span></div><div class="mut xs">第一張會當首圖，點照片可以換順序或刪掉</div><div class="ph">${N.ph.map((p,i)=>`<button class="p" data-a="nph" data-i="${i}" aria-label="第 ${i+1} 張照片"><img alt="" src="${p.u}">${i?"":"<i>首圖</i>"}</button>`).join("")}${N.ph.length<30?`<button data-a="npick"><span><b>＋</b><br>選照片</span></button><button data-a="ncam"><span>${svg("M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6")}<br>拍照</span></button>`:""}</div><input type="file" id="nfile" accept="image/*" multiple hidden><input type="file" id="ncamf" accept="image/*" capture="environment" hidden></div>
-<div class="card"><div class="g2">${FD.slice(0,N.more?9:5).map(fld).join("")}</div>${N.more?"":'<button class="lnk" data-a="nmore" style="margin-top:6px">再多填一點（地點、類型、座向、屋齡）</button>'}<label class="f" style="margin-top:12px">物件特色（一行一點）<textarea id="nfe" rows="4" placeholder="大面採光&#10;近捷運站，通勤方便"></textarea></label></div>
+<div class="card"><div class="g2">${FD.map(fld).join("")}</div><label class="f" style="margin-top:12px">物件特色（一行一點）<textarea id="nfe" rows="4" placeholder="大面採光&#10;近捷運站，通勤方便"></textarea></label></div>
 <div class="card"><h2>文案</h2><div class="mut xs" style="margin-bottom:10px">照上面填的自動排好，也可以直接改。註記會在發文時自動加上。</div>${N.vs.length>1?`<div class="chips" style="margin-bottom:10px">${N.vs.map((x,i)=>`<button class="chip${i===N.c?" on":""}" data-a="nv" data-i="${i}">版本 ${i+1}</button>`).join("")}</div>`:""}<textarea id="nt" rows="11" aria-label="文案內容" placeholder="填了上面的資料，這裡會自動排好"></textarea><div class="g2" style="margin-top:10px"><button class="b" data-a="nai"${offline()?" disabled":""}>✨ AI 幫我寫</button>${N.c?`<button class="b red" data-a="nvdel">拿掉這個版本</button>`:`<button class="b" data-a="nauto"${v.a?" disabled":""}>恢復自動排版</button>`}</div>${offline()?'<div class="mut xs" style="margin-top:8px">電腦開著才能用 AI。沒開也可以先存，電腦打開後會自己收。</div>':""}</div>
 <div class="stick"><button class="b go" data-a="nsave">儲存，傳到電腦</button></div>`};
 AFTER.add=()=>{$$("[data-nf]").forEach(e=>{e.value=N.f[e.dataset.nf]||"";e.oninput=()=>{N.f[e.dataset.nf]=e.value;autos()}});const fe=$("#nfe"),t=$("#nt");fe.value=N.feat;fe.oninput=()=>{N.feat=fe.value;autos()};t.value=N.vs[N.c].t;t.oninput=()=>{const v=N.vs[N.c];v.t=t.value;v.a=!N.c&&!t.value.trim();keep();const b=$("[data-a=nauto]");if(b)b.disabled=v.a};
@@ -396,7 +399,7 @@ async function shrink(file){let im;   // 長邊縮到 1600，方向轉正（FB �
  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);if(im.close)im.close();
  const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));c.width=c.height=0;if(!b)throw Error("這張照片打不開");return b}
 async function addPh(fs,inp){let bad=0;const room=30-N.ph.length;if(fs.length>room)toast(`最多 30 張，只加了前 ${room} 張`,true);fs=fs.slice(0,room);for(const [i,f] of fs.entries()){if(fs.length>1)toast(`處理照片 ${i+1} / ${fs.length}…`);try{const b=await shrink(f);N.ph.push({b,u:URL.createObjectURL(b)})}catch(e){bad++}}inp.value="";if(bad)toast(`${bad} 張照片打不開，沒有加入`,true);else if(fs.length>1)toast(`加了 ${fs.length} 張照片`);if(page==="add")nre()}
-Object.assign(ACT,{npick:()=>$("#nfile").click(),ncam:()=>$("#ncamf").click(),nmore:()=>{N.more=true;nre()},nv:d=>{N.c=+d.i;nre()},
+Object.assign(ACT,{npick:()=>$("#nfile").click(),ncam:()=>$("#ncamf").click(),nv:d=>{N.c=+d.i;nre()},
  nclr:async()=>{if(await ask("清掉重寫？","剛剛填的資料和照片都會清掉。","清掉",true)){N=blank();ls.del("draft");nre()}},
  nauto:async()=>{if(await ask("恢復自動排版？","你在文案裡改過的字會不見，重新照上面的資料排。","恢復")){N.vs[0]={t:compose(),a:true};keep();nre()}},
  nvdel:async()=>{if(await ask("拿掉這個版本？","只拿掉這一個版本，其他的還在。","拿掉",true)){N.vs.splice(N.c,1);N.c=0;keep();nre()}},
