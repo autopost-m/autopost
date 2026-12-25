@@ -1,545 +1,525 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" translate="no" class="notranslate">
+<html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="google" content="notranslate">
-<meta name="theme-color" content="#18223A">
-<meta name="format-detection" content="telephone=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AutoPost">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoPost｜房仲物件 FB 社團排程發文軟體</title>
+<meta name="description" content="把物件交給 AutoPost，每天照你排的時段，用你自己的 FB 帳號發到你勾選的社團。新帳號免費試用 14 天，不用刷卡，Windows／Mac 版。">
+<link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="manifest" href="manifest.json">
-<title>AutoPost 手機版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF1F5;--card:#fff;--ink:#1B2433;--mut:#5A6478;--line:#E1E6EE;--bd:#C5CEDC;--blue:#2F6FEB;--blued:#1F5FD6;--soft:#EAF1FE;--ok:#1E7A46;--warn:#A84E0C;--bad:#B42318;--side:#18223A;--sb:env(safe-area-inset-bottom)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}button:disabled{opacity:.45}
-:focus-visible{outline:3px solid #9DBEFA;outline-offset:1px}
-h1,h2,p{margin:0}
-header{position:sticky;top:0;z-index:6;background:var(--side);color:#fff;padding:env(safe-area-inset-top) 0 0}
-.hin{max-width:640px;margin:0 auto;padding:12px 8px 12px 18px;display:flex;align-items:center;gap:8px;min-height:72px}
-.hin>div{flex:1;min-width:0}
-.hin h1{font-size:22px;line-height:1.3}
-.hin small{display:block;font-size:12px;color:#AEBAD0}
-.hin small i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ADE80;margin-right:5px}
-.hin small i.x{background:#F87171}
-.hin.sub{padding:6px;min-height:56px}
-.hin.sub h1{font-size:18px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hb{min-width:52px;height:44px;border:0;background:none;color:#D5DDEA;border-radius:10px;display:grid;place-items:center;padding:0 10px;flex:none;font-size:15px}
-main{max-width:640px;margin:0 auto;padding:14px 14px calc(78px + var(--sb));display:flex;flex-direction:column;gap:12px;min-height:calc(100vh - 72px - env(safe-area-inset-top))}
-main.nn{padding-bottom:calc(16px + var(--sb));min-height:calc(100vh - 56px - env(safe-area-inset-top))}
-@supports(height:100dvh){main{min-height:calc(100dvh - 72px - env(safe-area-inset-top))}main.nn{min-height:calc(100dvh - 56px - env(safe-area-inset-top))}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.flat{padding:0;overflow:hidden}
-.card h2{font-size:16px}
-.mut{color:var(--mut)}.sm{font-size:13px}.xs{font-size:12px}
-.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.blue{color:var(--blued)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.g2>.card{padding:12px 14px}
-.num{font-size:26px;font-weight:700;line-height:1.3;margin-top:2px}.num small{font-size:13px;font-weight:500;color:var(--mut)}
-.bar{height:8px;border-radius:4px;background:#E8ECF2;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
-.b{min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--bd);background:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--ink);width:100%}
-.b:active{background:#F4F7FB}
-.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;font-size:16px}.go:active{background:var(--blued)}
-.red{color:var(--bad)}
-.del{background:#C9372C;border-color:#C9372C;color:#fff;font-weight:700;font-size:16px}.del:active{background:#A92B21}
-.s{min-height:40px;padding:6px 12px;font-size:14px;border-radius:10px;width:auto}
-.lnk{border:0;background:none;color:var(--blued);padding:8px 4px;min-height:40px;font-size:14px;text-decoration:underline}
-input[type=text],input[type=email],input[type=password],input[type=search],input[type=number],select,textarea{width:100%;font-size:16px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;height:46px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
-input[type=number]{text-align:center;padding:0 6px}
-select{padding-right:30px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235A6478' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
-textarea{height:auto;padding:10px 12px;line-height:1.65;resize:vertical;display:block}
-label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut);min-width:0}
-input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--blue);flex:none;margin:0}
-.sw{position:relative;width:50px;height:30px;flex:none;display:block}
-.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;z-index:1}
-.sw span{position:absolute;inset:0;background:#B9C3D2;border-radius:30px;transition:.15s}
-.sw span:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}
-.sw input:checked+span{background:var(--ok)}.sw input:checked+span:before{transform:translateX(20px)}
-.sw input:focus-visible+span{outline:3px solid #9DBEFA;outline-offset:1px}
-.sw.w span{opacity:.55}
-.r{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid #EEF1F5;min-height:48px;width:100%;text-align:left;background:none}
-button.r{border-width:1px 0 0;border-style:solid;border-color:#EEF1F5}
-.r:first-child{border-top-color:transparent}
-.r>.n{flex:1;min-width:0}
-.r .n small{display:block;font-size:12px;color:var(--mut);margin-top:1px}
-.r time{flex:none;width:46px;color:#6B7588;font-size:13px;font-variant-numeric:tabular-nums}
-.r .st{flex:none;font-size:13px;font-weight:700;text-align:right}
-.r .ar{flex:none;color:#98A3B5;font-size:20px;line-height:1}
-.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:#EEF1F5;color:#3A4458;white-space:nowrap;flex:none}
-.tag.ok{background:#E6F4EC;color:var(--ok)}.tag.warn{background:#FFF1E3;color:var(--warn)}.tag.bad{background:#FDECEA;color:var(--bad)}.tag.blue{background:var(--soft);color:var(--blued)}
-.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:0 14px 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.card .chips{margin:0;padding:0 0 2px}
-.chip{flex:none;height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--bd);background:#fff;font-size:14px;white-space:nowrap}
-.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.seg{display:flex;gap:4px;padding:4px;background:#DFE4EC;border-radius:12px}
-.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:#3A4458;font-size:14px;padding:4px}
-.seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(20,28,45,.12)}
-.th{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#DDE3EC;flex:none;display:block}
-.it{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px}
-.it .n{flex:1;min-width:0}.it b{font-size:15px}.it small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
-.note{background:#FFF6E9;border:1px solid #F1D4AC;color:#7A3B08;border-radius:12px;padding:11px 14px;font-size:14px}
-.tip{background:var(--soft);border:1px solid #C9DBFB;border-radius:12px;padding:11px 14px;font-size:14px}
-.note .b,.tip .b{margin-top:10px}
-.empty{padding:26px 16px;text-align:center;color:var(--mut)}
-.log{display:flex;flex-direction:column;gap:7px;font-size:13px}.log div{display:flex;gap:10px}.log time{color:#6B7588;flex:none;font-variant-numeric:tabular-nums}.log span{min-width:0}
-.bars{display:flex;gap:8px;align-items:flex-end;height:112px;margin-top:10px}.bars div{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--mut)}.bars i{display:block;margin:0 auto;width:64%;background:#2E9E6B;border-radius:4px 4px 0 0}.bars i.x{background:#D9534A;border-radius:0}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}.cal>span{text-align:center;font-size:12px;color:var(--mut)}
-.cal button{min-height:56px;border:1px solid var(--line);border-radius:9px;background:#F7F9FC;padding:3px 2px;font-size:11px;line-height:1.3;color:var(--mut);display:flex;flex-direction:column;align-items:center}
-.cal button b{font-size:16px;color:var(--ink)}.cal .g{background:#E6F4EC}.cal .y{background:#FFF1E3}.cal .n{background:#EAF1FE}.cal .on{outline:2px solid var(--blue)}
-.txt{white-space:pre-wrap;background:#F7F9FC;border:1px solid var(--line);border-radius:10px;padding:12px;max-height:46vh;overflow:auto;line-height:1.7}
-.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-.ph button{aspect-ratio:1;border-radius:10px;border:1px dashed #AEB8C8;background:#F7F9FC;color:#3A4458;padding:0;overflow:hidden;position:relative;font-size:13px;display:grid;place-items:center}
-.ph button.p{border:0}.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph i{position:absolute;left:4px;top:4px;background:rgba(24,34,58,.82);color:#fff;font-style:normal;font-size:11px;padding:1px 7px;border-radius:99px}
-.ph b{font-size:24px;font-weight:400;line-height:1}
-.co{display:flex;flex-wrap:wrap;gap:12px}.co button{width:42px;height:42px;border-radius:50%;border:1px solid var(--bd)}.co button.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--blue)}
-.step{display:flex;gap:12px;align-items:center;padding:7px 0}.step i{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;background:#E8ECF2;color:var(--mut)}.step.ok i{background:var(--ok);color:#fff}
-.dn{width:64px;height:64px;border-radius:50%;background:#E6F4EC;display:grid;place-items:center;margin:4px auto 10px}
-.stick{position:sticky;bottom:calc(74px + var(--sb));z-index:3;margin-top:auto}
-.nn .stick{bottom:calc(12px + var(--sb))}
-.stick .b{box-shadow:0 4px 14px rgba(24,34,58,.22)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding-bottom:var(--sb)}
-nav>div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-nav button{border:0;background:none;color:var(--mut);font-size:12px;padding:8px 0 9px;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button[aria-current]{color:var(--blue);font-weight:700}
-#toast{position:fixed;left:14px;right:14px;bottom:calc(84px + var(--sb));z-index:30;max-width:612px;margin:0 auto;background:#1B2433;color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;display:none}
-#toast.bad{background:#A92B21}
-dialog{border:0;padding:20px 18px calc(18px + var(--sb));width:100%;max-width:640px;max-height:88vh;margin:auto auto 0;border-radius:18px 18px 0 0;color:var(--ink);overflow:auto}
-dialog::backdrop{background:rgba(20,28,45,.5)}
-dialog h2{font-size:18px}dialog p{margin-top:8px;white-space:pre-line}
-dialog .acts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-#login{max-width:420px;margin:0 auto;padding:36px 18px}
-#login .logo{background:#0D1429;border-radius:16px;padding:26px 20px;margin-bottom:14px}
-#login .logo svg{display:block;width:100%;max-width:212px;height:auto;margin:0 auto}
-.sl{display:grid;grid-template-columns:1fr 1fr 84px;gap:8px;margin-top:10px}
-@media(max-width:374px){.sl{grid-template-columns:1fr 1fr 64px}.sl select{padding:0 22px 0 8px;background-position:right 7px center}}
-@media(max-width:350px){.num{font-size:23px}.chip{padding:0 11px}}
+  :root {
+    --navy: #0F1F4B;      /* 品牌深藍（跟程式一樣） */
+    --navy2: #172C63;
+    --sky: #38BDF8;       /* 品牌天藍 */
+    --paper: #F4F7FB;     /* 底色 */
+    --ink: #0E1726;       /* 字 */
+    --muted: #5B6B82;
+    --line: #DCE3EE;
+    --sign: #D9342B;      /* 售屋紅牌：只用在「售」 */
+    --ok: #15A06E;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; color: var(--ink); background: var(--paper); line-height: 1.8; font-size: 16px; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- 頂部 ---------- */
+  .hero { background: var(--navy); color: #fff; padding: 22px 0 64px; overflow: hidden; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { font-weight: 900; font-size: 22px; letter-spacing: .5px; text-decoration: none; }
+  .logo b { color: var(--sky); font-weight: 900; }
+  .bar nav { display: flex; gap: 22px; font-size: 15px; }
+  .bar nav a { color: #C9D6EE; text-decoration: none; }
+  .bar nav a:hover { color: #fff; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; margin-top: 56px; }
+  h1 span { display: inline-block; white-space: nowrap; }
+  h1 { font-size: clamp(30px, 4.6vw, 50px); line-height: 1.22; font-weight: 900; margin: 0; letter-spacing: -.5px; }
+  .lead { color: #C9D6EE; font-size: 18px; margin: 18px 0 30px; max-width: 30em; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 13px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 16px; line-height: 1.3; }
+  .btn.pri { background: var(--sky); color: var(--navy); box-shadow: 0 10px 24px -10px rgba(56, 189, 248, 0.65); }
+  .btn.pri small { font-size: 12px; font-weight: 700; opacity: .8; }
+  .trial-badge { display: inline-block; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.5); color: var(--sky); font-size: 15px; font-weight: 700; padding: 5px 14px; border-radius: 999px; margin-bottom: 16px; }
+  .bar-right { display: flex; align-items: center; gap: 22px; }
+  .nav-cta { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--sky); font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+  .nav-cta:hover { background: rgba(56, 189, 248, 0.25); }
+  .btn.pri:hover { background: #7DD3FC; }
+  .btn.ghost { border: 1.5px solid #3E5491; color: #fff; }
+  .btn.ghost:hover { border-color: #C9D6EE; }
+  .req { margin-top: 18px; font-size: 14px; color: #8FA3C7; }
+
+  /* 排程表：這頁的主角 */
+  .day { background: var(--navy2); border: 1px solid #2A4181; border-radius: 18px; padding: 20px 20px 16px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  .day-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: #8FA3C7; margin-bottom: 14px; }
+  .day-head strong { color: #fff; font-size: 16px; font-weight: 700; }
+  .slot { display: grid; grid-template-columns: 58px 1fr; gap: 12px; padding: 10px 0; border-top: 1px dashed #2E4686; }
+  .slot:first-of-type { border-top: 0; }
+  .time { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--sky); font-size: 15px; padding-top: 6px; }
+  .posts { display: flex; flex-direction: column; gap: 7px; }
+  .post { display: flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 1.4; }
+  .post .sell { flex: none; width: 26px; height: 26px; border-radius: 6px; background: var(--sign); color: #fff; font-weight: 900; font-size: 14px; display: grid; place-items: center; }
+  .post .t { flex: 1; min-width: 0; }
+  .post .t b { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .post .t span { color: var(--muted); font-size: 12.5px; }
+  .post .st { flex: none; font-size: 12.5px; font-weight: 700; color: var(--ok); }
+  .post.wait { background: transparent; color: #C9D6EE; border: 1px dashed #3E5491; }
+  .post.wait .sell { background: #2E4686; }
+  .post.wait .t span { color: #8FA3C7; }
+  .post.wait .st { color: #8FA3C7; font-weight: 500; }
+  @media (prefers-reduced-motion: no-preference) {
+    .post.in { opacity: 0; transform: translateY(6px); animation: drop .45s ease-out forwards; }
+    .post.in:nth-child(1) { animation-delay: .35s; } .post.in:nth-child(2) { animation-delay: .75s; }
+    .slot + .slot .post.in:nth-child(1) { animation-delay: 1.15s; }
+    @keyframes drop { to { opacity: 1; transform: none; } }
+  }
+
+  /* ---------- 內容 ---------- */
+  section { padding: 72px 0 8px; }
+  h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 900; margin: 0 0 8px; letter-spacing: -.3px; line-height: 1.3; }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 36em; }
+
+  .does { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; border-top: 2px solid var(--ink); }
+  .does div { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .does h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .does p { margin: 0; color: var(--muted); }
+
+
+  .shot-note { color: var(--muted); font-size: 13.5px; margin-top: 18px; }
+
+
+  /* 輪播 */
+  .car { position: relative; min-width: 0; }
+  .hero-grid > * { min-width: 0; }
+  .car-track { min-width: 0; }
+  .car-track { display: grid; }
+  .car-track > .day { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
+  .car-track > .day.on { opacity: 1; visibility: visible; }
+  .car-dots { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+  .car-dots button { width: 34px; height: 6px; border: 0; padding: 0; border-radius: 3px; background: #2E4686; cursor: pointer; position: relative; }
+  .car-dots button::before { content: ""; position: absolute; inset: -12px -2px; }
+  .car-dots button[aria-selected="true"] { background: var(--sky); }
+  .trial { display: flex; flex-direction: column; }
+  .trial .big { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 14px; }
+  .trial .big b { font-size: 84px; line-height: 1; font-weight: 900; color: var(--sky); font-variant-numeric: tabular-nums; letter-spacing: -2px; }
+  .trial .big span { font-size: 28px; font-weight: 900; color: #fff; }
+  .steps { list-style: none; counter-reset: s; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: center; background: #fff; color: var(--ink); border-radius: 10px; padding: 9px 12px; line-height: 1.35; }
+  .steps li::before { content: counter(s); grid-row: 1 / 3; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 15px; }
+  .steps li b { font-size: 15px; }
+  .steps li span { color: var(--muted); font-size: 12.5px; }
+  .trial .fine { margin: auto 0 0; font-size: 12.5px; color: #8FA3C7; line-height: 1.6; }
+
+  .phones .ph-row { display: flex; justify-content: center; gap: 18px; }
+  .phones img { width: 46%; max-width: 190px; height: 340px; object-fit: cover; object-position: top; border-radius: 22px; border: 4px solid #0A1636; background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+  .phones { padding-bottom: 20px; }
+
+  .group { display: flex; flex-direction: column; gap: 12px; }
+  .group .gb { background: #fff; color: var(--ink); border-radius: 12px; padding: 16px 18px; border-left: 5px solid var(--sky); }
+  .group .gb.teach { border-left-color: var(--ok); }
+  .group .gb b { display: block; font-size: 19px; line-height: 1.4; }
+  .group .gb span { display: block; margin-top: 4px; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .group .fine { margin: auto 0 0; color: #C9D6EE; font-size: 15px; }
+  .group .fine b { color: var(--sky); font-size: 17px; }
+  .day.shot { padding-bottom: 20px; }
+  .day.shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+  .plan { display: grid; grid-template-columns: 300px 1fr; background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .plan-price { background: var(--navy); color: #fff; padding: 34px 30px; display: flex; flex-direction: column; justify-content: center; }
+  .plan-price .amt { font-size: 64px; font-weight: 900; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .plan-price .amt small { font-size: 22px; font-weight: 700; margin-right: 4px; vertical-align: 26px; }
+  .plan-price .per { color: #C9D6EE; margin-top: 10px; }
+  .plan-price .free { margin-top: 22px; padding-top: 18px; border-top: 1px solid #2E4686; color: var(--sky); font-weight: 700; }
+  .plan dl { margin: 0; padding: 14px 30px; }
+  .plan dl div { display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .plan dl div:last-child { border-bottom: 0; }
+  .plan dt { font-weight: 700; }
+  .plan dd { margin: 0; color: #334155; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
+  summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 700; font-size: 17px; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "＋"; color: var(--muted); font-weight: 400; }
+  details[open] summary::after { content: "－"; }
+  details .a { padding: 0 22px 18px; color: #334155; }
+  details .a ul { margin: 0; padding-left: 20px; }
+  details .a li { margin: 4px 0; }
+  .warn { border-left: 4px solid var(--sign); padding-left: 14px; }
+
+  .dls { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .dls a { grid-column: span 2; display: block; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 20px; text-decoration: none; }
+  .dls a:hover { border-color: var(--navy); }
+  .dls b { display: block; font-size: 18px; }
+  .dls span { color: var(--muted); font-size: 14px; }
+  .dls a.manual.half { grid-column: span 3; }
+  details.mac { margin-top: 16px; }
+  details.mac .a ol { padding-left: 22px; }
+  details.mac .a li { margin: 8px 0; }
+  details.mac .a p { margin: 0 0 10px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  .contact { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: var(--navy); color: #fff; border-radius: 22px; padding: 30px 32px; }
+  .contact h2 { margin: 0; color: #fff; }
+  .contact p { margin: 4px 0 0; color: #C9D6EE; }
+  .line-id { font-size: 26px; font-weight: 900; color: var(--sky); font-variant-numeric: tabular-nums; }
+
+  footer { padding: 48px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+
+
+  /* ---------- 教學影片：兩支一樣高 ---------- */
+  .vids { display: grid; grid-template-columns: 3.16fr 1fr; gap: 28px; align-items: start; }
+  .vids figure { margin: 0; min-width: 0; scroll-margin-top: 20px; }
+  .vbox { position: relative; display: block; border-radius: 16px; overflow: hidden; background: #0D1429; box-shadow: 0 22px 46px -26px rgba(15,31,75,.6); }
+  .vbox img { display: block; width: 100%; height: auto; }
+  .play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; padding-left: 5px; border-radius: 50%; background: var(--sky); color: var(--navy); display: grid; place-items: center; box-shadow: 0 10px 26px rgba(4,12,34,.45); }
+  .vbox:hover .play { background: #7DD3FC; }
+  .vids figcaption { margin-top: 12px; }
+  .vids figcaption b { display: block; font-size: 17px; line-height: 1.5; }
+  .vids figcaption span { color: var(--muted); font-size: 14.5px; }
+  .tri { display: inline-block; width: 0; height: 0; border-style: solid; border-width: .38em 0 .38em .62em; border-color: transparent transparent transparent currentColor; margin-right: .55em; vertical-align: -.02em; }
+  .vb { position: fixed; inset: 0; z-index: 60; background: rgba(8,16,40,.94); display: none; align-items: center; justify-content: center; }
+  .vb.open { display: flex; }
+  .vb video { display: block; max-width: 100vw; max-height: 100vh; max-height: 100dvh; background: #000; }
+  @media (min-width: 861px) { .vb video { max-width: min(1400px, calc(100vw - 160px)); max-height: calc(100vh - 72px); border-radius: 12px; } }
+  .vb button { position: absolute; top: 14px; right: 14px; border: 0; background: rgba(255,255,255,.18); color: #fff; width: 48px; height: 48px; border-radius: 50%; font-size: 22px; cursor: pointer; z-index: 1; }
+  .vb button:hover { background: rgba(255,255,255,.32); }
+
+  @media (max-width: 860px) {
+    .vids { grid-template-columns: 1fr; gap: 26px; }
+    .v-ph { display: grid; grid-template-columns: 45% 1fr; gap: 18px; align-items: center; }
+    .vids .v-ph figcaption { margin: 0; }
+    .play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+    .dls a.manual.half { grid-column: auto; }
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; margin-top: 36px; }
+    .bar nav { display: none; }
+    .does { grid-template-columns: 1fr; }
+    .plan { grid-template-columns: 1fr; }
+    .plan dl { padding: 6px 22px; }
+    .plan dl div { grid-template-columns: 1fr; gap: 2px; }
+    .dls { grid-template-columns: 1fr; }
+    .dls a { grid-column: auto; }
+    section { padding-top: 56px; }
+  }
 </style>
 </head>
 <body>
-<div id="login" hidden>
- <div class="logo"><svg viewBox="2.3 3.2 317.1 43.1" role="img" aria-label="AutoPost"><path fill="#fff" d="M62.85 45.24C62.69 45.22 62.15 45.15 61.65 45.09C59.64 44.85 57.59 44.2 55.6 43.16C51.97 41.28 49.03 37.39 48.05 33.17C47.61 31.25 47.6 31.03 47.6 17.69L47.6 5.02L47.6 5.02C48.08 4.84 56.35 4.89 56.48 5.02C56.57 5.11 56.6 8.03 56.6 17.55C56.6 27.99 56.62 30.07 56.75 30.7C57.57 34.94 61.2 37.54 65.67 37.09C69.31 36.72 71.78 34.57 72.77 30.9L72.94 30.25L72.94 17.65C73 7.88 73.03 5.04 73.13 4.98C73.35 4.84 81.78 4.88 81.87 5.03C81.96 5.16 81.93 29.51 81.84 30.65C81.29 37.6 76.6 43.08 69.81 44.71C67.99 45.15 64.25 45.44 62.85 45.24ZM140.3 45.24C135.28 44.7 131.21 42.87 127.82 39.66C122 34.14 120.06 25.2 122.95 17.2C124.69 12.39 128.82 8.05 133.63 5.98C143.12 1.88 154.05 4.98 159.57 13.33C163.47 19.24 164.02 27.48 160.93 33.78C157.95 39.85 152.72 43.77 146 45C144.9 45.2 141.31 45.35 140.3 45.24ZM3.36 44.52C3.33 44.47 3.64 43.65 4.04 42.69C4.44 41.73 5.21 39.89 5.75 38.6C6.97 35.64 7.65 34.03 8 33.2C8.15 32.84 8.67 31.62 9.14 30.48C9.61 29.33 10.38 27.49 10.84 26.38C11.3 25.26 11.88 23.86 12.13 23.25C12.38 22.64 12.8 21.61 13.08 20.95C13.94 18.88 14.54 17.43 15.5 15.1C16.01 13.86 16.65 12.31 16.92 11.65C17.2 10.99 17.82 9.48 18.3 8.3C19.53 5.27 19.63 5.06 19.75 4.98C19.94 4.84 28.56 4.89 28.67 5.02C28.73 5.09 28.93 5.55 29.13 6.05C29.33 6.55 29.75 7.56 30.06 8.3C30.37 9.04 30.88 10.28 31.2 11.05C31.52 11.82 31.97 12.9 32.2 13.45C32.71 14.67 33.43 16.38 34.21 18.28C34.53 19.06 35.07 20.36 35.41 21.18C35.75 21.99 36.37 23.51 36.8 24.55C38.45 28.58 38.99 29.87 39.25 30.45C39.39 30.78 39.69 31.48 39.9 32C40.11 32.52 40.51 33.47 40.78 34.1C41.25 35.21 42 36.99 43.01 39.43C44.3 42.53 44.54 43.1 44.82 43.73C44.98 44.1 45.08 44.45 45.05 44.5C45.01 44.56 43.28 44.6 40.39 44.6L35.8 44.58L35.8 44.58C35.56 44.1 34.83 42.31 34.02 40.3L32.55 36.65L26.05 36.65C20.61 36.56 19.55 36.53 19.58 36.41C19.6 36.34 19.83 35.81 20.1 35.23C20.38 34.66 20.6 34.17 20.6 34.14C20.6 34.1 22.32 30.51 22.83 29.5L23.05 29.05L26.2 29.05C27.93 29.01 29.38 28.96 29.43 28.91C29.48 28.86 29.28 28.24 28.96 27.49C28.66 26.75 28.03 25.18 27.56 24C25.32 18.31 24.26 15.77 24.13 15.73C24.07 15.71 23.95 15.88 23.86 16.12C23.76 16.36 23.22 17.7 22.65 19.1C22.09 20.5 20.94 23.38 20.11 25.5C19.27 27.62 18.45 29.69 18.28 30.1C18.12 30.51 16.75 33.93 15.25 37.7L12.52 44.58L7.97 44.58C5.46 44.59 3.39 44.56 3.36 44.52ZM98.6 21.02L98.6 21.02C99.65 20.02 100.16 19.53 100.43 19.29C103 16.92 106.98 13.13 106.96 13.05C106.94 12.98 103.43 12.93 96.79 12.9L86.62 12.85L86.62 4.98L86.62 4.98C86.95 4.92 94.34 4.91 103.25 4.92L119.45 4.98L119.45 12.85L113.6 12.85C110 12.89 107.72 12.94 107.66 13C107.54 13.12 107.49 18.18 107.5 32.88L107.5 44.6L98.6 44.6ZM143.28 37.1C150.73 36.31 155.28 29.19 153.36 21.34C151.8 14.97 145.55 11.18 139.3 12.81C135.21 13.88 132.12 17.19 131.15 21.57C129.45 29.29 134.13 36.41 141.35 37.09C141.84 37.13 142.26 37.18 142.28 37.19C142.29 37.19 142.74 37.15 143.28 37.1Z"/><path fill="#38BDF8" d="M223.8 45.2C223.33 45.16 222.68 45.07 222.35 45.02C222.02 44.96 221.5 44.86 221.2 44.81C218.42 44.31 214.85 42.58 212.4 40.55C206.47 35.63 203.92 26.99 206.06 19.1C208.52 10.05 216.29 4.2 225.85 4.2C238.23 4.21 247.34 13.91 246.5 26.19C245.92 34.6 241.03 41.12 233.04 44.13C230.77 44.99 226.6 45.47 223.8 45.2ZM264.35 45.24C259.23 44.83 253.99 42.67 250.12 39.38C249.69 39.02 249.69 39.02 250.63 37.81C251.09 37.23 252.02 36.01 252.71 35.11C253.39 34.2 254.09 33.31 254.26 33.11L254.58 32.76L255.56 33.51C257.39 34.91 258.74 35.69 260.5 36.38C266.96 38.91 273.21 37.42 272.98 33.4C272.88 31.68 271.7 30.61 268.9 29.7C267.83 29.35 267.36 29.22 264.55 28.5C259 27.08 256.71 26.12 254.52 24.28C251.49 21.73 250.39 17.14 251.77 12.76C254.24 4.93 265.73 1.78 275.65 6.22C277.48 7.04 280.67 9.05 280.85 9.49C280.92 9.68 276.72 16 276.52 16C276.44 16 275.85 15.65 275.21 15.21C273.06 13.76 271.07 12.84 269.1 12.4C264.16 11.3 260.36 12.71 260.22 15.7C260.1 18.19 261.61 19.2 267.73 20.74C273.23 22.13 274.66 22.63 276.9 23.94C279.45 25.42 281.01 27.34 281.72 29.9C281.98 30.85 282.09 33.72 281.9 34.9C281.18 39.37 277.71 42.98 272.73 44.45C270.56 45.09 266.84 45.44 264.35 45.24ZM169.27 44.53C169.23 44.5 169.2 39.28 169.2 32.95L169.22 21.43L172.28 18.57C173.97 17 175.91 15.17 176.6 14.51C177.29 13.85 177.93 13.31 178.03 13.3L178.2 12.98L178.2 19.09C178.2 22.45 178.24 24.91 178.29 24.94C178.52 25.09 186.75 25.01 187.46 24.86C190.63 24.18 192.4 22.03 192.4 18.84C192.4 15.86 190.96 13.9 188.15 13.06L187.45 12.98L169.22 12.98L169.22 4.95L178.8 4.95C186.24 4.95 188.55 4.98 189.25 5.08C196.9 6.22 201.41 11.28 201.41 18.75C201.41 25.97 197.15 30.96 189.7 32.44C187.97 32.78 187.23 32.83 182.8 32.89L178.2 32.95L178.2 44.55L173.74 44.55C171.32 44.59 169.3 44.57 169.27 44.53ZM297.17 44.53C297.13 44.5 297.1 39.19 297.1 32.74L297.1 21.01L298.42 19.73C300.32 17.9 301.23 17.04 303.15 15.28C305.15 13.45 305.56 13.03 305.47 12.93C305.43 12.89 300.86 12.87 295.32 12.89L285.24 12.91L285.24 12.91C284.96 12.59 285 5.24 285.15 5.01C285.24 4.86 318.16 4.86 318.25 5C318.4 5.24 318.34 12.72 318.19 12.81C318.11 12.86 315.39 12.9 312.13 12.9L306.18 12.91L306.18 44.55L301.69 44.55C299.24 44.59 297.2 44.57 297.17 44.53ZM228.7 36.82C235.72 34.93 239.26 27.21 236.5 19.83C233.63 12.14 223.75 9.91 218.04 15.66C213.94 19.78 213.28 27.11 216.56 32.06C218.23 34.58 220.89 36.39 223.65 36.89C223.98 36.95 224.34 37.02 224.45 37.04C225 37.17 227.97 37.01 228.7 36.82Z"/></svg></div>
- <form class="card" id="lf" style="display:flex;flex-direction:column;gap:12px">
-  <h2 style="font-size:18px">登入</h2>
-  <p class="mut sm">用電腦上 AutoPost「手機查看」登入的同一組 Email 和密碼。</p>
-  <label class="f">Email<input id="em" type="email" autocomplete="username" inputmode="email"></label>
-  <label class="f">密碼<input id="pw" type="password" autocomplete="current-password"></label>
-  <p id="lerr" class="bad sm" role="status"></p>
-  <button class="b go">登入</button>
-  <button class="lnk" type="button" id="lfg" style="align-self:center">忘記密碼</button>
- </form>
-</div>
-<div id="app" hidden>
- <header id="hd"></header>
- <main id="main"></main>
- <nav id="nav" aria-label="主選單"></nav>
-</div>
-<div id="toast" role="status"></div>
-<dialog id="dlg"></dialog>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#">AUTO<b>POST</b></a>
+      <div class="bar-right">
+        <nav aria-label="主選單"><a href="#does">功能</a><a href="#video">教學影片</a>
+          <a href="#price">價格</a><a href="#faq">退費與須知</a><a href="#download">下載</a></nav>
+        <a class="nav-cta" href="#download">免費試用 14 天</a>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="trial-badge">新帳號免費試用 14 天・不用刷卡</div>
+        <h1><span>物件交給它，</span><span>每天準時發到社團。</span></h1>
+        <p class="lead">設定好時段和要發的社團，AutoPost 會用你自己的 FB 帳號，一篇一篇幫你發房屋廣告，你只要專心帶看。</p>
+        <div class="cta">
+          <a class="btn pri" href="#download"><span>免費試用 14 天・立即下載</span><small>不用刷卡，Email 註冊就能用</small></a>
+          <a class="btn ghost" href="#video"><span><i class="tri" aria-hidden="true"></i>看教學影片</span></a>
+        </div>
+        <p class="req">Windows 10／11、macOS 12 以上・需安裝 Google Chrome</p>
+      </div>
+
+      <div class="car" id="car" role="region" aria-roledescription="輪播" aria-label="AutoPost 介紹">
+        <div class="car-track">
+      <div class="day" aria-label="AutoPost 發文排程範例">
+        <div class="day-head"><strong>今天的發文</strong><span>每篇間隔 3～8 分鐘</span></div>
+        <div class="slot">
+          <div class="time">07:00</div>
+          <div class="posts">
+            <div class="post in"><span class="sell">售</span><span class="t"><b>士林套房</b><span>內湖房屋買賣社團</span></span><span class="st">已發佈</span></div>
+            <div class="post in"><span class="sell">售</span><span class="t"><b>文山別墅</b><span>台北市房屋出售</span></span><span class="st">已發佈</span></div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="time">12:00</div>
+          <div class="posts">
+            <div class="post in"><span class="sell">售</span><span class="t"><b>南港三房車</b><span>汐止房屋出售</span></span><span class="st">已發佈</span></div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="time">18:00</div>
+          <div class="posts">
+            <div class="post wait"><span class="sell">售</span><span class="t"><b>大直公寓</b><span>雙北．桃園房屋買賣</span></span><span class="st">排隊中</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="day trial" aria-label="14 天免費試用">
+        <div class="day-head"><strong>新帳號免費試用</strong><span>不用刷卡</span></div>
+        <div class="big"><b>14</b><span>天</span></div>
+        <ol class="steps">
+          <li><b>下載安裝</b><span>Windows 或 Mac 都可以</span></li>
+          <li><b>用 Email 註冊</b><span>到信箱點一下驗證連結</span></li>
+          <li><b>自動開始試用</b><span>14 天內功能全開</span></li>
+        </ol>
+        <p class="fine">每個 Email、每台電腦各試用一次。試用後 NT$688／30 天，單次付款，不會自動扣款。</p>
+      </div>
+      <div class="day shot" aria-label="程式畫面">
+        <div class="day-head"><strong>電腦版畫面</strong><span>總覽</span></div>
+        <img src="shot-overview.jpg" alt="AutoPost 總覽畫面" width="1200" height="820">
+      </div>
+      <div class="day phones" aria-label="手機版畫面">
+        <div class="day-head"><strong>手機也能看、也能控制</strong><span>手機版</span></div>
+        <div class="ph-row">
+          <img src="phone-home.jpg" alt="手機版總覽畫面：今天發了幾篇、正在發哪一篇、停止按鈕" width="780" height="1560">
+          <img src="phone-props.jpg" alt="手機版文案頁：物件清單和新增物件按鈕" width="780" height="1560">
+        </div>
+      </div>
+      <div class="day group" aria-label="團購優惠與現場教學">
+        <div class="day-head"><strong>團購優惠</strong><span>多人同行更划算</span></div>
+        <div class="gb">
+          <b>幾位同事、店頭一起買，有團購優惠</b>
+          <span>人數越多越划算，價格請私訊 LINE 詢問。</span>
+        </div>
+        <div class="gb teach">
+          <b>雙北地區可以現場教學</b>
+          <span>到現場教你安裝、設定社團和第一次發文。時間和地點請 LINE 約。</span>
+        </div>
+        <p class="fine">洽詢 LINE <b>@autopost.tw</b></p>
+      </div>
+        </div>
+        <div class="car-dots" role="tablist" aria-label="切換介紹">
+          <button type="button" role="tab" aria-label="今天的發文" aria-selected="true"></button>
+          <button type="button" role="tab" aria-label="14 天免費試用" aria-selected="false"></button>
+          <button type="button" role="tab" aria-label="電腦版畫面" aria-selected="false"></button>
+          <button type="button" role="tab" aria-label="手機版畫面" aria-selected="false"></button>
+          <button type="button" role="tab" aria-label="團購優惠與現場教學" aria-selected="false"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="does">
+    <h2>它幫你做的事</h2>
+    <p class="sub">軟體裝在你自己的電腦上，用你自己的 FB 帳號，只發到你自己加入、自己勾選的社團。</p>
+    <div class="does">
+      <div><h3>照時段排程發文</h3><p>設定每天幾篇、哪幾個時段，像真人一樣一個字一個字打，間隔隨機。</p></div>
+      <div><h3>同時上 Marketplace</h3><p>新物件可以先刊登到 Marketplace，再分享到你勾選的社團。</p></div>
+      <div><h3>批次刪舊文</h3><p>選物件、選天數，一次刪掉舊貼文，分批慢慢刪。</p></div>
+      <div><h3>手機隨時看</h3><p>在手機看今天發了幾篇、哪裡失敗，也能遠端開始、停止、改時段、新增物件。</p></div>
+      <div><h3>發文紀錄和統計</h3><p>每個社團發了幾篇、有沒有通過審核，一目了然，可以匯出 Excel。</p></div>
+      <div><h3>一鍵匯入物件</h3><p>貼上 HouseFlow 電子型錄網址，自動帶入文案和照片。</p></div>
+    </div>
+  </section>
+
+  <section id="video">
+    <span id="screens"></span>
+    <h2>教學影片</h2>
+    <p class="sub">照著影片做，就能發出第一篇。字幕都在畫面上，不開聲音也看得懂。</p>
+    <div class="vids">
+      <figure class="v-pc" id="video-pc">
+        <a class="vbox" href="video-pc.mp4" data-video aria-label="播放電腦版教學影片，1 分 45 秒"><img src="video-pc.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></a>
+        <figcaption><b>電腦版：照著 6 步，發出第一篇</b><span>1 分 45 秒。註冊、選社團、新增物件、每天自動發。</span></figcaption>
+      </figure>
+      <figure class="v-ph" id="video-phone">
+        <a class="vbox" href="video-phone.mp4" data-video aria-label="播放手機版教學影片，1 分 23 秒"><img src="video-phone.jpg" alt="" width="540" height="960" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span></a>
+        <figcaption><b>手機版：隨時看進度</b><span>1 分 23 秒。看進度、加物件。</span></figcaption>
+      </figure>
+    </div>
+    <p class="shot-note">影片中的物件、社團名稱和數字皆為示範資料。</p>
+  </section>
+
+  <section id="price">
+    <h2>價格</h2>
+    <p class="sub">一個方案，單次付款，不會自動扣款。</p>
+    <div class="plan">
+      <div class="plan-price">
+        <div class="amt"><small>NT$</small>688</div>
+        <div class="per">使用 30 天</div>
+        <div class="free">新帳號免費試用 14 天</div>
+      </div>
+      <dl>
+        <div><dt>付款方式</dt><dd>信用卡一次付清，由藍新金流 NewebPay 處理刷卡，本服務不經手、不儲存信用卡資料。</dd></div>
+        <div><dt>使用期間</dt><dd>每次付款延長 30 天。還沒到期就先付，會從原本的到期日往後加，天數不會浪費。</dd></div>
+        <div><dt>開通</dt><dd>付款成功後，授權自動送到你的電腦，不用另外輸入。</dd></div>
+        <div><dt>續用</dt><dd>不會自動扣款。剩 5 天時軟體會每天提醒；到期沒續用就停止使用，電腦上的資料不會被刪除。</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>退費與須知</h2>
+    <p class="sub">付款前請先看過。</p>
+    <details>
+      <summary>取消與退費</summary>
+      <div class="a"><ul>
+        <li>每次都是自己付款，不想續用只要不再付款，不需要另外取消。</li>
+        <li>可以透過 LINE 官方帳號申請退費，按剩餘天數比例退：688 元 × 剩餘天數 ÷ 30（四捨五入到元），以原信用卡退刷，入帳時間依發卡銀行為準。</li>
+        <li>試用期間不收費。</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>FB 改版時怎麼辦</summary>
+      <div class="a"><ul>
+        <li>AutoPost 依 FB 網頁運作，FB 改版時部分功能可能暫時無法使用，會盡快修復，修好後軟體會自動更新。</li>
+        <li>軟體無法使用超過 24 小時，暫停的天數會補回你的使用期。</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>使用風險</summary>
+      <div class="a warn"><ul>
+        <li>FB 的使用條款限制自動化操作，使用本軟體發文可能讓 FB 帳號被限制發文或停權；各社團也有自己的版規。請自行評估，並遵守 FB 規範與社團版規。</li>
+        <li>貼文內容（物件文案、照片）由使用者自行提供並負責。</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>資料與隱私</summary>
+      <div class="a"><ul>
+        <li>不收集你的 FB 帳號密碼；物件、照片、發文紀錄都存在你自己的電腦。</li>
+        <li>為了讓手機能看、能改，登入 Email、發文進度和紀錄、社團名單、物件文案和封面小圖，會存一份在 Google Firebase。登入你的帳號才看得到，其他使用者讀不到。</li>
+        <li>從手機新增物件時，照片會先放在 Firebase，電腦收到後就刪掉。</li>
+        <li>按「AI 產生變體」時，那一篇文案會送到 AI 服務改寫；沒有按就不會送。</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <section id="download">
+    <h2>下載</h2>
+    <p class="sub">安裝後用 Email 註冊，就能開始 14 天免費試用。軟體以下載安裝檔提供，沒有實體商品寄送。</p>
+    <div class="dls">
+      <a data-dl="exe" href="https://github.com/autopost-m/autopost/releases/latest"><b>Windows</b><span>點一下直接下載</span></a>
+      <a data-dl="arm64" href="https://github.com/autopost-m/autopost/releases/latest"><b>Mac・Apple 晶片</b><span>M1 以後，點一下直接下載</span></a>
+      <a data-dl="intel" href="https://github.com/autopost-m/autopost/releases/latest"><b>Mac・Intel</b><span>點一下直接下載</span></a>
+      <a class="manual half" href="video-pc.mp4" data-video><b><i class="tri" aria-hidden="true"></i>裝好之後看這支</b><span>電腦版教學影片，1 分 45 秒</span></a>
+      <a class="manual half" href="AutoPost使用手冊.pdf"><b>使用手冊（PDF）</b><span>從安裝、註冊到每天自動發文，一步一步照著做</span></a>
+    </div>
+
+    <details class="mac">
+      <summary>Windows 安裝說明（跳出「已保護您的電腦」，請看這裡）</summary>
+      <div class="a">
+        <p><b>為什麼會跳出來？</b>AutoPost 還沒有購買微軟認可的數位簽章，下載的人也還不多，Windows 會先提醒你確認來源。只要是從 autopost.tw 下載的，照下面做就可以安裝。</p>
+        <ol>
+          <li><b>先安裝 Google Chrome。</b>AutoPost 要用 Chrome 瀏覽器發文，沒有裝的話到 google.com/chrome 下載。</li>
+          <li><b>下載。</b>點上面的「Windows」。如果瀏覽器說「不常下載」，在那個檔案旁邊按「⋯」→「保留」，再按「仍要保留」。</li>
+          <li><b>打開安裝檔。</b>跳出藍色的「Windows 已保護您的電腦」時，先按<u>「其他資訊」</u>，再按右下角的「仍要執行」。</li>
+          <li><b>安裝。</b>一直按「下一步」，裝好會自動打開 AutoPost。</li>
+          <li><b>註冊試用。</b>填 Email、自己設一組密碼，到信箱點驗證連結，14 天試用就開始了。</li>
+        </ol>
+        <p>找不到「仍要執行」，或防毒軟體擋住：把畫面截圖傳到 LINE @autopost.tw，我們幫你看。</p>
+      </div>
+    </details>
+
+    <details class="mac">
+      <summary>Mac 安裝說明（第一次打開會被擋，請看這裡）</summary>
+      <div class="a">
+        <p><b>為什麼會被擋？</b>AutoPost 不是從 App Store 下載的，也還沒有向 Apple 申請「開發者簽署」（要每年付費）。Mac 對沒有 Apple 簽署的程式，第一次打開一律會擋，這是 Mac 的標準保護，不代表程式有問題。只要照下面做一次，之後就能直接打開。</p>
+        <ol>
+          <li><b>先安裝 Google Chrome。</b>AutoPost 要用 Chrome 瀏覽器發文，沒有裝的話打開程式會提醒你。到 google.com/chrome 下載即可。</li>
+          <li><b>選對安裝檔。</b>點螢幕左上角蘋果圖示 →「關於這台 Mac」，看「晶片」：寫 Apple M1、M2、M3 等就下載「Apple 晶片」版；寫 Intel 就下載「Intel」版。選錯版本可能會打不開。</li>
+          <li><b>安裝。</b>下載完成後點兩下 .dmg 檔，把 AutoPost 圖示拖到旁邊的「應用程式」資料夾裡。</li>
+          <li><b>第一次打開。</b>到「應用程式」點兩下 AutoPost，會跳出「無法打開，因為無法驗證開發者」。<u>不要按「移到垃圾桶」</u>，按「完成」就好。</li>
+          <li><b>允許打開。</b>打開「系統設定 → 隱私權與安全性」，往下捲到「安全性」，會看到「AutoPost 已被阻擋」，按旁邊的「仍要打開」，輸入你 Mac 的開機密碼或用指紋確認，再按一次「打開」。</li>
+          <li><b>完成。</b>之後都可以直接點兩下打開，不會再被擋。</li>
+        </ol>
+        <p>如果找不到「仍要打開」：先回到步驟 4 再打開一次 AutoPost，馬上去「隱私權與安全性」找，按鈕只會在被擋之後約一小時內出現。還是不行請傳螢幕截圖到 LINE @autopost.tw。</p>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <div class="contact">
+      <div>
+        <h2>有問題找我們</h2>
+        <p>LINE 留言，週一至週五 10:00–18:00，24 小時內回覆。</p>
+      </div>
+      <div class="line-id">LINE @autopost.tw</div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 AutoPost・autopost.tw</footer>
+<div class="vb" id="vb" role="dialog" aria-modal="true" aria-label="教學影片">
+  <button type="button" aria-label="關閉影片">✕</button>
+  <video controls preload="none"></video>
+</div>
 <script>
-"use strict";
-const cfg={apiKey:"AIzaSyCXEQwnS9wNMe83YJWFlvNWSII2aiLIq34",authDomain:"autopost-de811.firebaseapp.com",
- databaseURL:"https://autopost-de811-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"autopost-de811",
- storageBucket:"autopost-de811.firebasestorage.app",messagingSenderId:"165915844016",appId:"1:165915844016:web:46ae3f4904a2d8f1168a75"};
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const h=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const svg=(d,n=22)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const NEED=108;   // 新功能（社團狀態、文案、新增物件）要電腦的 AutoPost 到這一版
-
-/* ---------- 資料 ---------- */
-let S=null,B={},G=null,NP={},base=null,mail="",off=0,net=true,netT=0,lastAck=null,got=false;
-let page="home",arg="",dirty=false,lastHtml="",homeTab=null,homeAll=false,logAll=false;
-const pend={},ls={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-const now=()=>Date.now()+off,TS=()=>firebase.database.ServerValue.TIMESTAMP;
-const age=()=>!S?1e9:(S.ts?(now()-S.ts):(Date.now()-(S.updated||0)*1000))/1000;
-// 手機從背景切回來的頭幾秒，資料還是舊的：先當作「更新中」，不要馬上說電腦沒有回應
-let wake=0;const stale=()=>age()>150,waking=()=>stale()&&Date.now()-wake<8000,offline=()=>stale()&&!waking();
-const isNew=()=>!!S&&(+S.version||0)>=NEED;
-const ago=()=>{const m=Math.round(age()/60);return m<60?`${m} 分鐘`:m<1440?`${Math.round(m/60)} 小時`:`${Math.round(m/1440)} 天`};
-// 剛按、電腦還沒回報的先照按的顯示；90 秒還沒回報就當作沒成功
-const hold=(k,v)=>{pend[k]={v,t:Date.now()}},held=(k,real)=>{const p=pend[k];if(!p)return real;if(p.v===real||Date.now()-p.t>90000){delete pend[k];return real}return p.v};
-const props=()=>{const b={};for(const x of B.props||[])b[x.id]=x;return ((S&&S.props)||[]).map(p=>({...b[p.id],...p}))};
-const prop=id=>props().find(p=>p.id===id);
-const today=()=>{const d=new Date();return ymd(d)},ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const wan=n=>n>=10000?`${(n/10000).toFixed(1).replace(".0","")} 萬人`:`${(+n).toLocaleString()} 人`;
-const stc=s=>({"已發佈":"ok","成功":"ok","處理中":"blue","已刪除":"mut","失敗":"bad","找不到":"bad"}[s]||"warn");
-
-/* ---------- 小工具 ---------- */
-let tt;function toast(m,bad,ms){const e=$("#toast");e.textContent=m;e.className=bad?"bad":"";e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>e.style.display="none",ms||(bad?6000:3200))}
-function sheet(html){return new Promise(res=>{const d=$("#dlg");if(d._r){const r=d._r;d._r=null;r("")}d.innerHTML=html;d._r=res;d.returnValue="";d.onclose=()=>{if(d._r){const r=d._r;d._r=null;r(d.returnValue)}};d.onclick=e=>{if(e.target===d)d.close("")};$$("[data-v]",d).forEach(b=>b.onclick=()=>d.close(b.dataset.v));if(!d.open)d.showModal()})}
-const ask=async(t,m,yes="確定",red)=>window.HTMLDialogElement&&$("#dlg").showModal?await sheet(`<h2>${h(t)}</h2><p>${h(m)}</p><div class="acts"><button class="b ${red?"del":"go"}" data-v="y">${h(yes)}</button><button class="b" data-v="">取消</button></div>`)==="y":confirm(t+"\n"+m);
-function send(type,a,msg){
- if(!base)return false;
- if(!net){toast("手機現在連不上網路，連上後再按一次。",true);return false}   // 不先排著：等連上才送出去，會在沒預期的時候執行
- if(stale()){toast(waking()?"正在更新電腦的狀況，請等幾秒再按一次。":"電腦沒有回應。電腦和 AutoPost 要開著，才會執行。",true);return false}
- base.child("cmd").push({type,arg:a||null,ts:TS()}).then(()=>{if(msg!=="")toast(msg||"已送出，等電腦執行…")}).catch(e=>toast("送不出去："+e.message,true));return true}
-const web=(t,d,msg)=>send("web",{t,d},msg);
-const old=()=>{if(isNew())return false;toast(S?`這個功能要電腦的 AutoPost 更新到 v${NEED} 以上（現在是 v${S.version||"?"}）。`:"還沒連到電腦",true,7000);return true};
-// 手機頁面開著：跟電腦說一聲，電腦就會勤快一點看指令
-const hi=()=>{if(base&&isNew()&&!document.hidden&&!offline())base.child("cmd").push({type:"hi",ts:TS()}).catch(()=>{})};
-
-/* ---------- 換頁 ---------- */
-const TABS=[["home","總覽","M3 12l9-8 9 8M5 10v10h14V10"],["groups","社團","M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8"],["copy","文案","M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"],["market","商品","M3 7h18l-2 13H5L3 7zM8 7V5a4 4 0 0 1 8 0v2"],["del","刪文","M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"]];
-const GEAR="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4";
-const isTab=p=>TABS.some(t=>t[0]===p),UPPER={prop:"copy",add:"copy",done:"copy",cal:"home",sched:"set",noti:"set",set:"home"};
-const leave=async()=>!dirty||await ask("還沒儲存","剛剛改的內容還沒儲存，要放棄嗎？","放棄修改",true);
-async function go(p,a="",o={}){if(!o.force&&!await leave())return;const sub=!isTab(p);if(!o.pop)history[sub&&!o.rep?"pushState":"replaceState"]({p,a,d:sub},"");enter(p,a)}
-function enter(p,a){const was=page;if(EXIT[was])EXIT[was]();page=p;arg=a||"";dirty=false;lastHtml="";homeAll=false;if(ENTER[p])ENTER[p]();scrollTo(0,0);render()}
-async function back(){if(!await leave())return;dirty=false;if(history.state&&history.state.d)history.back();else go(UPPER[page]||"home","",{force:true})}
-addEventListener("popstate",async e=>{if($("#dlg").open){$("#dlg").close("")}
- if(dirty&&!await ask("還沒儲存","剛剛改的內容還沒儲存，要放棄嗎？","放棄修改",true)){history.pushState({p:page,a:arg,d:true},"");return}
- const s=e.state||{p:"home",a:""};enter(s.p||"home",s.a)});
-const ENTER={},EXIT={},DRAW={},HEAD={};
-function render(){
- if(!base)return;
- const sub=!isTab(page),[t,s]=(HEAD[page]||HEAD.home)();
- const con=!net?"手機沒有網路":!S?"還沒連到電腦":waking()?"更新中…":offline()?"電腦沒有回應":"電腦已連線",bad=!net||!S||offline();
- const hd=sub?`<div class="hin sub"><button class="hb" data-a="back" aria-label="返回">‹ 返回</button><div><h1>${h(t)}</h1></div><span class="hb"></span></div>`
-  :`<div class="hin"><div><small>${page==="home"||bad||!s?`<i class="${bad?"x":""}"></i>${h(page==="home"?"AutoPost・"+con:con)}`:h(s)}</small><h1>${h(t)}</h1></div><button class="hb" data-a="go" data-p="set" aria-label="設定">${svg(GEAR)}</button></div>`;
- if($("#hd").dataset.h!==hd){$("#hd").dataset.h=hd;$("#hd").innerHTML=hd}
- $("#nav").hidden=sub;$("#main").className=sub?"nn":"";
- const nv=`<div>${TABS.map(([k,n,i])=>`<button data-a="go" data-p="${k}"${k===page?' aria-current="page"':""}>${svg(i)}${n}</button>`).join("")}</div>`;
- if($("#nav").dataset.h!==nv){$("#nav").dataset.h=nv;$("#nav").innerHTML=nv}
- const a=document.activeElement;       // 正在打字：畫面先不要動（打的內容都另外記著，重畫也不會不見）
- if(a&&$("#main").contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/checkbox|radio/.test(a.type)&&lastHtml)return;
- const html=S||page==="set"||page==="noti"?DRAW[page]():got?`<div class="card empty">還沒收到電腦的資料。<br>請在電腦的 AutoPost 左下角按「手機查看」，登入同一組帳號。</div>`:'<div class="card empty">讀取中…</div>';
- if(html!==lastHtml){const x=$$("#main .chips").map(e=>e.scrollLeft);lastHtml=html;$("#main").innerHTML=html;$$("#main .chips").forEach((e,i)=>{if(x[i])e.scrollLeft=x[i];const c=$(".on",e);if(c){const q=e.getBoundingClientRect(),r=c.getBoundingClientRect();if(r.right>q.right-14)e.scrollLeft+=r.right-q.right+14;else if(r.left<q.left+14)e.scrollLeft-=q.left+14-r.left}});if(AFTER[page])AFTER[page]()}
-}
-const re=()=>{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();lastHtml="";render()};
-const AFTER={};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const f=ACT[b.dataset.a];if(f)f(b.dataset,b)});
-const ACT={go:d=>go(d.p,d.id||"",{rep:!!d.rep}),back,send:async d=>{if(!d.q||await ask(d.t||"確定嗎？",d.q,d.y||"確定",d.r))send(d.c,null)}};
-
-const banners=()=>{const w=S.w||{},o=[];
- if(!net)o.push(`<div class="note">手機現在連不上網路，看到的是之前的資料。</div>`);
- else if(offline())o.push(`<div class="note">電腦已經 ${ago()}沒有回應，可能關機、睡眠、沒網路，或 AutoPost 沒開。等它恢復，按鈕才能用。</div>`);
- if(w.lic&&w.lic.x)o.push(`<div class="note"><b>${h(w.lic.x)}</b>，時段到了不會發文。請到電腦的 AutoPost 左下角續用。</div>`);
- if(w.fb_out)o.push(`<div class="note">電腦上的 FB 沒有登入，排程會發不出去。請到電腦按「登入 FB」。</div>`);
- if(w.test)o.push(`<div class="note">現在是測試模式：只會把文案打好，不會真的發佈或刪除。</div>`);
- return o.join("")};
-
-/* ---------- 總覽 ---------- */
-HEAD.home=()=>{if(!S)return["AutoPost"];const t=new Date().getHours();return[S.running?`${S.state||"執行中"}${S.total?` ${S.step} / ${S.total}`:""}`:`${t<11?"早安":t<18?"午安":"晚安"}，目前沒有在執行`]};
-const VERBS=[[/✅/,"成功","ok"],[/❌/,"失敗","bad"],[/🗑/,"刪除","bad"],[/⚠|略過|⏭/,"注意","warn"],[/⏳/,"等待","warn"]];
-function logLine(l){const m=l.match(/^(\d\d:\d\d):\d\d\s?(.*)$/),t=m?m[1]:"";let b=(m?m[2]:l).trim(),v="",c="";
- if(/^\(\d+\/\d+\).*→/.test(b)){v="發文";c="blue";b=b.replace(/^\(\d+\/\d+\)\s*/,"")}
- else for(const [re,x,y] of VERBS)if(re.test(b)){v=x;c=y;b=b.replace(/[✅❌🗑⚠⏳⏭]\uFE0F?\s*/gu,"");break}
- b=b.replace(/^=+\s*|\s*=+$/g,"");return`<div><time>${h(t)}</time><span>${v?`<b class="${c}">${v}</b> `:""}${h(b)}</span></div>`}
-DRAW.home=()=>{
- const w=S.w,T=S.today||{all:+S.done||0,norm:+S.done||0,mk:0},tg=w?w.target:+S.target||0,s7=S.s7||[0,0,0,0],cl=(S.cards||{}).live||["-",""];
- // 電腦的說明會叫人去電腦按，手機上改成手機的位置
- let d=(S.detail||"").replace(/請在電腦的「總覽」按「(開啟排程|排程發文)」/,"請到右上角的設定，打開「每天自動發文」");const un=w&&w.until;if(S.running&&un){const l=Math.max(0,Math.round(un-Date.now()/1000));if(l>59)d+=`（大約 ${Math.round(l/60)} 分鐘後繼續）`}
- const D=today().slice(5),feed=(B.hist||[]).filter(r=>r[0].slice(0,5)===D),nx=(S.queue||[]).filter(r=>!/^待刪除/.test(r[1]||"")),tab=homeTab==null?(feed.length?0:1):homeTab;
- const rows=tab?nx.map(r=>`<div class="r"><time>${h((r[1]||"").replace("今天 ","").replace(/-.*/,""))}</time><span class="n">${h(r[2])}<small>${h(r[3])}</small></span><span class="mut xs">${h(r[4]||"")}</span></div>`)
-  :feed.map(r=>`<div class="r"><time>${h(r[0].slice(6))}</time><span class="n">${h(r[1])}${r[4]&&r[4]!=="一般"?' <span class="tag">商品</span>':""}<small>${h(r[2])}</small></span><span class="st ${stc(r[3])}">${h(r[3])}</span></div>`);
- const nn=w&&w.next_n||nx.length,cap=homeAll?999:6;
- const days=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);days.push([i?`${x.getMonth()+1}/${x.getDate()}`:"今天",...((S.days||{})[ymd(x)]||[0,0])])}
- const mx=Math.max(1,...days.map(x=>x[1]+x[2])),L=(S.log||[]).filter(x=>x.trim()).slice(logAll?-40:-6);
- return`${banners()}${w&&w.upd?`<div class="tip">電腦有新版 v${h(w.upd)}，請到電腦的「總覽」按「更新」。</div>`:""}<div id="nbar"></div>
-<div class="g2"><div class="card"><div class="mut xs">今天已發</div><div class="num">${T.norm}<small>${tg?` / ${tg}`:" 篇"}</small></div><div class="mut xs">${T.mk?`另外商品 ${T.mk} 篇`:"不含商品"}</div></div>
-<div class="card"><div class="mut xs">在架貼文</div><div class="num">${w?w.live-w.live_mk:h(cl[0])}<small> 篇</small></div><div class="mut xs">${w?(w.live_mk?`另外商品 ${w.live_mk} 篇`:`在 ${w.live_groups} 個社團`):h(cl[1])}</div></div>
-${w?`<div class="card"><div class="mut xs">勾選的一般社團</div><div class="num">${w.sel_norm}<small> 個</small></div><div class="xs">${w.sel_hold?`<button class="lnk xs warn" style="padding:0;min-height:0;font-size:12px;color:var(--warn);text-align:left" data-a="ghold">${w.sel_hold} 個要先處理</button>`:`<span class="mut">${w.sel_sell?`另外商品 ${w.sel_sell} 個`:"都可以發文"}</span>`}</div></div>
-<div class="card"><div class="mut xs">授權</div><div class="num">${w.lic&&w.lic.d!=null?`${w.lic.d}<small> 天</small>`:"—"}</div><div class="mut xs">${w.lic&&w.lic.e?`到 ${h(w.lic.e.replace(/-/g,"/"))}`:"不需要授權"}</div></div>`
- :`<div class="card"><div class="mut xs">近 7 天成功</div><div class="num">${s7[0]}<small> 篇</small></div><div class="mut xs">前 7 天 ${s7[1]} 篇</div></div><div class="card"><div class="mut xs">近 7 天失敗</div><div class="num">${s7[2]}<small> 篇</small></div><div class="mut xs">前 7 天 ${s7[3]} 篇</div></div>`}</div>
-<div class="card"><div class="top"><h2>${S.running?"現在":"今天的進度"}</h2><span class="mut sm">${S.running&&S.total?`${S.step} / ${S.total}`:tg?`${T.norm} / ${tg}`:""}</span></div>${tg||S.total?`<div class="bar" style="margin:9px 0"><i style="width:${Math.min(100,Math.round(S.running&&S.total?S.step/S.total*100:tg?T.norm/tg*100:0))}%"></i></div>`:""}<div class="sm">${h(d)}</div>${S.running?"":`<div class="mut xs" style="margin-top:4px">${h((S.sub||"").replace(/（按「(開啟排程|排程發文)」）/,""))}</div>`}</div>
-${S.running?`<div class="g2"${S.hidden?"":' style="grid-template-columns:1fr"'}><button class="b red" data-a="send" data-c="stop" data-t="停止" data-q="正在打的那篇不會發出去，已經發的不受影響。" data-y="停止" data-r="1">停止</button>${S.hidden?'<button class="b" data-a="send" data-c="show">在電腦上顯示瀏覽器</button>':""}</div>`
- :`<button class="b go" data-a="send" data-c="post" data-t="立即發文" data-q="不管時段，電腦會馬上把今天剩下的篇數發完。" data-y="開始發文">叫電腦立即發文</button>`}
-<div class="card flat"><div class="top" style="padding:12px 14px 10px;flex-wrap:wrap"><h2>今天的發文</h2><span style="display:flex;gap:6px"><button class="chip${tab?"":" on"}" style="height:34px;padding:0 11px;font-size:13px" data-a="ht" data-i="0">發過的 ${feed.length}</button><button class="chip${tab?" on":""}" style="height:34px;padding:0 11px;font-size:13px" data-a="ht" data-i="1">接下來 ${nn}</button></span></div>${rows.slice(0,cap).join("")||`<div class="empty">${tab?"目前沒有要發的":"今天還沒有發文"}</div>`}${rows.length>cap?`<button class="r" data-a="hall" style="justify-content:center;color:var(--blued)">看全部 ${rows.length} 筆</button>`:homeAll&&nn>rows.length&&tab?`<div class="r mut sm" style="justify-content:center">手機只列出前 ${rows.length} 筆</div>`:""}</div>
-<div class="card"><div class="top"><h2>近 7 天</h2><button class="b s" data-a="go" data-p="cal">發文日曆</button></div><div class="bars">${days.map(x=>`<div>${x[1]||""}${x[2]?`<i class="x" style="height:${x[2]/mx*66}px"></i>`:""}<i style="height:${x[1]/mx*66}px"></i>${x[0]}</div>`).join("")}</div>${s7[2]?`<div class="mut xs" style="margin-top:8px">近 7 天失敗 ${s7[2]} 篇</div>`:""}</div>
-<div class="card"><div class="top" style="margin-bottom:10px"><h2>執行過程</h2>${(S.log||[]).length>6?`<button class="lnk" style="padding:0;min-height:0" data-a="logall">${logAll?"只看最近":"看更多"}</button>`:""}</div><div class="log">${L.map(logLine).join("")||'<span class="mut">還沒有紀錄</span>'}</div></div>`};
-AFTER.home=()=>nbar();
-ACT.ht=d=>{homeTab=+d.i;homeAll=false;re()};ACT.hall=()=>{homeAll=true;re()};ACT.logall=()=>{logAll=!logAll;re()};
-ACT.ghold=()=>{gf="hold";go("groups")};
-
-/* ---------- 發文日曆 ---------- */
-let calM=null,calD="";HEAD.cal=()=>["發文日曆"];
-DRAW.cal=()=>{const td=new Date();if(!calM)calM=new Date(td.getFullYear(),td.getMonth(),1);const y=calM.getFullYear(),m=calM.getMonth(),D=S.days||{},n=new Date(y,m+1,0).getDate(),sel=calD||today(),v=D[sel];
- let c="";for(let i=0;i<new Date(y,m,1).getDay();i++)c+="<span></span>";
- for(let d=1;d<=n;d++){const k=ymd(new Date(y,m,d)),x=D[k],on=k===sel;c+=`<button class="${x?(x[4]?(x[0]-x[3]>=x[4]?"g":"y"):x[0]?"n":""):""}${on?" on":""}" data-a="cd" data-d="${k}" aria-label="${m+1} 月 ${d} 日"><b>${d}</b>${x?`${x[0]||""}${x[1]?`<span class="bad">失敗 ${x[1]}</span>`:""}`:""}</button>`}
- const min=new Date(td.getFullYear(),td.getMonth()-1,1);
- return`<div class="card"><div class="top"><button class="b s" data-a="cm" data-i="-1"${calM<=min?" disabled":""} aria-label="上個月">‹</button><h2>${y} 年 ${m+1} 月</h2><button class="b s" data-a="cm" data-i="1"${y===td.getFullYear()&&m===td.getMonth()?" disabled":""} aria-label="下個月">›</button></div><div class="cal">${[..."日一二三四五六"].map(x=>`<span>${x}</span>`).join("")}${c}</div><div class="mut xs" style="margin-top:10px">綠色：發滿當天目標　橘色：沒發滿</div></div>
-<div class="card"><h2>${sel.slice(5).replace("-"," 月 ").replace(/^0/,"").replace(" 0"," ")} 日</h2><div style="margin-top:6px">${v?`成功 <b class="ok">${v[0]}</b> 篇${v[3]?`（一般 ${v[0]-v[3]}、商品 ${v[3]}）`:""}${v[1]?`，失敗 <b class="bad">${v[1]}</b> 篇`:""}${v[4]?`<br><span class="mut sm">當天目標 ${v[4]} 篇</span>`:""}`:'<span class="mut">沒有發文</span>'}</div></div>`};
-ACT.cm=d=>{calM=new Date(calM.getFullYear(),calM.getMonth()+ +d.i,1);re()};ACT.cd=d=>{calD=d.d;re()};
-
-/* ---------- 社團 ---------- */
-let gf="all",gq="",gl="",gn=60,gset={},gt;
-const gkind=(g,k)=>k==="all"||(k==="hold"?!!(g.b&&gon(g)):k==="on"?gon(g):k==="off"?!gon(g):k==="一般"?(g.k||"").startsWith("一般"):(g.k||"")===k);
-const gon=g=>held("g"+g.u,!!g.s),glist=()=>(G||[]).filter(g=>(!gq||g.n.toLowerCase().includes(gq.toLowerCase()))&&(!gl||(g.l||[]).includes(gl))&&gkind(g,gf));
-ENTER.groups=()=>{gn=60;base.child("groups").on("value",s=>{const v=s.val();G=v?Object.values(v).filter(Boolean):[];if(page==="groups"){render();gdraw()}})};
-EXIT.groups=()=>{base.child("groups").off();gflush()};
-HEAD.groups=()=>["社團",G?`已加入 ${G.length} 個・打勾 ${G.filter(gon).length} 個`:""];
-const gstate=g=>g.b&&gon(g)?["要先處理","warn"]:{"商品":["分享用","blue"],"不能發文":["不能發文","bad"],"":["還沒分類","mut"]}[g.k||""]||["可以發","ok"];
-const grow=g=>{const [t,c]=gstate(g),f=gf==="hold";return`<label class="r"><input type="checkbox" data-g="${h(g.u)}"${gon(g)?" checked":""}><span class="n">${h(g.n)}<small>${[g.k||"",g.m?wan(g.m):"",g.t?`${g.t===today()?"今天":h(g.t.slice(5).replace("-","/"))+" "}發過`:"",g.v?`在架 ${g.v}`:""].filter(Boolean).join("・")||"還沒發過"}</small></span><span class="st ${c}">${t}</span></label>${f?`<div style="padding:0 14px 12px 48px"><div class="warn sm">${h(g.b[0])}</div><div class="mut xs">${h((g.b[1]||"").slice(5).replace("-","/"))} 會自己再試一次</div><div style="display:flex;gap:8px;margin-top:8px"><a class="b s" href="${h(g.u)}" target="_blank" rel="noopener">打開社團</a><button class="b s go" data-a="unhold" data-u="${h(g.u)}" style="font-size:14px">處理好了</button></div></div>`:""}`};
-DRAW.groups=()=>{if(!G)return'<div class="card empty">讀取社團清單…</div>';if(!G.length)return'<div class="card empty">還沒有社團。請先在電腦按「掃描社團」。</div>';
- const labs=[...new Set(G.flatMap(g=>g.l||[]))].sort(),c=k=>G.filter(g=>gkind(g,k)).length,T=[["all","全部"],["on","有勾選"],["off","沒勾選"],["一般","一般"],["商品","商品"],["hold","要先處理"],["不能發文","不能發文"],["","還沒分類"]].filter(([k])=>["all","on","off"].includes(k)||k===gf||c(k));
- return`${offline()||!net?banners():""}<input type="search" id="gq" placeholder="搜尋社團名稱" aria-label="搜尋社團" autocomplete="off">
-<div class="chips">${T.map(([k,t])=>`<button class="chip${gf===k?" on":""}" data-a="gf" data-f="${k}">${t} ${c(k)}</button>`).join("")}</div>
-${labs.length?`<select id="gl" aria-label="我的群組"><option value="">我的群組：全部</option>${labs.map(l=>`<option${l===gl?" selected":""}>${h(l)}</option>`).join("")}</select>`:""}
-${gf==="hold"?`<div class="note">這些社團發不進去，排程先跳過。按「打開社團」到 FB 處理，好了再按「處理好了」。</div>`:""}
-<div id="gb"></div>`};
-AFTER.groups=()=>{const q=$("#gq");if(!q)return;q.value=gq;q.oninput=()=>{gq=q.value.trim();gn=60;gdraw()};const l=$("#gl");if(l)l.onchange=()=>{gl=l.value;gn=60;gdraw()};gdraw()};
-function gdraw(){const b=$("#gb");if(!b)return;const r=glist();
- b.innerHTML=`<div class="card flat">${r.slice(0,gn).map(grow).join("")||'<div class="empty">沒有符合的社團</div>'}</div>${r.length>gn?`<div class="mut sm" id="gm" style="text-align:center;padding:12px">往下滑看更多（還有 ${r.length-gn} 個）</div>`:""}${r.length>1&&r.length<(G||[]).length&&isNew()?`<div class="g2" style="margin-top:12px"><button class="b s" style="width:100%" data-a="gall" data-on="1">這 ${r.length} 個全部勾選</button><button class="b s" style="width:100%" data-a="gall" data-on="">全部取消</button></div>`:""}`}
-addEventListener("scroll",()=>{if(page==="groups"&&$("#gm")&&innerHeight+scrollY>document.body.scrollHeight-500){gn+=80;gdraw()}},{passive:true});
-document.addEventListener("change",e=>{const u=e.target.dataset&&e.target.dataset.g;if(u===undefined)return;const on=e.target.checked;
- if(stale()||!net){e.target.checked=!on;return toast(net?waking()?"正在更新電腦的狀況，請等幾秒再按一次。":"電腦沒有回應。電腦和 AutoPost 要開著，才能改。":"手機現在連不上網路，連上後再改。",true)}
- hold("g"+u,on);gset[u]=on;clearTimeout(gt);gt=setTimeout(gflush,900);render()});
-function gflush(){clearTimeout(gt);const s=gset;gset={};const on=Object.keys(s).filter(u=>s[u]),of=Object.keys(s).filter(u=>!s[u]);if(!on.length&&!of.length)return;
- if(isNew()){if(on.length)web("groups_set",{urls:on,on:true},"");if(of.length)web("groups_set",{urls:of,on:false},"")}else for(const u in s)send("group",{url:u,on:s[u]},"")}
-ACT.gf=d=>{gf=d.f;gn=60;re()};
-ACT.gall=async d=>{const on=!!d.on,r=glist().filter(g=>gon(g)!==on);if(!r.length)return toast(on?"都已經勾選了":"都沒有勾選");if(!await ask(on?"全部勾選":"全部取消",`${on?"勾選":"取消"}列表裡的 ${r.length} 個社團？`,on?"勾選":"取消勾選"))return;if(web("groups_set",{urls:r.map(g=>g.u),on})){r.forEach(g=>hold("g"+g.u,on));re()}};
-ACT.unhold=async d=>{if(await ask("處理好了？","這個社團下次發文就會排進來。","處理好了")&&web("unhold",{urls:[d.u]}))for(const g of G)if(g.u===d.u)delete g.b;re()};
-
-/* ---------- 文案 ---------- */
-// 封面小圖：電腦給的，內容沒變就用手機裡存的
-let TH=ls.get("th",{}),thAsk={};
-const thumb=(p,c="th",st="")=>{const t=TH[p.id];if(p.tv&&(!t||t[0]!==p.tv)&&thAsk[p.id]!==p.tv){thAsk[p.id]=p.tv;base.child("thumbs/"+p.id).once("value").then(s=>{const v=s.val();if(v){TH[p.id]=[p.tv,v];const ids=new Set(props().map(x=>x.id));for(const k in TH)if(!ids.has(k))delete TH[k];ls.set("th",TH);lastHtml&&render()}}).catch(()=>{delete thAsk[p.id]})}
- return t&&p.tv?`<img class="${c}" style="${st}" alt="" src="data:image/jpeg;base64,${t[1]}">`:`<span class="${c}" style="${st}"></span>`};
-const actv=p=>held("p"+p.id,!!p.active),ver=p=>p.nv==null?`在架 ${p.live??0} 篇・今天 ${p.today??0} 篇`:`${p.nv} 個版本・${p.np} 張照片・在架 ${p.live??0} 篇`;
-const waits=()=>Object.entries(NP||{}).filter(([,m])=>m&&m.name);
-HEAD.copy=()=>{const l=S?props():[];return["文案",`${l.length} 個物件・${l.filter(actv).length} 個發文中`]};
-DRAW.copy=()=>`${offline()||!net?banners():""}${waits().map(([k,m])=>`<div class="it"><span class="th" style="display:grid;place-items:center;color:var(--mut)">${svg("M12 16V4M7 9l5-5 5 5M4 20h16")}</span><span class="n"><b>${h(m.name)}</b><small>${m.st==="ok"?"剛從手機新增・等電腦收到":up===k?"照片上傳中":"照片沒有傳完"}</small></span>${m.st==="ok"?'<span class="tag blue">同步中</span>':up===k?"":`<button class="b s red" data-a="npdel" data-k="${h(k)}">刪掉</button>`}</div>`).join("")}
-${props().sort((a,b)=>actv(b)-actv(a)).map(p=>`<button class="it" data-a="go" data-p="prop" data-id="${h(p.id)}">${thumb(p)}<span class="n"><b>${h(p.name)}</b><small>${ver(p)}</small></span><span class="tag ${actv(p)?"ok":""}">${actv(p)?"發文中":"暫停"}</span></button>`).join("")||(waits().length?"":'<div class="card empty">還沒有物件</div>')}
-<div class="stick"><button class="b go" data-a="newp">＋ 新增物件</button></div>`;
-ACT.newp=()=>{if(!old())go("add")};
-ACT.npdel=async d=>{if(await ask("刪掉這個物件？","照片沒有傳完，電腦收不到。刪掉後可以重新新增。","刪掉",true)){base.child("newphoto/"+d.k).remove();base.child("newprop/"+d.k).remove()}};
-
-/* 物件 */
-let CP=null,vf="",ed=null,SI={};
-HEAD.prop=()=>{const p=S&&prop(arg);return[p?p.name:"物件"]};
-ENTER.prop=()=>{CP=null;vf="";ed=null;SI={};if(isNew())base.child("copy/"+arg).on("value",s=>{const v=s.val()||{};CP={v:v.v?Object.values(v.v).filter(Boolean).map(x=>({f:x.f,t:x.t||"",x:x.x})):[],a:v.a||""};if(page==="prop")render()})};
-EXIT.prop=()=>{base.child("copy/"+arg).off()};
-DRAW.prop=()=>{const p=prop(arg);if(!p)return'<div class="card empty">這個物件已經不在了</div>';
- const vs=CP?CP.v:[],cur=vs.find(x=>x.f===vf)||vs[0];if(cur)vf=cur.f;const o=B.opt||{},s=o.set||{},on=actv(p);
- return`${offline()||!net?banners():""}<div class="card"><div style="display:flex;gap:12px;align-items:center">${thumb(p)}<div style="flex:1;min-width:0"><b style="font-size:16px">${h(p.name)}</b><div class="mut sm">今天 ${p.today??0} 篇・在架 ${p.live??0} 篇${p.np!=null?`・照片 ${p.np} 張`:""}</div></div></div>
-<div class="top" style="margin-top:12px;border-top:1px solid #EEF1F5;padding-top:12px"><span><b>這個物件要發文</b><br><span class="xs ${on?"ok":"mut"}">${on?"發文中，會照排程發":"暫停，不會發"}</span></span><label class="sw${("p"+p.id) in pend?" w":""}"><input type="checkbox" data-p="${h(p.id)}"${on?" checked":""} aria-label="這個物件要發文"><span></span></label></div></div>
-${!isNew()?`<div class="tip">要在手機上看、改文案，請先把電腦的 AutoPost 更新到 v${NEED} 以上（現在是 v${h(S.version||"?")}）。</div>`:`<div class="card"><div class="top" style="margin-bottom:10px"><h2>文案</h2><button class="b s" data-a="vnew">＋ 新增版本</button></div>${!CP?'<div class="empty">讀取文案…</div>':ed?`<div class="mut sm" style="margin-bottom:8px">${ed.f?`修改版本 ${h(ed.f.replace(".txt",""))}`:"新的版本"}</div><textarea id="ed" rows="14" aria-label="文案內容" placeholder="在這裡寫文案"></textarea><div class="g2" style="margin-top:10px"><button class="b" data-a="vno">取消</button><button class="b go" data-a="vsave">儲存</button></div>`
- :vs.length?`<div class="chips" style="margin-bottom:10px">${vs.map(x=>`<button class="chip${x.f===vf?" on":""}" data-a="vf" data-f="${h(x.f)}">版本 ${h(x.f.replace(".txt",""))}${x.t?"":"（還沒寫）"}</button>`).join("")}</div><div class="txt">${cur.t?h(cur.t):'<span class="mut">這個版本還沒有寫文案</span>'}</div><div class="g2" style="margin-top:10px"><button class="b" data-a="vedit">${cur.t?"修改":"開始寫"}</button><button class="b" data-a="vai"${cur.t?"":" disabled"}>✨ AI 產生變體</button></div>`:'<div class="empty">還沒有文案，按「＋ 新增版本」</div>'}</div>
-<div class="card" id="tpl"><div class="top"><span><h2>套圖</h2><span class="mut xs">所有物件共用，改了馬上生效</span></span><label class="sw"><input type="checkbox" data-t="tpl_on"${held("tpl_on",!!s.tpl_on)?" checked":""} aria-label="第一張照片自動套圖"><span></span></label></div>${held("tpl_on",!!s.tpl_on)?`<div class="chips" style="margin:12px 0">${(o.styles||[]).map(x=>`<button class="chip${held("tpl_style",s.tpl_style)===x?" on":""}" data-a="tpl" data-k="tpl_style" data-x="${h(x)}">${h(x)}</button>`).join("")}</div><div class="co" style="padding:4px 6px 6px">${Object.entries(o.colors||{}).map(([k,c])=>`<button class="${held("tpl_color",s.tpl_color)===k?"on":""}" style="background:${h(c)}" data-a="tpl" data-k="tpl_color" data-x="${h(k)}" aria-label="${h(k)}"></button>`).join("")}</div>`:'<div class="mut sm" style="margin-top:6px">打開後，發文時第一張照片會自動加上案名、總價和聯絡資料。</div>'}</div>
-<div class="card" style="display:flex;flex-direction:column;gap:10px"><div><h2>商品資訊</h2><span class="mut xs">要上 Marketplace 才需要填</span></div><label class="f">商品標題<input type="text" id="st" maxlength="99"></label><label class="f">價格<input type="text" id="sp" placeholder="例如 2380萬"></label><button class="b" data-a="ssave">儲存商品資訊</button></div>`}
-<div class="card flat"><h2 style="padding:12px 14px 8px">最近發文</h2>${(p.recs||[]).map(r=>`<div class="r"><time style="width:84px;white-space:nowrap">${h((r[0]||"").replace("-","/"))}</time><span class="n">${h(r[1])}${r[3]&&r[3]!=="一般"?' <span class="tag">商品</span>':""}</span><span class="st ${stc(r[2])}">${h(r[2])}</span></div>`).join("")||'<div class="empty">還沒有發文紀錄</div>'}</div>
-<button class="b" data-a="one" data-id="${h(p.id)}">現在發這個物件 1 篇</button><button class="b red" data-a="pdel" data-id="${h(p.id)}">刪除這個物件的貼文…</button>`};
-const edirty=()=>dirty=!!(ed&&ed.t!==ed.o)||SI.st!==undefined||SI.sp!==undefined;
-AFTER.prop=()=>{const p=prop(arg),e=$("#ed");if(e&&ed){e.value=ed.t;e.oninput=()=>{ed.t=e.value;edirty()}}
- const real={st:p&&p.st||"",sp:p&&p.sp?(p.sp%10000?p.sp:p.sp/10000+"萬"):""};for(const i of ["st","sp"]){const x=$("#"+i);if(x){x.value=SI[i]===undefined?real[i]:SI[i];x.oninput=()=>{SI[i]=x.value;edirty()}}}};
-ACT.vf=d=>{vf=d.f;re()};
-ACT.vedit=()=>{const c=CP.v.find(x=>x.f===vf);if(!c)return re();if(c.x)return toast("這一篇太長，手機沒有全部載入，請到電腦上改。",true);ed={f:vf,t:c.t,o:c.t};re();const e=$("#ed");e.focus();e.setSelectionRange(0,0);e.scrollTop=0};
-ACT.vnew=()=>{ed={f:"",t:"",o:""};re();const e=$("#ed");if(e)e.focus()};
-ACT.vno=async()=>{if(ed.t!==ed.o&&!await ask("還沒儲存","剛剛改的內容還沒儲存，要放棄嗎？","放棄修改",true))return;ed=null;edirty();re()};
-ACT.vsave=()=>{const t=ed.t.trim();if(!t)return toast("文案是空的",true);
- if(!(ed.f?web("post_save",{id:arg,f:ed.f,text:t}):web("ai_add",{id:arg,texts:[t]})))return;
- if(ed.f){const c=CP.v.find(x=>x.f===ed.f);if(c)c.t=t}ed=null;edirty();re()};
-ACT.vai=async()=>{const c=CP.v.find(x=>x.f===vf);if(!c)return re();const r=await aiAsk(c.t,CP.a);if(r&&r.length)web("ai_add",{id:arg,texts:r})};
-ACT.ssave=()=>{const p=prop(arg),t=$("#st").value.trim(),v=$("#sp").value.trim();if(!v)return toast("請填價格，例如 2380萬",true);if(web("sale",{id:arg,title:t||p.name,price:v}))edirty(SI={})};
-ACT.one=async d=>{const p=prop(d.id);if(await ask("現在發 1 篇",`「${p.name}」現在發 1 篇，到一個還沒發過的社團。`,"發 1 篇"))send("onepost",{id:p.id})};
-ACT.pdel=d=>{F.prop=d.id;dtab=0;go("del")};
-ACT.tpl=d=>{if(web("settings",{s:{[d.k]:d.x}})){hold(d.k,d.x);re()}};
-document.addEventListener("change",e=>{const d=e.target.dataset||{},v=e.target.checked;
- if(d.p!==undefined){if(!send("prop",{id:d.p,active:v}))return void(e.target.checked=!v);hold("p"+d.p,v);render()}
- else if(d.t!==undefined){if(old()||!web("settings",{s:{[d.t]:v}}))return void(e.target.checked=!v);hold(d.t,v);re()}
- else if(d.n!==undefined){if(!send("notify",{[d.n]:v}))return void(e.target.checked=!v);hold("n"+d.n,v)}
- else if(d.m!==undefined){if(!send("mksel",{id:d.m,on:v}))return void(e.target.checked=!v);hold("m"+d.m,v);render()}});
-
-/* AI：手機把文案送到電腦，電腦問好再傳回來 */
-let aiNote="";
-async function aiAsk(text,note){if(old())return null;const T=(B.opt||{}).tones||{"標準":""};
- const p=sheet(`<h2>✨ 要用什麼口吻？</h2><div style="display:flex;flex-direction:column;gap:4px;margin-top:12px">${Object.entries(T).map(([k,v],i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="radio" name="tone" value="${h(k)}"${i?"":" checked"}><span><b>${h(k)}</b><br><span class="mut xs">${h(v)}</span></span></label>`).join("")}</div><label class="f" style="margin-top:12px">社區或環境資料（可不填）<textarea id="an" rows="3" maxlength="500" placeholder="例如：近捷運站、樓下有超商、附近有公園和市場"></textarea></label><p class="mut xs">AI 只用你填的和文案裡有的，不會自己編。</p><div class="acts"><button class="b go" data-v="y">開始產生</button><button class="b" data-v="">取消</button></div>`);
- $("#an").value=note||"";let tone="標準",nt=note||"";$$("input[name=tone]").forEach(x=>x.onchange=()=>tone=x.value);$("#an").oninput=e=>nt=e.target.value.trim();
- if(await p!=="y")return null;
- const k=Math.random().toString(36).slice(2,12);if(!send("ai",{k,text,tone,note:nt},""))return null;
- aiNote=nt;let done;const ref=base.child("ai"),got=new Promise(r=>{done=r;ref.on("value",s=>{const v=s.val();if(v&&v.k===k)r(v)})}),tm=setTimeout(()=>done({err:"等太久了，電腦沒有回應。請再試一次。"}),150000);
- const w=sheet(`<h2>✨ AI 正在改寫</h2><p class="mut">電腦收到後大約 10～30 秒，請等一下。</p><div class="acts"><button class="b" data-v="x">取消</button></div>`);w.then(()=>done(null));
- const r=await got;ref.off();clearTimeout(tm);if($("#dlg").open)$("#dlg").close();await w;
- if(!r)return null;if(r.err){toast(r.err,true,8000);return null}
- const vs=Object.values(r.v||{}),q=sheet(`<h2>勾選要加入的版本</h2>${vs.map((v,i)=>{const pr=Object.values(v.p||{});return`<div style="margin-top:14px"><label style="display:flex;gap:10px;align-items:center;min-height:40px"><input type="checkbox" class="av"${pr.length?"":" checked"}><b>版本 ${i+1}</b></label>${pr.map(x=>`<div class="bad sm">⚠ ${h(x)}</div>`).join("")}<textarea class="at" rows="9" style="margin-top:6px;font-size:15px" aria-label="AI 版本 ${i+1}"></textarea></div>`}).join("")}<div class="acts" style="position:sticky;bottom:0;background:#fff;padding-top:8px"><button class="b go" data-v="y">加入勾選的版本</button><button class="b" data-v="">都不要</button></div>`);
- $$(".at").forEach((t,i)=>t.value=vs[i].t);const pick=()=>$$(".at").filter((t,i)=>$$(".av")[i].checked).map(t=>t.value.trim()).filter(Boolean);let out=pick();$("#dlg").oninput=$("#dlg").onchange=()=>out=pick();
- const y=await q;$("#dlg").oninput=$("#dlg").onchange=null;if(y!=="y")return null;if(!out.length)toast("沒有勾選版本");return out}
-
-/* ---------- 新增物件 ---------- */
-const FD=[["name","案名","例如 大直公園三房"],["addr","地點","例如 台北市內湖區成功路"],["price","總價（萬）","例如 2,580"],["layout","格局","例如 3房2廳2衛"],["area","坪數（不含車位）","例如 32.5"],["car","車位"],["floor","樓層","例如 8樓/12樓"],["type","類型","例如 電梯大樓"],["age","屋齡（年）","例如 12"],["facing","座向","例如 坐北朝南"]];
-const CARS=["坡平車位","坡機車位","平面車位","機械車位","塔式車位","車位"];   // 權狀坪數含車位的，習慣拆開寫：30坪+坡平車位
-const ORDER=[["name","案名"],["addr","地點"],["type","類型"],["price","總價"],["area","坪數"],["car","車位"],["layout","格局"],["facing","座向"],["age","屋齡"],["floor","樓層"]];
-const blank=()=>({f:{},feat:"",vs:[{t:"",a:true}],c:0,ph:[]});
-let N=null,up="";
-function compose(){const f=N.f,unit={price:"萬元",area:"坪",age:"年"},L=ORDER.map(([k,n])=>{let v=(f[k]||"").trim();if(!v)return"";if(unit[k]&&/^[\d,，.]+$/.test(v))v+=unit[k];
-  const a=(f.area||"").trim();if(k==="area"&&f.car&&!/車/.test(v))v+="+"+f.car;if(k==="car"&&a)return"";   // 有填坪數：車位接在坪數後面；沒填：自己一行
-  return`✅【${n}】：${v}`}).filter(Boolean);
- const e=N.feat.split("\n").map(x=>x.trim().replace(/^(?:[・•●◆▪\-*]|\d{1,2}[.、)])\s*/,"")).filter(Boolean);
- return L.length||e.length?["【出售文】",...L,...(e.length?["","💯物件特色：",...e.map((x,i)=>`${i+1}.${x}`)]:[])].join("\n"):""}
-const keep=()=>{ls.set("draft",{f:N.f,feat:N.feat,vs:N.vs})};
-const autos=()=>{const t=compose();N.vs.forEach((v,i)=>{if(v.a)v.t=t});const e=$("#nt");if(e&&N.vs[N.c].a)e.value=N.vs[N.c].t;keep()};
-HEAD.add=()=>["新增物件"];
-ENTER.add=()=>{if(!N){N=blank();const d=ls.get("draft");if(d&&(Object.values(d.f||{}).some(Boolean)||d.feat)){N.f=d.f;N.feat=d.feat||"";N.vs=(d.vs||[]).length?d.vs:N.vs;N.back=true}}};
-DRAW.add=()=>{const v=N.vs[N.c]||N.vs[N.c=0],fld=([k,n,x])=>k==="car"?`<label class="f">${n}<select data-nf="car"><option value="">沒有車位</option>${CARS.map(c=>`<option value="${c}">${c==="車位"?"有車位（不寫種類）":c}</option>`).join("")}</select></label>`:`<label class="f"${k==="name"||k==="addr"?' style="grid-column:span 2"':""}>${n}<input type="text" data-nf="${k}" maxlength="80" placeholder="${x}" autocomplete="off"${/price|area|age/.test(k)?' inputmode="decimal"':""}></label>`;
- return`${N.back?'<div class="tip">上次沒存完的內容還在，照片要重新選。<button class="b s" data-a="nclr">清掉重寫</button></div>':""}
-<div class="card"><div class="top"><h2>照片</h2><span class="mut sm">${N.ph.length} / 30</span></div><div class="mut xs">第一張會當首圖，點照片可以換順序或刪掉</div><div class="ph">${N.ph.map((p,i)=>`<button class="p" data-a="nph" data-i="${i}" aria-label="第 ${i+1} 張照片"><img alt="" src="${p.u}">${i?"":"<i>首圖</i>"}</button>`).join("")}${N.ph.length<30?`<button data-a="npick"><span><b>＋</b><br>選照片</span></button><button data-a="ncam"><span>${svg("M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6")}<br>拍照</span></button>`:""}</div><input type="file" id="nfile" accept="image/*" multiple hidden><input type="file" id="ncamf" accept="image/*" capture="environment" hidden></div>
-<div class="card"><div class="g2">${FD.map(fld).join("")}</div><label class="f" style="margin-top:12px">物件特色（一行一點）<textarea id="nfe" rows="4" placeholder="大面採光&#10;近捷運站，通勤方便"></textarea></label></div>
-<div class="card"><h2>文案</h2><div class="mut xs" style="margin-bottom:10px">照上面填的自動排好，也可以直接改。註記會在發文時自動加上。</div>${N.vs.length>1?`<div class="chips" style="margin-bottom:10px">${N.vs.map((x,i)=>`<button class="chip${i===N.c?" on":""}" data-a="nv" data-i="${i}">版本 ${i+1}</button>`).join("")}</div>`:""}<textarea id="nt" rows="11" aria-label="文案內容" placeholder="填了上面的資料，這裡會自動排好"></textarea><div class="g2" style="margin-top:10px"><button class="b" data-a="nai"${offline()?" disabled":""}>✨ AI 幫我寫</button>${N.c?`<button class="b red" data-a="nvdel">拿掉這個版本</button>`:`<button class="b" data-a="nauto"${v.a?" disabled":""}>恢復自動排版</button>`}</div>${offline()?'<div class="mut xs" style="margin-top:8px">電腦開著才能用 AI。沒開也可以先存，電腦打開後會自己收。</div>':""}</div>
-<div class="stick"><button class="b go" data-a="nsave">儲存，傳到電腦</button></div>`};
-AFTER.add=()=>{$$("[data-nf]").forEach(e=>{e.value=N.f[e.dataset.nf]||"";e.oninput=()=>{N.f[e.dataset.nf]=e.value;autos()}});const fe=$("#nfe"),t=$("#nt");fe.value=N.feat;fe.oninput=()=>{N.feat=fe.value;autos()};t.value=N.vs[N.c].t;t.oninput=()=>{const v=N.vs[N.c];v.t=t.value;v.a=!N.c&&!t.value.trim();keep();const b=$("[data-a=nauto]");if(b)b.disabled=v.a};
- $("#nfile").onchange=$("#ncamf").onchange=e=>addPh([...e.target.files],e.target)};
-const nre=()=>{lastHtml="";const y=scrollY;if(document.activeElement)document.activeElement.blur();render();scrollTo(0,y)};
-async function shrink(file){let im;   // 長邊縮到 1600，方向轉正（FB 顯示夠清楚，傳得也快）
- try{im=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){im=await new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>ok(i);i.onerror=()=>no(Error("這張照片打不開"));i.src=u})}
- const W=im.naturalWidth||im.width,H=im.naturalHeight||im.height,k=Math.min(1,1600/Math.max(W,H)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));
- const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);if(im.close)im.close();
- const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));c.width=c.height=0;if(!b)throw Error("這張照片打不開");return b}
-async function addPh(fs,inp){let bad=0;const room=30-N.ph.length;if(fs.length>room)toast(`最多 30 張，只加了前 ${room} 張`,true);fs=fs.slice(0,room);for(const [i,f] of fs.entries()){if(fs.length>1)toast(`處理照片 ${i+1} / ${fs.length}…`);try{const b=await shrink(f);N.ph.push({b,u:URL.createObjectURL(b)})}catch(e){bad++}}inp.value="";if(bad)toast(`${bad} 張照片打不開，沒有加入`,true);else if(fs.length>1)toast(`加了 ${fs.length} 張照片`);if(page==="add")nre()}
-Object.assign(ACT,{npick:()=>$("#nfile").click(),ncam:()=>$("#ncamf").click(),nv:d=>{N.c=+d.i;nre()},
- nclr:async()=>{if(await ask("清掉重寫？","剛剛填的資料和照片都會清掉。","清掉",true)){N=blank();ls.del("draft");nre()}},
- nauto:async()=>{if(await ask("恢復自動排版？","你在文案裡改過的字會不見，重新照上面的資料排。","恢復")){N.vs[0]={t:compose(),a:true};keep();nre()}},
- nvdel:async()=>{if(await ask("拿掉這個版本？","只拿掉這一個版本，其他的還在。","拿掉",true)){N.vs.splice(N.c,1);N.c=0;keep();nre()}},
- nph:async d=>{const i=+d.i,v=await sheet(`<h2>第 ${i+1} 張照片</h2><img alt="" src="${N.ph[i].u}" style="width:100%;max-height:46vh;object-fit:contain;border-radius:10px;margin-top:12px;background:#EEF1F5"><div class="acts">${i?'<button class="b" data-v="top">設成首圖</button><button class="b" data-v="pre">往前移一格</button>':""}<button class="b red" data-v="del">刪掉這張</button><button class="b" data-v="">關閉</button></div>`),P=N.ph;if(v==="top")P.unshift(P.splice(i,1)[0]);if(v==="pre")P.splice(i-1,0,P.splice(i,1)[0]);if(v==="del")URL.revokeObjectURL(P.splice(i,1)[0].u);if(v)nre()},
- nai:async()=>{const t=N.vs[0].t.trim();if(!(N.f.name||"").trim()||t.split("\n").length<3)return toast("先填案名、總價這些資料，AI 才有東西寫",true);const r=await aiAsk(t,N.note);if(aiNote)N.note=aiNote;if(r&&r.length){r.forEach(x=>N.vs.length<6&&N.vs.push({t:x,a:false}));N.c=N.vs.length-r.length;if(N.c<1)N.c=1;keep();nre();toast(`加入 ${r.length} 個版本，發文時會輪流用`)}},
- nsave});
-const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=()=>no(Error("讀不到照片"));r.readAsDataURL(b)});
-async function nsave(){if(up)return;if(!net)return toast("手機現在連不上網路。內容還在，連上後再按一次儲存。",true);const name=(N.f.name||"").trim(),texts=N.vs.map(v=>v.t.trim()).filter(Boolean);
- if(!name){toast("請先填案名",true);const e=$("[data-nf=name]");e.focus();return}
- if(!N.ph.length&&!await ask("還沒有照片","沒有照片也可以先存，之後在電腦上加。","先存"))return;
- const k=base.child("newprop").push().key,n=N.ph.length;let stop=false;up=k;
- const w=sheet(`<h2>正在傳到電腦</h2><p id="um">準備中…</p><div class="bar" style="margin-top:12px"><i id="ub" style="width:3%"></i></div><p class="mut xs" id="us">傳完之前，請不要關掉這個畫面。</p><div class="acts"><button class="b" data-v="x">取消</button></div>`);
- w.then(v=>{if(up===k)stop=true});const d=$("#dlg");d.onclick=null;const say=(m,p)=>{const a=$("#um"),b=$("#ub");if(a)a.textContent=m;if(b)b.style.width=p+"%"};
- let slow;const wait=p=>{clearTimeout(slow);slow=setTimeout(()=>{const u=$("#us");if(u)u.textContent="網路比較慢，還在傳，請再等一下。"},15000);let t;const q=p.then(()=>1),st=new Promise((_,no)=>{t=setInterval(()=>{if(stop)no(Error("stop"))},200)}),end=()=>clearInterval(t);q.then(end,end);return Promise.race([q,st])};
- try{
-  await wait(base.child("newprop/"+k).set({name,texts,price:(N.f.price||"").trim()?N.f.price.trim().replace(/，/g,",")+(/[萬億]/.test(N.f.price)?"":"萬"):"",note:N.note||"",n,st:"up",ts:TS()}));
-  for(let i=0;i<n;i++){say(`傳照片 ${i+1} / ${n}…`,3+i/n*92);await wait(base.child(`newphoto/${k}/${i}`).set(await b64(N.ph[i].b)))}
-  say("快好了…",97);await wait(base.child(`newprop/${k}/st`).set("ok"));await wait(base.child("cmd").push({type:"newprop",arg:{k},ts:TS()}));
-  up="";clearTimeout(slow);if(d.open)d.close();const made={k,name,n};N.ph.forEach(p=>URL.revokeObjectURL(p.u));N=null;ls.del("draft");DN=made;go("done",k,{force:true,rep:true});
- }catch(e){up="";clearTimeout(slow);base.child("newphoto/"+k).remove();base.child("newprop/"+k).remove();if(d.open)d.close();toast(e.message==="stop"?"已取消，內容還在":"沒有傳成功："+e.message,e.message!=="stop")}}
-
-let DN=null;HEAD.done=()=>["已儲存"];
-DRAW.done=()=>{const m=DN||{name:"",n:0},w=(NP||{})[arg],got=NP&&!w,p=got&&props().filter(x=>x.name===m.name).pop(),st=(i,t,k)=>`<div class="step${k?" ok":""}"><i>${k?"✓":i}</i><span class="${k?"":"mut"}">${t}</span></div>`;
- return`<div class="card" style="text-align:center;padding:22px 16px"><div class="dn"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1E7A46" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div><h2 style="font-size:20px">${h(m.name||"物件")}</h2><div class="mut sm" style="margin-top:6px">文案${m.n?`和 ${m.n} 張照片`:""}都存好了。${got?"":"<br>"+(offline()?"電腦現在沒開，打開 AutoPost 後會自己收。":"電腦開著的話，一下子就會收到。")}</div></div>
-<div class="card">${st(1,"手機已存好",true)}${st(2,got?"電腦收到了":"等電腦收到",got)}${st(3,"你看過之後，打開「這個物件要發文」",!!(p&&actv(p)))}</div>
-<div class="mut sm" style="padding:0 4px">剛新增的物件會先放在「暫停」，不會直接發出去。在電腦或手機上看過，再打開就好。</div>
-${p?`<button class="b go" data-a="go" data-p="prop" data-rep="1" data-id="${h(p.id)}">看這個物件</button>`:""}<button class="b" data-a="again">再新增一個</button>`};
-ACT.again=()=>go("add","",{rep:true});
-
-/* ---------- 商品 ---------- */
-HEAD.market=()=>["商品",`可以分享的商品社團 ${B.pool??"-"} 個`];
-DRAW.market=()=>{const L=props().sort((a,b)=>!!b.shelf-!!a.shelf||actv(b)-actv(a)),sel=p=>held("m"+p.id,!!p.chk);
- return`${offline()||!net?banners():""}<div class="mut sm" style="padding:0 4px">打開「上架」的物件，下一個時段開始時會先上 Marketplace，再分享到勾選的商品社團。</div>
-${L.map(p=>{const sh=p.shelf;return`<div class="card" style="padding:12px"><div style="display:flex;gap:12px">${thumb(p,"th","width:76px;height:76px")}<div style="flex:1;min-width:0"><div class="top" style="align-items:flex-start"><b>${h(p.name)}</b><span class="tag ${sh?"ok":sel(p)?"blue":""}">${sh?"在架上":sel(p)?"下個時段上":p.past?"上過":"還沒上過"}</span></div><div class="mut xs" style="margin-top:3px">${h(sh||p.past||"")}${sh&&p.share?`・分享到 ${p.share} 個社團`:""}</div>
-${sh?"":p.sale?`<div class="top" style="margin-top:8px"><span class="sm">上架</span><label class="sw${("m"+p.id) in pend?" w":""}"><input type="checkbox" data-m="${h(p.id)}"${sel(p)?" checked":""} aria-label="上架 ${h(p.name)}"><span></span></label></div>`:`<button class="lnk" style="padding:6px 0 0;min-height:32px" data-a="${isNew()?"go":"oldsale"}" data-p="prop" data-id="${h(p.id)}">先填標題和價格</button>`}</div></div>${sh?`<div class="${isNew()?"g2":""}" style="margin-top:10px"><button class="b s red" style="width:100%" data-a="mkdel" data-id="${h(p.id)}">刪除商品</button>${isNew()?`<button class="b s" style="width:100%" data-a="mkmore" data-id="${h(p.id)}">已經自己刪了…</button>`:""}</div>`:""}</div>`}).join("")||'<div class="card empty">還沒有物件</div>'}
-<div class="card flat"><h2 style="padding:12px 14px 8px">刊登紀錄</h2>${(B.mk||[]).map(r=>`<div class="r"><time style="width:84px;white-space:nowrap">${h((r.t||"").slice(5).replace("-","/"))}</time><span class="n">${h(r.p)}<small>主刊登 1＋分享 ${Math.max(0,r.n-1)}</small></span><span class="st ${stc(r.st)}">${h(r.st)}</span></div>`).join("")||'<div class="empty">還沒有刊登紀錄</div>'}</div>`};
-ACT.oldsale=()=>toast("請到電腦的「文案」填商品標題和價格",true);
-ACT.mkdel=async d=>{const p=prop(d.id);if(!await ask("刪除商品",`從 Marketplace 刪掉「${p.name}」？分享到社團的也會一起不見。電腦會馬上開始刪。`,"刪除商品",true))return;isNew()?web("mk_del",{id:p.id}):send("del",{prop:p.id,mode:"all",days:0,norm:false,mk:true})};
-ACT.mkmore=async d=>{const p=prop(d.id),v=await sheet(`<h2>${h(p.name)}</h2><p class="mut sm">FB 上的不會動，只改電腦裡的紀錄。</p><div class="acts"><button class="b" data-v="gone">我已經在 FB 刪掉了</button><button class="b" data-v="forget">從清單拿掉（FB 上還留著）</button><button class="b" data-v="">取消</button></div>`);if(v)web(v==="gone"?"mk_gone":"mk_forget",{id:p.id})};
-
-/* ---------- 刪文 ---------- */
-let dtab=0,hf="all",hq="",F={prop:"",mode:"days",days:7,kind:"both"};
-const dcount=()=>{const A=B.agg||{};let n=0;for(const id in A){if(F.prop&&F.prop!==id)continue;const add=a=>{for(let i=0;i<(a||[]).length;i++)if(F.mode==="all"||i>=F.days)n+=a[i]||0};if(F.kind!=="m")add(A[id].n);if(F.kind!=="n")add(A[id].m)}return n};
-HEAD.del=()=>{const w=S&&S.w;return["刪文",w?`在架 ${w.live} 篇`:""]};
-DRAW.del=()=>`${offline()||!net?banners():""}<div class="seg"><button class="${dtab?"":"on"}" data-a="dt" data-i="0">要刪的貼文</button><button class="${dtab?"on":""}" data-a="dt" data-i="1">發文紀錄</button></div>${dtab?hist():dform()}`;
-function dform(){const n=dcount(),bs=B.batch||30,t=B.times||0,cap=t?Math.min(n,bs*t):n,k=Math.ceil(cap/bs),hr=k>1?Math.max(.1,Math.round((cap*.6+(k-1)*9)/6)/10):0,lim=new Date();lim.setDate(lim.getDate()-F.days);
- const rows=props().filter(p=>!F.prop||p.id===F.prop).flatMap(p=>(p.old||[]).map(r=>[...r,p.name])).filter(r=>(F.mode==="all"||r[0].slice(0,10)<=ymd(lim))&&(F.kind==="both"||(F.kind==="n")===(r[3]==="一般"))).sort((a,b)=>a[0]<b[0]?-1:1).slice(0,15);
- return`<div class="card" style="display:flex;flex-direction:column;gap:12px"><label class="f">物件<select id="fp"><option value="">全部物件</option>${props().map(p=>`<option value="${h(p.id)}"${p.id===F.prop?" selected":""}>${h(p.name)}</option>`).join("")}</select></label>
-<div class="g2"><label class="f">範圍<select id="fm"><option value="days">超過幾天</option><option value="all"${F.mode==="all"?" selected":""}>全部在架</option></select></label>${F.mode==="days"?`<label class="f">天數<input type="number" id="fd" inputmode="numeric" min="0" max="365" value="${F.days}"></label>`:""}</div>
-<div class="f" style="font-size:13px;color:var(--mut)">種類<div class="seg" style="margin-top:5px">${[["both","全部"],["n","一般"],["m","商品"]].map(([k,t])=>`<button class="${F.kind===k?"on":""}" data-a="fk" data-k="${k}">${t}</button>`).join("")}</div></div></div>
-<div class="card" id="dp"><div>符合 <b style="font-size:22px">${n}</b> 篇</div>${cap?`<div class="mut sm">${k>1?`一次刪 ${bs} 篇，分 ${k} 次，每次之間休息 8～10 分鐘，大約 ${hr} 小時`:"一次刪完"}${n>cap?`；剩下 ${n-cap} 篇下次再刪`:""}</div>`:'<div class="mut sm">沒有符合的貼文</div>'}</div>
-<button class="b del" data-a="dgo"${cap?"":" disabled"}>叫電腦開始刪 ${cap} 篇</button>
-${rows.length?`<div class="card flat"><h2 style="padding:12px 14px 8px">會先刪最舊的</h2>${rows.map(r=>`<div class="r"><time style="width:46px">${h(r[0].slice(5,10).replace("-","/"))}</time><span class="n">${h(r[4])}${r[3]!=="一般"?' <span class="tag">商品</span>':""}<small>${h(r[1])}</small></span><span class="st ${r[2]==="處理中"?"blue":"mut"}">${h(r[2]==="已發佈"?"在架上":r[2])}</span></div>`).join("")}${n>rows.length?`<div class="r mut sm" style="justify-content:center">還有 ${n-rows.length} 篇沒列出來</div>`:""}</div>`:""}`}
-function hist(){const w=hq.toLowerCase(),R=(B.hist||[]).filter(r=>(hf==="all"||(hf==="bad"&&/失敗|拒絕|移除|略過|找不到/.test(r[3]))||(hf==="wait"&&r[3]==="處理中")||(hf==="mk"&&r[4]!=="一般"))&&(!w||r.join(" ").toLowerCase().includes(w)));
- return`<input type="search" id="hq" placeholder="搜尋物件、社團" aria-label="搜尋紀錄" autocomplete="off"><div class="chips">${[["all","全部"],["bad","沒發成功"],["wait","處理中"],["mk","商品"]].map(([k,t])=>`<button class="chip${hf===k?" on":""}" data-a="hf" data-k="${k}">${t}</button>`).join("")}</div>
-<div class="card flat" id="hb">${R.slice(0,120).map(r=>`<div class="r" style="align-items:flex-start"><time style="width:46px">${h(r[0].slice(0,5).replace("-","/"))}<br>${h(r[0].slice(6))}</time><span class="n">${h(r[1])}${r[4]!=="一般"?' <span class="tag">商品</span>':""}<small>${h(r[2])}</small>${r[5]&&!/已發佈|已刪除/.test(r[3])?`<small class="warn">${h(r[5])}</small>`:""}</span><span class="st ${stc(r[3])}">${h(r[3])}</span></div>`).join("")||'<div class="empty">沒有紀錄</div>'}</div><div class="mut sm" style="text-align:center">手機只看得到最近 ${(B.hist||[]).length} 筆，全部的紀錄在電腦上</div>`}
-AFTER.del=()=>{const on=(i,f)=>{const e=$("#"+i);if(e)e.onchange=()=>{f(e.value);re()}};on("fp",v=>F.prop=v);on("fm",v=>F.mode=v);on("fd",v=>F.days=Math.max(0,Math.min(365,parseInt(v)||0)));
- const q=$("#hq");if(q){q.value=hq;q.oninput=()=>{hq=q.value.trim();const t=document.createElement("div");t.innerHTML=hist();$("#hb").innerHTML=t.querySelector("#hb").innerHTML}}};
-ACT.dt=d=>{dtab=+d.i;re()};ACT.fk=d=>{F.kind=d.k;re()};ACT.hf=d=>{hf=d.k;re()};
-ACT.dgo=async()=>{const n=dcount(),p=F.prop&&prop(F.prop);if(!await ask("開始刪文",`刪除${p?`「${p.name}」`:"全部物件"}${F.mode==="all"?"全部在架":`發文超過 ${F.days} 天`}的${{both:"",n:"一般",m:"商品"}[F.kind]}貼文，共 ${n} 篇？\n電腦會馬上開始，刪掉就不能復原。`,"開始刪",true))return;
- send("del",{prop:F.prop||"全部物件",mode:F.mode,days:F.days,norm:F.kind!=="m",mk:F.kind!=="n"})};
-
-/* ---------- 設定 ---------- */
-HEAD.set=()=>["設定"];
-const tog=(k,t,s,v,a="t")=>`<label class="r"><span class="n">${t}${s?`<small>${s}</small>`:""}</span><span class="sw"><input type="checkbox" data-${a}="${k}"${v?" checked":""}><span></span></span></label>`,link=(p,t,s)=>`<button class="r" data-a="go" data-p="${p}"><span class="n">${t}${s?`<small>${s}</small>`:""}</span><span class="ar">›</span></button>`;
-DRAW.set=()=>{const c=(S&&S.sched)||{},w=(S&&S.w)||{},n=(S&&S.notify)||{},s=(B.opt||{}).set;
- return`${S?banners():""}${S?`<div class="card flat"><label class="r"><span class="n"><b>每天自動發文</b><small>${c.on?"開著，照時段自動發":"關著，不會自動發文"}</small></span><span class="sw"><input type="checkbox" id="son"${held("son",!!c.on)?" checked":""}><span></span></span></label>${link("sched","發文時段和篇數",(c.slots||[]).length?`${c.slots.length} 個時段，每天 ${c.dmin===c.dmax?c.dmax:c.dmin+"～"+c.dmax} 篇`:"還沒設定")}</div>`:""}
-<div class="card flat">${link("noti","這支手機的通知",nst)}${S?tog("done","每天發完通知我","",held("ndone",n.done!==false),"n")+tog("mk","商品上架完成通知我","",held("nmk",n.mk!==false),"n")+tog("chat","FB 跳出聊天視窗時通知我","",held("nchat",n.chat!==false),"n"):""}</div>
-${s?`<div class="card flat">${tog("footer_on","文案最後加上註記","內容到電腦的「設定 → 註記」改",held("footer_on",!!s.footer_on))}${tog("footer_time","最後一行加上發文時間","",held("footer_time",!!s.footer_time))}</div>`:""}
-${S?`<div class="card flat">${link("cal","發文日曆")}<button class="r" data-a="send" data-c="stats" data-t="核對發文狀態" data-q="電腦會一個一個社團去看貼文還在不在，大約幾十分鐘。這段時間不能發文。" data-y="開始核對"><span class="n">到 FB 核對發文狀態</span><span class="ar">›</span></button>${isNew()?'<button class="r" data-a="scan"><span class="n">重新掃描社團<small>剛加入新社團時用，電腦會開瀏覽器</small></span><span class="ar">›</span></button>':""}</div>`:""}
-<div class="card flat">${S?`<div class="r"><span class="n">電腦<small>${h(S.pc||"")}・AutoPost v${h(S.version||"?")}</small></span><span class="st ${offline()?"bad":"ok"}">${offline()?"沒有回應":"已連線"}</span></div>${w.lic?`<div class="r"><span class="n">授權<small>${w.lic.e?`到 ${h(w.lic.e.replace(/-/g,"/"))}`:"這台電腦不需要授權"}</small></span>${w.lic.d!=null?`<span class="st ${w.lic.d<4?"warn":"ok"}">還有 ${w.lic.d} 天</span>`:""}</div>`:""}`:""}<div class="r"><span class="n">登入帳號<small>${h(mail)}</small></span></div><button class="r" data-a="reset"><span class="n">改密碼<small>寄重設密碼的信到這個 Email</small></span><span class="ar">›</span></button><button class="r" data-a="logout"><span class="n red">登出這支手機</span></button></div>`};
-AFTER.set=()=>{const e=$("#son");if(e)e.onchange=async()=>{const v=e.checked;if(!await ask(v?"開啟自動發文":"關閉自動發文",v?"電腦每天會照時段自動發文。":"電腦不會再自動發文，還是可以按「立即發文」。",v?"開啟":"關閉",!v)||!send("schedon",{on:v})){e.checked=!v;return}hold("son",v)}};
-ACT.scan=async()=>{if(await ask("重新掃描社團","電腦會打開瀏覽器，把你加入的社團重新抓一次。社團多的話要幾分鐘。","開始掃描"))web("scan",{})};
-ACT.reset=async()=>{if(await ask("改密碼",`寄重設密碼的信到 ${mail}？點信裡的連結設定新密碼，之後電腦和手機都用新密碼登入。`,"寄信"))firebase.auth().sendPasswordResetEmail(mail).then(()=>toast("信寄出去了，沒收到請看垃圾信件匣",false,6000)).catch(e=>toast("寄不出去："+e.message,true))};
-ACT.logout=async()=>{if(await ask("登出這支手機","登出後要重新輸入 Email 和密碼。電腦上的發文不受影響。","登出",true)){ls.del("th");ls.del("draft");TH={};N=null;firebase.auth().signOut()}};
-
-/* 時段 */
-let SL=null;HEAD.sched=()=>["發文時段和篇數"];
-const pad=t=>{const m=String(t||"").match(/^(\d{1,2}):(\d\d)/);return m?m[1].padStart(2,"0")+":"+m[2]:""};
-const topt=v=>{const L=[];for(let i=0;i<48;i++)L.push(String(i>>1).padStart(2,"0")+(i%2?":30":":00"));if(v&&!L.includes(v)){L.push(v);L.sort()}return L.map(t=>`<option${t===v?" selected":""}>${t}</option>`).join("")};
-ENTER.sched=()=>{SL=null};
-DRAW.sched=()=>{const c=S.sched||{};if(!SL)SL={s:(c.slots||[]).map(r=>[pad(r[0]),pad(r[1]),r[2]]),gmin:c.gmin,gmax:c.gmax,rep:c.rep||7};
- return`${offline()||!net?banners():""}${SL.s.map((r,i)=>`<div class="card"><div class="top"><h2>時段 ${i+1}</h2>${SL.s.length>1?`<button class="b s red" data-a="sdel" data-i="${i}">刪除</button>`:""}</div><div class="sl"><label class="f">開始<select data-sl="${i}" data-k="0">${topt(r[0])}</select></label><label class="f">結束<select data-sl="${i}" data-k="1">${topt(r[1])}</select></label><label class="f">篇數<input type="number" inputmode="numeric" min="0" max="500" data-sl="${i}" data-k="2" value="${h(r[2])}"></label></div></div>`).join("")}
-<button class="b" data-a="sadd">＋ 新增時段</button><div class="card" style="text-align:center">每天共 <b style="font-size:20px" id="sum">${SL.s.reduce((a,r)=>a+(+r[2]||0),0)}</b> 篇</div>
-<div class="card"><div class="g2"><label class="f">每篇至少休息（分）<input type="number" inputmode="numeric" min="1" max="120" data-so="gmin" value="${h(SL.gmin)}"></label><label class="f">最多休息（分）<input type="number" inputmode="numeric" min="1" max="240" data-so="gmax" value="${h(SL.gmax)}"></label></div><label class="f" style="margin-top:12px">同一個物件，幾天內不重發到同一個社團<input type="number" inputmode="numeric" min="1" max="60" data-so="rep" value="${h(SL.rep)}"></label></div>
-<div class="stick"><button class="b go" data-a="ssched">儲存，傳到電腦</button></div>`};
-AFTER.sched=()=>{$$("[data-sl]").forEach(e=>e.oninput=e.onchange=()=>{dirty=true;SL.s[+e.dataset.sl][+e.dataset.k]=e.dataset.k==="2"?(parseInt(e.value)||0):e.value;$("#sum").textContent=SL.s.reduce((a,r)=>a+(+r[2]||0),0)});$$("[data-so]").forEach(e=>e.oninput=()=>{dirty=true;SL[e.dataset.so]=parseInt(e.value)||0})};
-const sre=()=>{dirty=true;re()};
-ACT.sdel=d=>{SL.s.splice(+d.i,1);sre()};
-ACT.sadd=()=>{const l=SL.s[SL.s.length-1],a=l&&l[1]?Math.min(22,parseInt(l[1])+1):9;SL.s.push([String(a).padStart(2,"0")+":00",String(a+1).padStart(2,"0")+":00",10]);sre()};
-ACT.ssched=()=>{const s=[...SL.s].sort((x,y)=>x[0]<y[0]?-1:1),t=s.reduce((a,r)=>a+(+r[2]||0),0);
- for(const r of s)if(!r[0]||!r[1]||r[1]<=r[0])return toast("時段的結束要晚於開始",true);for(let i=1;i<s.length;i++)if(s[i][0]<s[i-1][1])return toast("時段的時間重疊了，請錯開",true);
- if(t<1||t>500)return toast("每天的篇數請填 1～500",true);if(!(SL.gmin>=1&&SL.gmax>=SL.gmin&&SL.gmax<=240&&SL.gmin<=120))return toast("休息時間：前面不能比後面大，最少 1 分鐘",true);if(!(SL.rep>=1&&SL.rep<=60))return toast("重發天數請填 1～60",true);
- if(send("sched",{dmin:t,dmax:t,gmin:SL.gmin,gmax:SL.gmax,rep:SL.rep,slots:s},"已送出，電腦正在套用…")){dirty=false;back()}};
-
-/* ---------- 手機通知（iPhone 要先「加入主畫面」，從桌面圖示打開） ---------- */
-const VAPID="BB5Nzzs2HEjPhS37Zz0PZlz0nw6mH-5AABqCwywW91DpM-qPge0TF2LzAvuiBcD0ryUXu3nizNJum8NHr139SOA";
-const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
-const pushOK="serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
-let swReg=null,payUrl="",nst="檢查中…",nmode="";
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(r=>{swReg=r;nRefresh()}).catch(()=>{});
-const u8=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
-async function subId(ep){const x=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ep));return[...new Uint8Array(x)].slice(0,10).map(y=>y.toString(16).padStart(2,"0")).join("")}
-async function nRefresh(){let m="",s="";
- if(!pushOK){m=isIOS&&!standalone?"ios":"no";s=m==="ios"?"要先加入主畫面":"這個瀏覽器不支援"}
- else if(Notification.permission==="denied"){m="deny";s="被關掉了"}
- else{const sub=swReg&&await swReg.pushManager.getSubscription();if(sub&&Notification.permission==="granted"){m="on";s="已開啟";if(base)saveSub(sub)}else{m="off";s="還沒開啟"}}
- nmode=m;nst=s;nbar();if(page==="set"||page==="noti")render()}
-function nbar(){const e=$("#nbar");if(!e)return;const show=(nmode==="off"||nmode==="ios")&&!ls.get("nbar_x");e.style.display=show?"":"none";if(show)e.innerHTML=`<div class="tip">${nmode==="ios"?"想在手機收到通知：按 Safari 的「分享」→「加入主畫面」，再從桌面圖示打開。":"開啟通知後，發完、商品上好、出問題時，手機會跳提醒。"}<div class="g2">${nmode==="off"?'<button class="b s go" style="width:100%" data-a="non">開啟通知</button>':"<span></span>"}<button class="b s" style="width:100%" data-a="nbx">不用了</button></div></div>`}
-HEAD.noti=()=>["這支手機的通知"];
-DRAW.noti=()=>`<div class="card"><h2>${{on:"已經開啟",off:"還沒開啟",deny:"通知被關掉了",ios:"先加入主畫面",no:"不支援通知"}[nmode]||"檢查中…"}</h2><p class="mut" style="margin-top:6px">${{on:"發完、商品上好、失敗、FB 沒登入時，這支手機會跳通知。",off:"開啟後，發完、商品上好、失敗、FB 沒登入時，這支手機會跳通知。",deny:"請到手機的「設定 → 通知 → AutoPost」（或瀏覽器的網站設定）打開允許通知，再回來這裡。",ios:"iPhone 要先把這個網頁加到桌面：按 Safari 的「分享」→「加入主畫面」，再從桌面的 AutoPost 圖示打開，就能開啟通知（需要 iOS 16.4 以上）。",no:"Android 請用 Chrome 打開。iPhone 請加入主畫面後，從桌面圖示打開。"}[nmode]||""}</p>${nmode==="off"?'<button class="b go" style="margin-top:14px" data-a="non">開啟通知</button>':nmode==="on"?'<button class="b" style="margin-top:14px" data-a="ntest">傳一則測試通知</button><button class="b" style="margin-top:10px" data-a="noff">這支手機不要再收通知</button>':""}</div>`;
-async function saveSub(sub){const j=sub.toJSON();await base.child("push/"+await subId(j.endpoint)).set({sub:JSON.stringify(j),ua:navigator.userAgent.slice(0,120),ts:TS()})}
-Object.assign(ACT,{nbx:()=>{ls.set("nbar_x",1);nbar()},
- non:async()=>{try{if(await Notification.requestPermission()!=="granted"){toast("沒有允許通知",true);return nRefresh()}swReg=swReg||await navigator.serviceWorker.ready;const sub=await swReg.pushManager.getSubscription()||await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});await saveSub(sub);toast("已開啟通知");nRefresh()}catch(e){toast("開啟失敗："+e.message,true)}},
- ntest:async()=>{try{if(!payUrl){const c=(await firebase.database().ref("config").once("value")).val()||{};payUrl=String(c.pay_url||"")}if(!/^https:/.test(payUrl))return toast("通知功能還沒設定好，請聯絡客服",true);
-  const r=await fetch(payUrl.replace(/\/$/,"")+"/push",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({token:await firebase.auth().currentUser.getIdToken(),title:"AutoPost 測試通知",body:"收到這則就代表通知設定好了",tag:"test"})}),j=await r.json();toast(j.ok?(j.sent?"已送出，幾秒內會跳通知":"沒有送出，請重新開啟通知"):"送不出去："+j.error,!j.ok||!j.sent)}catch(e){toast("送不出去："+e.message,true)}},
- noff:async()=>{if(!await ask("不要再收通知？","這支手機不會再跳 AutoPost 的通知。","不要收",true))return;const sub=swReg&&await swReg.pushManager.getSubscription();if(sub){await base.child("push/"+await subId(sub.endpoint)).remove();await sub.unsubscribe()}toast("已關閉");nRefresh()}});
-
-/* ---------- 開始 ---------- */
-setInterval(()=>{render();if(!document.hidden)hi()},50000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){wake=Date.now();render();hi();setTimeout(render,8200)}});
-firebase.initializeApp(cfg);
-let subs=[],said=false;
-firebase.auth().onAuthStateChanged(u=>{
- if(base&&EXIT[page])EXIT[page]();subs.forEach(r=>r.off());subs=[];got=false;lastAck=null;
- if(!u){base=null;S=null;B={};G=null;NP={};said=false;$("#login").hidden=false;$("#app").hidden=true;return}
- mail=u.email||"";base=firebase.database().ref("users/"+u.uid);$("#login").hidden=true;$("#app").hidden=false;$("#lerr").textContent="";
- const on=(r,f)=>{subs.push(r);r.on("value",s=>f(s.val()))},root=firebase.database();
- on(root.ref(".info/serverTimeOffset"),v=>{off=+v||0});
- on(root.ref(".info/connected"),v=>{clearTimeout(netT);if(v){const w=net;net=true;if(!w)render()}else netT=setTimeout(()=>{net=false;render()},6000)});
- on(base.child("state"),v=>{S=v;got=true;render();if(!said&&isNew()){said=true;hi()}});
- on(base.child("big"),v=>{B=v||{};render()});
- on(base.child("newprop"),v=>{NP=v||{};if(page==="copy"||page==="done")render()});
- on(base.child("ack"),a=>{if(lastAck!==null&&a&&a.ts>lastAck&&a.msg)toast(a.msg,!a.ok,a.ok?4200:7000);lastAck=a&&a.ts||0});
- const s=history.state;if(s&&s.p&&isTab(s.p))enter(s.p,s.a);else{history.replaceState({p:"home",a:""},"");enter("home","")}
- nRefresh();
-});
-$("#lf").onsubmit=e=>{e.preventDefault();$("#lerr").textContent="登入中…";firebase.auth().signInWithEmailAndPassword($("#em").value.trim(),$("#pw").value).then(()=>{$("#pw").value=""}).catch(x=>$("#lerr").textContent=/invalid|wrong|not-found|missing/i.test(x.code)?"Email 或密碼不對":/too-many/.test(x.code)?"試太多次了，請稍後再試":/network/.test(x.code)?"連不上網路，請再試一次":"登入失敗："+x.message)};
-$("#lfg").onclick=()=>{const m=$("#em").value.trim();if(!m)return $("#lerr").textContent="請先填 Email，再按「忘記密碼」";firebase.auth().sendPasswordResetEmail(m).then(()=>$("#lerr").textContent="已寄出重設密碼的信，沒收到請看垃圾信件匣").catch(()=>$("#lerr").textContent="寄不出去，請確認 Email 有沒有打錯")};
+/* 教學影片：按了才開始下載；電腦放大播，手機用全螢幕 */
+(function () {
+  var box = document.getElementById("vb"), v = box.querySelector("video"), x = box.querySelector("button"), from = null, full = false;
+  if (!v.canPlayType || !v.canPlayType("video/mp4")) return;   // 很舊的瀏覽器：直接打開影片檔
+  function small() { return window.matchMedia("(max-width: 860px), (max-height: 500px)").matches; }
+  function open(src) {
+    from = document.activeElement; full = false;
+    v.src = src; if (small()) v.removeAttribute("playsinline"); else v.setAttribute("playsinline", "");
+    box.classList.add("open"); document.body.style.overflow = "hidden"; x.focus();
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+    if (small() && v.requestFullscreen) v.requestFullscreen().then(function () { full = true; }).catch(function () {});
+  }
+  function close() {
+    if (!box.classList.contains("open")) return;
+    box.classList.remove("open"); document.body.style.overflow = "";
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    v.pause(); v.removeAttribute("src"); v.load();   // 停止下載
+    if (from && from.focus) from.focus({ preventScroll: true });
+  }
+  document.querySelectorAll("a[data-video]").forEach(function (a) {
+    a.addEventListener("click", function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open(a.getAttribute("href")); });
+  });
+  x.addEventListener("click", close);
+  box.addEventListener("click", function (e) { if (e.target === box) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !document.fullscreenElement) close(); });
+  document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && full && small()) close(); });
+  v.addEventListener("webkitendfullscreen", close);
+})();
+</script>
+<script>
+(function () {
+  var car = document.getElementById("car"); if (!car) return;
+  var slides = car.querySelectorAll(".car-track > .day"), dots = car.querySelectorAll(".car-dots button");
+  var cur = 0, timer = null, still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach(function (el, k) { el.classList.toggle("on", k === cur); el.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
+    dots.forEach(function (d, k) { d.setAttribute("aria-selected", k === cur ? "true" : "false"); });
+  }
+  function play() { if (still) return; stop(); timer = setInterval(function () { show(cur + 1); }, 6000); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k); play(); }); });
+  car.addEventListener("mouseenter", stop); car.addEventListener("mouseleave", play);
+  car.addEventListener("focusin", stop); car.addEventListener("focusout", play);
+  var x0 = null;
+  car.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  car.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); play();
+  });
+  show(0); play();
+})();
+</script>
+<script>
+/* 下載按鈕：自動抓最新版安裝檔的直接連結，抓不到就維持原本的下載頁 */
+(function(){
+  fetch("https://api.github.com/repos/autopost-m/autopost/releases/latest")
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(rel){
+      if(!rel||!rel.assets)return;
+      var pick={
+        exe:function(n){return /\.exe$/i.test(n)},
+        arm64:function(n){return /arm64.*\.dmg$/i.test(n)},
+        intel:function(n){return /intel.*\.dmg$/i.test(n)}
+      };
+      document.querySelectorAll("a[data-dl]").forEach(function(a){
+        var f=pick[a.getAttribute("data-dl")];
+        var hit=rel.assets.filter(function(x){return f(x.name)})[0];
+        if(hit)a.href=hit.browser_download_url;
+      });
+    }).catch(function(){});
+})();
 </script>
 </body>
 </html>
